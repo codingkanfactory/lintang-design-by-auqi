@@ -141,3 +141,25 @@ yang mempertahankan encoding %20 untuk spasi. Perbaikan: `decodeURIComponent` pa
 `vite.config.ts` (dan `fileURLToPath` di `scripts/smoke.mjs`). Direproduksi persis di
 folder bernama mengandung spasi + "(3)": sebelum perbaikan error yang sama,
 sesudah perbaikan dev server jalan, halaman dan dashboard HTTP 200, ENOENT nol.
+
+## Versi 2.3.0 — Sistem notifikasi (26 Desember 2026)
+
+Riset: `docs/RISET.md` bagian 7 (Pinterest dua pencarian dengan catatan sesi login dan empty state tidak teramati; Apple HIG via cerminan; Material 3, GitHub, Linear resmi; artikel sekunder notification center).
+
+Yang dibangun (`src/notifications.tsx` + `src/notifications.css`, state bersama `NotificationProvider`):
+
+- Pusat notifikasi di lonceng topbar: tombol lingkaran, badge belum-dibaca full round bermorph dibatasi 9+, panel radius 2xl 420px (mobile lembar lebar adaptif), grup Hari ini/Kemarin/Lebih lama, filter pill Semua/Belum dibaca, chip ikon bulat 40px per jenis, unread = titik + tint + judul bold, waktu relatif, CTA inline hanya item actionable, aksi tandai dibaca/belum/hapus saat hover/fokus (selalu terlihat di sentuh), Tandai semua dibaca, empty state dua varian, klik baris menandai dibaca dan membuka tujuan, Esc/klik luar menutup dan fokus kembali ke lonceng. Membuka panel tidak menandai semua dibaca.
+- Toast: maks 3 bertumpuk terbaru di atas, empat jenis (sukses/info/peringatan/error), chip status bulat, judul+isi, satu aksi (Urungkan), tutup, progress bar berhenti saat hover/fokus, durasi 5,2 detik (beraksi 10 detik, error 8 detik), morph clip-path/radius, aria-live polite dan error assertive, reduced-motion mematikan morph.
+- Banner inline dan notification card satu anatomi round; Alert lama didelegasikan ke anatomi banner yang sama.
+- Dokumentasi: Feedback (pemicu toast tiap jenis + Urungkan, banner, taksonomi toast/banner/pusat), Layout Patterns (pusat notifikasi hidup: tambah/kosongkan/pulihkan), Cards (notification card dari state nyata), panel Feedback di review dashboard, changelog 2.3.0. Data contoh ditandai contoh, tidak dikirim ke server.
+
+Hasil tes yang benar-benar dijalankan:
+
+- TypeScript (`tsc --noEmit`) bersih; build produksi bersih.
+- Smoke test **64/64 lulus** (naik dari 50; 14 pemeriksaan notifikasi baru: badge 4, panel terbuka, grup waktu, filter belum dibaca 4 baris, tandai satu mengubah badge jadi 3, tandai semua menghilangkan badge, empty state semua-dibaca, Esc menutup, fokus kembali ke lonceng, toast bertumpuk maks 3, toast error tampil, toast ditutup manual, empty state kosong, Urungkan memulihkan 7 baris) + overflow nol 320–1920px + nol error konsol/halaman.
+- Motion test **29/29 lulus**; total dashboard 93/93.
+- Inventaris ikon bersih (1.512 ikon, 0 hilang/duplikat/invalid); kontras 38 pasangan lulus AA.
+- Screenshot baru 32–36 (panel desktop light, panel desktop dark, toast bertumpuk, empty state, panel mobile overflow 0) dibuka dan diperiksa visual; screenshot mobile pertama tercemar toast sisa lalu diambil ulang bersih.
+- Folder bernama mengandung spasi + "(3)" diverifikasi lagi jalan (perbaikan `decodeURIComponent` 2.2.1 utuh).
+
+Batas jujur: belum diuji di perangkat fisik/laptop pemilik dan pembaca layar nyata; perilaku sentuh dan performa GPU PlushTile tetap menunggu verdict pemilik.

@@ -1,6 +1,6 @@
-# LINTANG Design System 2.2
+# LINTANG Design System 2.3
 
-Dashboard landing page dan dokumentasi component library **LINTANG Design System 2.2**. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
+Dashboard landing page dan dokumentasi component library **LINTANG Design System 2.3**. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
 
 ## Menjalankan di Linux Mint
 
@@ -58,6 +58,8 @@ src/
   story.tsx                 # pinned prinsip + horizontal journey (hidup di bawah dashboard)
   motion.tsx                # hook/komponen motion: Reveal, Scramble, Parallax, logo
   motion.css                # lapisan morph menyeluruh + gaya cerita
+  notifications.tsx         # sistem notifikasi: pusat lonceng, toast, banner, kartu
+  notifications.css         # gaya notifikasi round (panel, badge, toast, banner)
   components.tsx            # component library produksi (button, form, overlay, …)
   IconLibrary.tsx           # katalog ikon penuh (lazy chunk)
   iconFilter.js             # sumber kebenaran katalog ikon (app + skrip inventaris)
@@ -96,5 +98,5 @@ Tidak ada kategori yang digabung atau dihilangkan. Tekan **Ctrl+K** untuk comman
 - Dashboard landing (2.2.0): halaman pertama adalah dashboard dengan hero tile plush berlogo (komponen Originkit Plush Tile dipasang verbatim di `src/originkit/PlushTile.tsx`, artwork-nya logo pemilik `public/plush-logo.png`, lazy chunk, fallback logo statis bila WebGL2 tidak tersedia), kartu KPI, bento ringkasan, review seluruh elemen (12 panel komponen produksi hidup), dan tombol **Review Semua** menuju dokumentasi lengkap. Pinned prinsip dan horizontal journey tetap hidup di bawah dashboard.
 - Ikon Phosphor eksklusif; tidak ada Lucide/Material/FontAwesome/emoji sebagai ikon.
 - Komponen memakai token semantik dari `src/tokens.css`, bukan hex acak.
+- Sistem notifikasi (2.3.0): pusat notifikasi di lonceng topbar (badge belum-dibaca bermorph dibatasi 9+, grup waktu Hari ini/Kemarin/Lebih lama, filter Semua/Belum dibaca, tandai dibaca/hapus/tandai semua, empty state), toast bertumpuk maks 3 empat jenis dengan satu aksi (Urungkan) dan progress berhenti saat hover/fokus, banner inline, notification card — satu anatomi round, state bersama lewat `NotificationProvider`. Risetnya di `docs/RISET.md` bagian 7. Data notifikasi adalah contoh dan ditandai contoh; tidak dikirim ke server.
 - Data pada demo adalah data contoh realistis dan ditandai sebagai contoh.
-# lintang-design-by-auqi

@@ -366,3 +366,52 @@ Tiga pencarian dibuka langsung di id.pinterest.com lewat browser task: "dashboar
 ### Yang tidak disalin
 
 Glassmorphism di atas foto/gradient ramai (kontras runtuh), kepadatan showcase dengan tipe mungil sekitar 10px, rainbow pastel di semua kartu, neon-on-black untuk layar padat data, dashboard miring 3D sebagai satu-satunya bukti produk, radius maksimum di mana-mana, batas hanya shadow tanpa hairline/tint, chart tanpa label/satuan, metrik atau avatar palsu, dan kombinasi palet+layout pin tertentu (identitas brand/template).
+
+## 7. Desain notifikasi (26 Desember 2026, versi 2.3.0)
+
+Permintaan Muhammad: "kamu pelajari notif yang bagus design nya". Riset dilakukan sebelum membangun; yang diambil adalah prinsipnya, bukan identitas/aset/copy brand mana pun.
+
+### 7.1 Pinterest (browser task terpisah)
+
+Dua pencarian di `id.pinterest.com`: **"notification ui design dashboard"** dan **"toast notification ui design"**. Pin terlihat penuh. Catatan akses: sesi browser sudah login sebelumnya (bukan bukti akses tanpa login), dan tidak ada pin yang disimpan/diubah. **Empty state sejati tidak terlihat jelas di pin**, jadi pola empty state di bawah tidak diklaim berasal dari sesi ini. Muhammad juga membuka sendiri pin berjudul "Stress-testing new toasts" (https://id.pinterest.com/pin/1033646551998945510/); isinya tidak terverifikasi oleh kami dan tidak disalin — judulnya hanya sinyal bahwa toast sedang diperhatikan, sehingga toast dibuat kuat dan terdokumentasi baik.
+
+Pola berulang yang teramati:
+
+- **Bell + panel dominan**: lonceng sering dalam tombol lingkaran/pill; panel melayang 360–420px, radius 16–24px, shadow lembut difus, scroll internal, header sticky berisi judul + jumlah belum dibaca + "Mark all as read", footer "View All".
+- **Badge & unread**: badge angka kecil tumpang tindih kanan atas lonceng; belum dibaca = titik berwarna di tepi baris + latar baris sedikit tinted + judul lebih bold; terbaca kehilangan titik/tint. Sebagian memakai chip pill hitungan per grup ("2 new").
+- **Pengelompokan**: waktu (Today/Yesterday/Earlier, waktu relatif) dan/atau jenis (Mentions/Comments/System); pola kuat melipat item prioritas rendah jadi satu baris grup ("3 system updates").
+- **Anatomi baris**: avatar bulat atau chip ikon pastel bulat (lingkaran tinted + glyph jenuh) di kiri; judul/aktor bold, body muted terpotong ±2 baris, timestamp kecil muted; thumbnail opsional kanan; divider hairline atau whitespace, bukan baris terkotak.
+- **Aksi cepat**: tombol inline hanya bila aksi dibutuhkan (Accept/Decline, Reply); selain itu hover/overflow (mark read, archive, delete, snooze); aksi massal di header; destruktif hampir tidak pernah inline.
+- **Toast/snackbar**: kartu melayang bertumpuk (kanan bawah/atas desktop, pill hampir full-width mobile), ikon-dalam-lingkaran, judul bold + body 1–2 baris, tutup ×, satu aksi teks (Undo/View/Retry); dua sistem warna (kartu putih + chip berwarna, atau kartu pastel tinted penuh); sebagian ada progress bar auto-dismiss.
+- **Banner**: strip tinted full-width, ikon + pesan satu baris + dismiss. Taksonomi dari pin perbandingan: Toast = sementara di pojok, Snackbar = sementara di bawah dengan aksi, Banner = persisten wajib dismiss.
+- **Mobile**: kartu rounded bertumpuk; versi in-app jadi bottom sheet/list full-screen dengan baris sentuh besar.
+- **Hierarki & status**: judul semibold ±14–15px, body muted ±13px, waktu ±11–12px; hijau sukses, merah/pink error, amber peringatan, biru info, ungu mention/system; radius generous, shadow lembut, border hairline/tidak ada.
+
+### 7.2 Sumber resmi dan prinsip UX (riset web sendiri)
+
+| Sumber | URL | Tingkat akses | Prinsip yang diambil |
+|---|---|---|---|
+| Apple HIG — Notifications | https://appguidelines.com/human-interface-guidelines/version/37/notifications/ | Teks cerminan HIG lewat hasil pencarian, bukan halaman resmi langsung | Ringkas dan informatif; jangan kirim notifikasi berulang untuk hal sama; beri aksi sederhana; error yang butuh perhatian memakai alert, bukan notifikasi; saat app di foreground tampilkan tanpa mengganggu (badge/sisipan halus); hindari konten sensitif; judul pendek + body kalimat lengkap singkat |
+| Material Design 3 — Snackbar accessibility | https://m3.material.io/components/snackbar/accessibility | Dokumentasi resmi | Umumkan tanpa mengganggu dan tanpa memindahkan fokus; toast beraksi jangan hilang cepat; tanpa aksi 4–10 detik lazim; di web, info penting jangan hanya di snackbar yang hilang sendiri — sediakan inline/persisten; Esc menutup saat fokus; live region polite sebagai bawaan |
+| GitHub Docs — Notifications inbox | https://docs.github.com/en/enterprise-server@3.12/account-and-profile/managing-subscriptions-and-notifications-on-github/viewing-and-triaging-notifications/managing-notifications-from-your-inbox | Dokumentasi resmi | Inbox persisten untuk triase; filter semua/belum dibaca; status triase dibedakan (read ≠ done); label alasan kenapa notifikasi diterima |
+| Linear Docs — Inbox | https://linear.app/docs/inbox | Dokumentasi resmi | Tab prioritas memisahkan yang butuh perhatian; aksi snooze, mark read/unread, mark all read; triase keyboard-first |
+| Notification center UX (sekunder) | https://justfigma.com/designing-a-notification-inbox-in-figma/ · https://dpopstudio.co/blog/how-to-design-a-notification-center · https://www.courier.com/blog/in-app-notification-center-design · https://www.saasui.design/blog/saas-notification-center-ux-patterns | Artikel sekunder | Inbox persisten vs toast sesaat; baris menjawab apa + kapan + penanda belum dibaca bukan warna saja + tujuan + aksi; header cukup judul + hitungan + satu aksi massal; kelompokkan waktu ATAU jenis, bukan keduanya di panel pendek; bedakan empty state dari "all caught up"; tandai semua dibaca eksplisit, bukan otomatis saat panel dibuka; badge menghitung belum dibaca, dibatasi (9+), hilang di nol; bundel/lipat event berisik agar pusat notifikasi bukan firehose |
+
+### 7.3 Yang diadaptasi ke sistem ROUND ini
+
+- **Roundness sebagai tanda tangan**: tombol lonceng lingkaran penuh, badge full round yang bermorph saat angka berubah, chip ikon pastel bulat 40px dengan glyph Phosphor fill jenuh, tab filter pill, tombol aksi pill, panel radius 2xl, toast radius xl dengan progress bar.
+- **Model dua lapis + banner**: panel lonceng untuk riwayat persisten, toast hanya umpan balik seketika (maks 3, terbaru di atas, satu aksi seperti Urungkan), banner hanya kondisi persisten wajib-aksi. Error tetap bisa ditemukan di panel setelah toast hilang.
+- **Unread tiga sinyal bersama**: titik + tint + judul bold, bukan warna saja; label jenis notifikasi ditulis teks untuk pembaca layar.
+- **Grup waktu dulu** (Hari ini / Kemarin / Lebih lama) dengan hitungan per grup; filter Semua / Belum dibaca sebagai pill; waktu relatif ("12 menit lalu", "Kemarin").
+- **Spesifikasi baris**: chip 40px, judul/body/waktu berjenjang, body terpotong 2 baris, titik belum-dibaca di kanan, aksi tandai/hapus muncul saat hover/fokus (selalu terlihat di layar sentuh), CTA inline hanya untuk item actionable.
+- **Spesifikasi toast**: kartu putih/elevated, chip status bulat, judul + body, satu aksi, tutup, progress bar yang berhenti saat hover/fokus; durasi 5,2 detik (beraksi 10 detik, error 8 detik); aria-live polite, error assertive.
+- **State yang kurang ditampilkan pin dilengkapi sendiri**: empty state tenang ("Semua sudah dibaca" vs "Tidak ada notifikasi"), bukan halaman kosong menyedihkan.
+
+### 7.4 Yang sengaja tidak disalin
+
+- Identitas, logo, palet persis, ilustrasi, dan copy pin/brand mana pun.
+- Teks body mungil 10–11px dan abu kontras rendah di atas tint.
+- Status hanya lewat warna; badge merah untuk hitungan non-urgent yang menciptakan urgensi palsu (badge memakai primary sistem, urgensi dibaca dari isi panel).
+- Ikon delete/archive permanen di semua baris dan banyak tombol bersaing per baris.
+- Panel bubble over-rounded radius raksasa pada baris padat, shadow berat, glassmorphism, gradient.
+- Toast error yang hilang sendiri tanpa persistensi di panel lonceng.

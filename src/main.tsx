@@ -9,6 +9,7 @@ import './tokens.css';
 import './app.css';
 import './motion.css';
 import './dashboard.css';
+import './notifications.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(

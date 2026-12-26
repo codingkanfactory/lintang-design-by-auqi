@@ -16,6 +16,7 @@ import {
 } from './components';
 import { BrandLogo, Reveal, Scramble } from './motion';
 import { DashboardLanding } from './dashboard';
+import { Banner, NotificationCard, NotificationList, useNotifications } from './notifications';
 
 const IconLibrary = lazy(() => import('./IconLibrary'));
 export type SectionDef = { id: string; label: string; group: string; icon: React.ReactNode; render: (nav: (id: string) => void) => React.ReactNode };
@@ -475,6 +476,7 @@ function NavigationDemo({ nav }: { nav: (id: string) => void }) {
 
 function Cards() {
   const toast = useToast(); const [liked, setLiked] = useState(false);
+  const { items } = useNotifications();
   return (<>
     <SectionHead overline="Components" title="Cards" lead="Kartu hanya untuk modul fungsional terkelompok. Varian basic, interactive, stat, profile, info, feature, media, empty, dan notification." />
     <div className="grid grid-3">
@@ -495,9 +497,7 @@ function Cards() {
           <div className="row"><IconButton label={liked ? 'Batalkan suka' : 'Suka'} filled={liked} onClick={() => setLiked(!liked)}><Heart size={19} weight={liked ? 'fill' : 'regular'} /></IconButton><span className="small">{liked ? 'Disukai' : 'Belum disukai'}</span></div></div>
       </div>
       <div className="card empty-state"><Tray size={40} /><h4>Empty card</h4><p className="small">Belum ada item. Buat item pertama untuk memulai.</p><Button size="sm" icon={<Plus size={16} weight="bold" />}>Buat item</Button></div>
-      <div className="card"><div className="row" style={{ alignItems: 'flex-start' }}><span className="avatar" style={{ background: 'var(--color-secondary)', color: 'var(--color-secondary-foreground)' }}><BellRinging size={20} /></span>
-        <div style={{ flex: 1 }}><strong>Notification card</strong><p className="small" style={{ margin: '2px 0' }}>Versi 2.0 tersedia. Lihat changelog untuk rincian.</p><span className="small">Baru saja · contoh</span></div>
-        <Badge tone="primary">Baru</Badge></div></div>
+      {items[0] ? <NotificationCard item={items[0]} /> : <div className="card empty-state"><BellRinging size={40} /><h4>Notification card</h4><p className="small">Semua notifikasi contoh sudah dihapus. Pulihkan dari section Feedback.</p></div>}
     </div>
     <Guide use="Jangan menumpuk kartu di dalam kartu. Bila isinya hanya teks berurutan, pakai whitespace dan divider."
       a11y="Kartu interaktif adalah button sungguhan; kartu biasa tidak menerima fokus. Judul kartu mengikuti hierarki heading halaman."
@@ -515,10 +515,13 @@ function Feedback() {
       <Alert tone="warning" icon={<Warning size={22} weight="fill" />} title="Perhatian">Sesi akan berakhir dalam 5 menit. Simpan pekerjaanmu.</Alert>
       <Alert tone="error" icon={<XCircle size={22} weight="fill" />} title="Gagal">Koneksi terputus. Periksa jaringan lalu coba lagi.</Alert>
     </div>
-    <Demo label="Toast & snackbar">
+    <Demo label="Toast & snackbar — umpan balik seketika, maks 3 bertumpuk">
       <div className="row">
-        <Button onClick={() => toast({ kind: 'success', title: 'Tersimpan', body: 'Toast muncul di kanan bawah (di atas bottom nav pada mobile).' })}>Toast sukses</Button>
-        <Button variant="outline" onClick={() => toast({ kind: 'error', title: 'Gagal menyimpan', body: 'Coba lagi beberapa saat.' })}>Toast error</Button>
+        <Button onClick={() => toast({ kind: 'success', title: 'Tersimpan', body: 'Perubahan berlaku untuk semua anggota.' })}>Toast sukses</Button>
+        <Button variant="secondary" onClick={() => toast({ kind: 'info', title: 'Token diperbarui', body: 'Pasangan light dan dark tetap lulus AA.' })}>Toast info</Button>
+        <Button variant="outline" onClick={() => toast({ kind: 'warning', title: 'Sesi hampir berakhir', body: 'Simpan pekerjaanmu dalam 5 menit.' })}>Toast peringatan</Button>
+        <Button variant="outline" onClick={() => toast({ kind: 'error', title: 'Gagal menyimpan', body: 'Koneksi terputus. Error tetap bisa ditemukan di pusat notifikasi.' })}>Toast error</Button>
+        <Button variant="secondary" onClick={() => toast({ kind: 'success', title: 'Item dihapus (contoh)', body: 'Tindakan bisa dibatalkan selama toast tampil.', action: { label: 'Urungkan', onAction: () => toast({ kind: 'info', title: 'Penghapusan dibatalkan (contoh)' }) } })}>Toast + Urungkan</Button>
         <Tooltip label="Tooltip muncul saat hover/fokus"><Button variant="secondary">Arahkan ke saya</Button></Tooltip>
         <span className="menu-anchor">
           <Button variant="secondary" aria-haspopup="dialog" aria-expanded={pop} onClick={() => setPop(!pop)}>Popover</Button>
@@ -538,9 +541,24 @@ function Feedback() {
       <div className="card empty-state"><Tray size={42} /><h4>Belum ada data</h4><p className="small">Empty state menjelaskan sebab dan langkah berikutnya.</p><Button size="sm">Tambah data</Button></div>
       <div className="card empty-state"><Warning size={42} /><h4>Terjadi kesalahan</h4><p className="small">Error state menawarkan jalan keluar, bukan jalan buntu.</p><Button size="sm" variant="outline">Coba lagi</Button></div>
     </div>
-    <Guide use="Toast untuk hasil aksi singkat; alert untuk kondisi yang menetap; skeleton untuk memuat yang bentuknya sudah diketahui."
-      a11y="Toast diumumkan aria-live polite, error role=alert, progress punya aria-valuenow, tooltip muncul juga saat fokus keyboard."
-      responsive="Toast melebar di mobile dan duduk di atas bottom navigation." />
+    <Demo label="Banner — kondisi persisten yang wajib diketahui">
+      <div className="stack">
+        <Banner tone="warning" title="Sesi akan berakhir" action={{ label: 'Perpanjang sesi', onAction: () => toast({ kind: 'success', title: 'Sesi diperpanjang (contoh)' }) }}>
+          Banner menetap sampai kamu bertindak atau menutupnya; bukan untuk kabar sesaat.
+        </Banner>
+        <Banner tone="info" title="Versi 2.3.0 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
+          Sistem notifikasi baru bisa dicoba di lonceng topbar dan section ini.
+        </Banner>
+      </div>
+    </Demo>
+    <div className="grid grid-3">
+      <div className="card"><h4>Toast / snackbar</h4><p className="small" style={{ color: 'var(--color-foreground-secondary)' }}>Sementara, di pojok. Untuk hasil aksi yang baru kamu lakukan. Satu aksi maksimal (mis. Urungkan); toast beraksi tidak hilang cepat. Maksimal 3 bertumpuk, terbaru di atas.</p></div>
+      <div className="card"><h4>Banner / alert</h4><p className="small" style={{ color: 'var(--color-foreground-secondary)' }}>Persisten di dalam konten. Untuk kondisi yang menetap sampai ditindak atau ditutup: sesi berakhir, koneksi putus, pembaruan wajib.</p></div>
+      <div className="card"><h4>Pusat notifikasi</h4><p className="small" style={{ color: 'var(--color-foreground-secondary)' }}>Riwayat di balik lonceng. Untuk hal yang boleh dibaca nanti: rilis, review, pengingat. Badge hanya menghitung belum dibaca dan dibatasi 9+.</p></div>
+    </div>
+    <Guide use="Prioritas menentukan permukaan: mendesak dan harus ditindak sekarang = banner/dialog; hasil aksi sesaat = toast; boleh nanti = pusat notifikasi. Jangan mengirim notifikasi berulang untuk hal yang sama, dan jangan menumpuk lebih dari 3 toast."
+      a11y="Toast diumumkan aria-live polite (error assertive) tanpa memindahkan fokus; progress berhenti saat hover/fokus; status selalu ikon + teks label, bukan warna saja; panel lonceng bisa ditutup Esc dan fokus kembali ke lonceng."
+      responsive="Toast melebar di mobile dan duduk di atas bottom navigation; panel notifikasi menjadi lembar lebar adaptif di layar kecil, tanpa overflow." />
   </>);
 }
 
@@ -717,7 +735,24 @@ function CalendarDemo() {
   );
 }
 
-function LayoutPatterns() {
+function NotificationDemo({ nav }: { nav?: (id: string) => void }) {
+  const { clearAll, reset, notify, toast } = useNotifications();
+  return (
+    <div>
+      <div style={{ maxWidth: 460 }}>
+        <NotificationList onOpenItem={(item) => { if (item.target && nav) nav(item.target); }} />
+      </div>
+      <div className="row" style={{ marginTop: 14 }}>
+        <Button size="sm" onClick={() => notify({ kind: 'release', title: 'Notifikasi baru (contoh)', body: 'Baru ditambahkan dari demo; badge lonceng ikut berubah.' })}>Tambah notifikasi</Button>
+        <Button size="sm" variant="outline" onClick={() => { clearAll(); toast({ kind: 'info', title: 'Semua notifikasi dihapus (contoh)', action: { label: 'Urungkan', onAction: reset } }); }}>Kosongkan</Button>
+        <Button size="sm" variant="ghost" onClick={reset}>Pulihkan contoh</Button>
+      </div>
+      <p className="small" style={{ marginTop: 10 }}>Klik baris untuk menandai dibaca dan membuka tujuannya. Aksi tandai/hapus muncul saat hover atau fokus; di layar sentuh selalu terlihat. Membuka panel tidak menandai semuanya dibaca — itu keputusan eksplisit lewat tombol Tandai semua dibaca.</p>
+    </div>
+  );
+}
+
+function LayoutPatterns({ nav }: { nav: (id: string) => void }) {
   const toast = useToast(); const [color, setColor] = useState('#2341C4');
   const [folder, setFolder] = useState('Proyek');
   const files: Record<string, { name: string; kind: string }[]> = {
@@ -760,18 +795,11 @@ function LayoutPatterns() {
             <button role="menuitem" className="danger" onClick={() => { close(); toast({ kind: 'info', title: 'Keluar (contoh)' }); }}><SignOut size={18} />Keluar</button>
           </>)}
         </Menu>
-        <Menu label="Pusat notifikasi" trigger={({ open, toggle }) => (
-          <button className="icon-btn filled" aria-label="Notifikasi, 3 belum dibaca" aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
-            <Bell size={20} /><span className="dot-badge">3</span></button>)}>
-          {(close) => (<div style={{ minWidth: 300 }}>
-            <p className="demo-label" style={{ padding: '8px 12px 2px' }}>Notifikasi (contoh)</p>
-            <button role="menuitem" onClick={close}><CheckCircle size={18} />Build versi 2.0 berhasil</button>
-            <button role="menuitem" onClick={close}><ChatCircle size={18} />Hasna mengomentari token</button>
-            <button role="menuitem" onClick={close}><Star size={18} />Ikon baru ditambahkan</button>
-          </div>)}
-        </Menu>
-        <span className="small">Theme selector ada di topbar (Light / Dark / System). Search command: <kbd>Ctrl</kbd>+<kbd>K</kbd> atau tombol pencarian di topbar.</span>
+        <span className="small">Pusat notifikasi hidup ada di lonceng topbar dan demo lengkapnya di bawah. Theme selector juga di topbar (Light / Dark / System). Search command: <kbd>Ctrl</kbd>+<kbd>K</kbd>.</span>
       </div>
+    </Demo>
+    <Demo label="Pusat notifikasi — panel yang sama dengan lonceng topbar">
+      <NotificationDemo nav={nav} />
     </Demo>
     <CodeBlock title="Code block + copy button" code={`import { House } from "@phosphor-icons/react";\n\n<House size={24} weight="regular" />`} />
     <Guide use="Pola menghemat keputusan: pakai pola yang ada sebelum membuat varian baru."
@@ -937,7 +965,12 @@ function Changelog() {
   return (<>
     <SectionHead overline="Releases" title="Changelog" lead="Riwayat perubahan sistem desain. Versi mengikuti semver: mayor untuk perubahan token/komponen yang mematahkan, minor untuk tambahan, patch untuk perbaikan." />
     <ul className="timeline" style={{ marginTop: 20 }}>
-      <li><span className="t-dot" /><div className="row"><strong>2.2.0</strong><Badge tone="primary">Saat ini</Badge><span className="small">26 Desember 2026</span></div>
+      <li><span className="t-dot" /><div className="row"><strong>2.3.0</strong><Badge tone="primary">Saat ini</Badge><span className="small">26 Desember 2026</span></div>
+        <ul>
+          <li>Sistem notifikasi lengkap hasil riset Pinterest, Apple HIG, Material, GitHub, dan Linear: pusat notifikasi di lonceng topbar (badge belum-dibaca bermorph, grup waktu Hari ini/Kemarin/Lebih lama, filter Semua/Belum dibaca, tandai dibaca, hapus, tandai semua, empty state), toast bertumpuk maks 3 dengan empat jenis, satu aksi Urungkan, progress yang berhenti saat hover/fokus, serta banner inline dan notification card satu anatomi round.</li>
+          <li>Unread ditandai titik + tint + judul bold (bukan warna saja); error tetap bisa ditemukan di panel setelah toast hilang; data contoh ditandai contoh.</li>
+        </ul></li>
+      <li><span className="t-dot" /><div className="row"><strong>2.2.0</strong><span className="small">26 Desember 2026</span></div>
         <ul>
           <li>Halaman pertama menjadi dashboard landing page: hero dengan tile plush berlogo (komponen Originkit Plush Tile dipakai apa adanya, artwork-nya logo pemilik), kartu KPI, bento ringkasan, dan review seluruh elemen dengan komponen produksi yang hidup.</li>
           <li>Tombol Review Semua membawa pengunjung ke dokumentasi lengkap; tiap panel review mengarah ke section detailnya.</li>
@@ -985,7 +1018,7 @@ export const SECTIONS: SectionDef[] = [
   { id: 'feedback', label: 'Feedback', group: 'Components', icon: I(Bell), render: () => <Feedback /> },
   { id: 'overlays', label: 'Overlays', group: 'Components', icon: I(ArrowsOut), render: () => <Overlays /> },
   { id: 'data-display', label: 'Data Display', group: 'Components', icon: I(Table), render: () => <DataDisplay /> },
-  { id: 'layout-patterns', label: 'Layout Patterns', group: 'Patterns', icon: I(Layout), render: () => <LayoutPatterns /> },
+  { id: 'layout-patterns', label: 'Layout Patterns', group: 'Patterns', icon: I(Layout), render: (nav) => <LayoutPatterns nav={nav} /> },
   { id: 'responsive', label: 'Responsive Guidelines', group: 'Guidelines', icon: I(DeviceMobile), render: () => <Responsive /> },
   { id: 'accessibility', label: 'Accessibility', group: 'Guidelines', icon: I(PersonArmsSpread), render: () => <Accessibility /> },
   { id: 'dark-mode', label: 'Dark Mode', group: 'Guidelines', icon: I(Moon), render: () => <ThemeSection mode="dark" /> },

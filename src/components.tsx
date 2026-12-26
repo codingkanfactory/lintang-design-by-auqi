@@ -1,5 +1,7 @@
-import React, { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { CaretDown, Check, Copy, WarningCircle, X } from '@phosphor-icons/react';
+import { useToast } from './notifications';
+export { ToastProvider, useToast } from './notifications';
 
 export const BRAND = 'LINTA[\\\\]G';
 
@@ -11,33 +13,6 @@ export async function copyText(text: string): Promise<boolean> {
     let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; }
     ta.remove(); return ok;
   }
-}
-
-/* ---------- Toast ---------- */
-type Toast = { id: number; kind: 'success' | 'error' | 'info'; title: string; body?: string };
-const ToastCtx = createContext<(t: Omit<Toast, 'id'>) => void>(() => {});
-export const useToast = () => useContext(ToastCtx);
-export function ToastProvider({ children }: { children: React.ReactNode }) {
-  const [toasts, setToasts] = useState<Toast[]>([]);
-  const push = useCallback((t: Omit<Toast, 'id'>) => {
-    const id = Date.now() + Math.random();
-    setToasts((s) => [...s.slice(-3), { ...t, id }]);
-    setTimeout(() => setToasts((s) => s.filter((x) => x.id !== id)), 5200);
-  }, []);
-  return (
-    <ToastCtx.Provider value={push}>
-      {children}
-      <div className="toast-region" aria-live="polite" aria-atomic="false">
-        {toasts.map((t) => (
-          <div key={t.id} className={`toast ${t.kind === 'info' ? '' : t.kind}`} role="status">
-            {t.kind === 'success' ? <Check size={20} weight="bold" /> : t.kind === 'error' ? <WarningCircle size={20} weight="bold" /> : <Check size={20} />}
-            <div style={{ flex: 1 }}><strong>{t.title}</strong>{t.body ? <div className="small">{t.body}</div> : null}</div>
-            <button className="icon-btn" style={{ width: 32, height: 32 }} aria-label="Tutup notifikasi" onClick={() => setToasts((s) => s.filter((x) => x.id !== t.id))}><X size={16} /></button>
-          </div>
-        ))}
-      </div>
-    </ToastCtx.Provider>
-  );
 }
 
 /* ---------- Button ---------- */
@@ -143,8 +118,15 @@ export function ProgressCircle({ value, label }: { value: number; label: string 
     </svg>
   );
 }
-export function Alert({ tone = 'info', title, children, icon }: { tone?: 'info' | 'success' | 'warning' | 'error'; title: string; children?: React.ReactNode; icon: React.ReactNode }) {
-  return <div className={`alert ${tone}`} role={tone === 'error' ? 'alert' : 'status'}>{icon}<div><strong>{title}</strong>{children ? <p>{children}</p> : null}</div></div>;
+export function Alert({ tone = 'info', title, children, icon, action, onDismiss }: { tone?: 'info' | 'success' | 'warning' | 'error'; title: string; children?: React.ReactNode; icon: React.ReactNode; action?: { label: string; onAction: () => void }; onDismiss?: () => void }) {
+  return (
+    <div className={`banner banner-${tone}`} role={tone === 'error' ? 'alert' : 'status'}>
+      <span className={`notif-chip chip-${tone}`} aria-hidden>{icon}</span>
+      <div className="banner-text"><strong>{title}</strong>{children ? <p>{children}</p> : null}</div>
+      {action ? <button type="button" className="banner-action" onClick={action.onAction}>{action.label}</button> : null}
+      {onDismiss ? <button type="button" className="notif-icon-btn" aria-label={`Tutup banner: ${title}`} onClick={onDismiss}><X size={16} weight="bold" aria-hidden /></button> : null}
+    </div>
+  );
 }
 export function Tooltip({ label, children }: { label: string; children: React.ReactNode }) {
   return <span className="tooltip-wrap">{children}<span className="tooltip" role="tooltip">{label}</span></span>;

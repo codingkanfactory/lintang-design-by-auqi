@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Bell, CaretRight, CheckCircle, Command, GearSix, House, List, MagnifyingGlass, Moon, Shapes,
+  Bell, CaretRight, Command, GearSix, House, List, MagnifyingGlass, Moon, Shapes,
   SignOut, SlidersHorizontal, Sun, User, X,
 } from '@phosphor-icons/react';
 import { SECTIONS } from './sections';
-import { Avatar, BRAND, Button, IconButton, Menu, Segmented, ToastProvider, useOverlay, useToast } from './components';
+import { Avatar, BRAND, Button, IconButton, Menu, Segmented, useOverlay, useToast } from './components';
+import { NotificationBell, NotificationProvider } from './notifications';
 import { BrandLogo, useReducedMotion } from './motion';
 
 type ThemePref = 'light' | 'dark' | 'system';
@@ -126,7 +127,7 @@ function Shell() {
       <aside className={`sidebar${expanded ? ' expanded' : ''}`} aria-label="Navigasi dokumentasi">
         <div className="side-logo">
           <BrandLogo />
-          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.2</strong> : null}
+          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.3</strong> : null}
         </div>
         <nav aria-label="Section dokumentasi">{navList()}</nav>
       </aside>
@@ -149,15 +150,7 @@ function Shell() {
             { id: 'dark', label: 'Dark', icon: <Moon size={15} /> },
             { id: 'system', label: 'System' },
           ]} />
-          <Menu label="Pusat notifikasi" align="right" trigger={({ open, toggle }) => (
-            <button className="icon-btn" aria-label="Notifikasi, 2 belum dibaca" aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
-              <Bell size={20} /><span className="dot-badge">2</span></button>)}>
-            {(close) => (<div style={{ minWidth: 290 }}>
-              <p className="demo-label" style={{ padding: '8px 12px 2px' }}>Notifikasi (contoh)</p>
-              <button role="menuitem" onClick={close}><CheckCircle size={18} />Versi 2.0 siap ditinjau</button>
-              <button role="menuitem" onClick={close}><Shapes size={18} />Icon Library diperbarui</button>
-            </div>)}
-          </Menu>
+          <NotificationBell onOpenItem={(item) => { if (item.target) nav(item.target); }} />
           <Menu label="Menu profil" align="right" trigger={({ open, toggle }) => (
             <button className="icon-btn" aria-label="Menu profil Muhammad" aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
               <Avatar name="Muhammad Abdurrahman" size="sm" /></button>)}>
@@ -174,7 +167,7 @@ function Shell() {
           {current.render(nav)}
           <hr className="divider" />
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <p className="small">{BRAND} Design System 2.2 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
+            <p className="small">{BRAND} Design System 2.3 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
             <Button variant="ghost" size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Kembali ke atas</Button>
           </div>
         </main>
@@ -215,5 +208,5 @@ function Shell() {
 }
 
 export default function App() {
-  return <ToastProvider><Shell /></ToastProvider>;
+  return <NotificationProvider><Shell /></NotificationProvider>;
 }

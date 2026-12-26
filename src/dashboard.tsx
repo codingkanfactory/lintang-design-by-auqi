@@ -57,7 +57,7 @@ function PlushLogo() {
         />
       </Suspense>)}
       <span className="plush-chip chip-a"><Shapes size={16} weight="bold" aria-hidden />1.512 ikon</span>
-      <span className="plush-chip chip-b"><CheckCircle size={16} weight="bold" aria-hidden />Tes 79/79</span>
+      <span className="plush-chip chip-b"><CheckCircle size={16} weight="bold" aria-hidden />Tes 93/93</span>
     </div>
   );
 }
@@ -114,7 +114,7 @@ export function DashboardLanding({ nav }: { nav: (id: string) => void }) {
     {/* ---------- HERO DASHBOARD ---------- */}
     <section className="dash-hero" aria-label="Dashboard LINTANG Design System">
       <div className="dash-hero-text">
-        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.2</Badge>
+        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.3</Badge>
         <p className="overline" style={{ marginTop: 18 }}>
           <Scramble text="LINTANG Design System · Review seluruh elemen" speed={6} />
         </p>
@@ -138,7 +138,7 @@ export function DashboardLanding({ nav }: { nav: (id: string) => void }) {
         <Kpi icon={<Shapes size={22} weight="duotone" />} value={1512} label="ikon Phosphor terdokumentasi, tanpa satu pun terlewat" delta="lengkap" />
         <Kpi icon={<Stack size={22} weight="duotone" />} value={28} label="section dokumentasi interaktif" delta="5 kelompok" />
         <Kpi icon={<Palette size={22} weight="duotone" />} value={38} label="pasangan token lulus kontras AA" delta="light+dark" />
-        <Kpi icon={<ShieldCheck size={22} weight="duotone" />} value={79} suffix="/79" label="smoke + motion test runtime lulus" delta="terverifikasi" />
+        <Kpi icon={<ShieldCheck size={22} weight="duotone" />} value={93} suffix="/93" label="smoke + motion test runtime lulus" delta="terverifikasi" />
       </div>
     </section>
 
@@ -175,6 +175,7 @@ export function DashboardLanding({ nav }: { nav: (id: string) => void }) {
         <article className="dash-card">
           <p className="overline">Aktivitas terakhir</p>
           <ul className="activity">
+            <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.3.0</strong> — sistem notifikasi lengkap: panel lonceng, toast, banner</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.2.0</strong> — dashboard landing + tile plush berlogo</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.1.0</strong> — logo baru, morph, pinned, horizontal</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.0.0</strong> — token semantik + Icon Library penuh</span></li>
@@ -249,7 +250,7 @@ export function DashboardLanding({ nav }: { nav: (id: string) => void }) {
           </div>
         </ReviewCard>
 
-        <ReviewCard icon={<Bell size={22} weight="duotone" />} title="Feedback" desc="Alert, progress, toast" target="feedback" nav={nav}>
+        <ReviewCard icon={<Bell size={22} weight="duotone" />} title="Feedback" desc="Pusat notifikasi, toast, banner" target="feedback" nav={nav}>
           <Alert tone="success" icon={<CheckCircle size={22} weight="fill" />} title="Semua tes lulus">
             Smoke dan motion test hijau.
           </Alert>
@@ -257,7 +258,11 @@ export function DashboardLanding({ nav }: { nav: (id: string) => void }) {
             <div style={{ flex: 1 }}><Progress value={86} label="Cakupan review elemen" /></div>
             <ProgressCircle value={86} label="Cakupan review elemen 86 persen" />
           </div>
-          <Button variant="secondary" size="sm" onClick={() => toast({ kind: 'info', title: 'Toast dari dashboard', body: 'Feedback hidup, bukan gambar.' })}>Coba toast</Button>
+          <div className="row">
+            <Button variant="secondary" size="sm" onClick={() => toast({ kind: 'success', title: 'Toast dari dashboard', body: 'Feedback hidup, bukan gambar.' })}>Coba toast</Button>
+            <Button variant="ghost" size="sm" onClick={() => toast({ kind: 'info', title: 'Item dihapus (contoh)', action: { label: 'Urungkan', onAction: () => toast({ kind: 'success', title: 'Dibatalkan (contoh)' }) } })}>Toast + Urungkan</Button>
+          </div>
+          <p className="small" style={{ marginTop: 10 }}>Pusat notifikasi hidup ada di lonceng topbar: badge belum-dibaca, grup waktu, tandai dibaca.</p>
         </ReviewCard>
 
         <ReviewCard icon={<ArrowsOut size={22} weight="duotone" />} title="Overlays" desc="Modal, dropdown, tooltip" target="overlays" nav={nav}>

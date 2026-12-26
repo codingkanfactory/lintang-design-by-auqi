@@ -22,7 +22,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.2', await page.title());
+check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.3', await page.title());
 const h1 = await page.locator('h1').first().innerText();
 check('H1 teks brand LINTANG', h1.includes('LINTANG Design System'), h1);
 check('Dashboard landing tampil pertama', await page.locator('.dash-hero').isVisible());
@@ -37,6 +37,30 @@ check('Tombol Review Semua ke dokumentasi lengkap', (await page.locator('h1').fi
 await page.goto(BASE + '/#/overview', { waitUntil: 'networkidle' });
 await page.waitForTimeout(600);
 await page.screenshot({ path: shot('desktop-light-overview.png') });
+
+// Pusat notifikasi: badge, panel, filter, tandai dibaca, Esc + fokus kembali
+const bell = page.getByRole('button', { name: /Notifikasi, 4 belum dibaca/ });
+check('Badge lonceng menunjukkan 4 belum dibaca', await bell.isVisible());
+await bell.click();
+await page.waitForTimeout(450);
+check('Panel pusat notifikasi terbuka', await page.getByRole('dialog', { name: 'Pusat notifikasi' }).isVisible());
+check('Grup waktu Hari ini tampil', await page.getByText('Hari ini', { exact: false }).first().isVisible());
+await page.getByRole('button', { name: /Belum dibaca/ }).first().click();
+await page.waitForTimeout(250);
+check('Filter belum dibaca menampilkan 4 baris', await page.locator('.notif-panel .notif-row').count() === 4, `${await page.locator('.notif-panel .notif-row').count()} baris`);
+await page.locator('.notif-panel').getByRole('button', { name: /Tandai dibaca:/ }).first().click();
+await page.waitForTimeout(300);
+check('Tandai satu dibaca mengurangi badge jadi 3', await page.getByRole('button', { name: /Notifikasi, 3 belum dibaca/ }).isVisible());
+await page.getByRole('button', { name: 'Tandai semua dibaca' }).click();
+await page.waitForTimeout(300);
+check('Tandai semua: badge hilang', await page.locator('.notif-badge').count() === 0);
+check('Empty state semua sudah dibaca tampil', await page.locator('.notif-panel .notif-empty').getByText('Semua sudah dibaca').isVisible());
+await page.screenshot({ path: shot('desktop-light-notifications-empty.png') });
+await page.keyboard.press('Escape');
+await page.waitForTimeout(300);
+check('Panel tertutup via Esc', await page.getByRole('dialog', { name: 'Pusat notifikasi' }).count() === 0);
+const bellFocus = await page.evaluate(() => document.activeElement?.getAttribute('aria-label') || '');
+check('Fokus kembali ke lonceng', /Notifikasi/.test(bellFocus), `fokus: ${bellFocus}`);
 
 // Sidebar toggle
 const w0 = await page.locator('.sidebar').evaluate((el) => el.getBoundingClientRect().width);
@@ -113,6 +137,26 @@ await page.locator('.icon-cell').first().click();
 await page.waitForTimeout(250);
 check('Detail ikon + salin import tampil', await page.getByRole('button', { name: 'Salin import' }).isVisible());
 await page.screenshot({ path: shot('desktop-light-icon-library.png') });
+
+// Toast bertumpuk + banner + pusat notifikasi demo (kosongkan + urungkan)
+await page.goto(`${BASE}/#/feedback`, { waitUntil: 'networkidle' });
+for (const label of ['Toast sukses', 'Toast info', 'Toast peringatan', 'Toast error']) {
+  await page.getByRole('button', { name: label }).click();
+  await page.waitForTimeout(180);
+}
+check('Toast bertumpuk maksimal 3', await page.locator('.toast').count() === 3, `${await page.locator('.toast').count()} toast`);
+check('Toast error tampil dengan label Gagal', await page.locator('.toast-error').getByText(/Gagal menyimpan/).isVisible());
+await page.screenshot({ path: shot('desktop-light-toasts.png') });
+await page.locator('.toast').first().getByRole('button', { name: /Tutup toast/ }).click();
+await page.waitForTimeout(450);
+check('Toast bisa ditutup manual', await page.locator('.toast').count() === 2);
+await page.goto(`${BASE}/#/layout-patterns`, { waitUntil: 'networkidle' });
+await page.getByRole('button', { name: 'Kosongkan' }).click();
+await page.waitForTimeout(400);
+check('Empty state tidak ada notifikasi tampil', await page.getByText('Tidak ada notifikasi').first().isVisible());
+await page.getByRole('button', { name: 'Urungkan' }).first().click();
+await page.waitForTimeout(400);
+check('Urungkan memulihkan notifikasi contoh', await page.locator('.notif-row').count() > 0, `${await page.locator('.notif-row').count()} baris`);
 
 // Overflow di berbagai lebar (overview + forms + icon library)
 for (const width of [320, 375, 430, 768, 1024, 1280, 1440, 1920]) {
