@@ -1,0 +1,100 @@
+# LINTANG Design System 2.2
+
+Dashboard landing page dan dokumentasi component library **LINTANG Design System 2.2**. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
+
+## Menjalankan di Linux Mint
+
+Prasyarat: Node.js 20 atau lebih baru (cek dengan `node -v`) dan npm.
+
+```bash
+cd linta-g-design-system-2
+npm install
+npm run dev
+```
+
+Lalu buka **http://127.0.0.1:5173** di browser. Hentikan server dengan **Ctrl+C** di terminal.
+
+Build produksi dan pratinjaunya:
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run preview` menyajikan hasil build di http://127.0.0.1:4173. Folder `dist/` hasil build adalah situs statis yang bisa di-host di mana pun.
+
+## Skrip lain
+
+```bash
+npm run typecheck        # tsc --noEmit
+npm run icons:inventory  # bandingkan ekspor paket Phosphor vs katalog aplikasi
+npm run contrast         # hitung rasio kontras pasangan token utama (light & dark)
+node scripts/smoke.mjs   # smoke test runtime (server preview/dev harus hidup;
+                         # BASE_URL=http://127.0.0.1:5173 untuk dev server)
+npm run test:motion      # tes morph/hyper frame/parallax/pinned/horizontal/reduced-motion
+```
+
+Skrip inventaris ikon memakai sumber katalog yang sama dengan aplikasi (`src/iconFilter.js`), jadi hitungannya selalu konsisten: ikon kanonis terdokumentasi, alias akhiran `Icon`, alias lama terdepresiasi, ekspor non-ikon, serta hilang/duplikat/invalid (target 0/0/0). Paket Phosphor tidak mengekspor metadata kategori, jadi filter kelompok di Icon Library dibuat dari pola nama ikon dan dinyatakan jujur di UI.
+
+Catatan bundle: halaman Icon Library diimpor dinamis (lazy) karena katalog memuat seluruh ikon Phosphor; chunk utamanya tetap ringan dan chunk ikon hanya dimuat saat section itu dibuka. Ukuran terukur ada di `docs/HASIL-TES.md`.
+
+## Struktur proyek
+
+```
+index.html                  # judul + skrip anti-flash tema sebelum render
+public/
+  logo-lintanf-asli.svg     # logo baru asli pemilik (LINTANF.svg), byte identik
+  logo-light.svg            # crop viewBox varian kanan (logo hitam) + font tertanam
+  plush-logo.png            # artwork logo horizontal untuk tile plush (dari logo-light.svg)
+  logo-dark.svg             # crop viewBox varian kiri (logo putih di hitam), favicon
+src/
+  main.tsx                  # entry: font Montserrat lokal + CSS + App
+  App.tsx                   # shell: sidebar, topbar, bottom nav, command palette, tema
+  sections.tsx              # 28 section dokumentasi + registry SECTIONS
+  dashboard.tsx             # dashboard landing: hero plush berlogo, KPI, bento, review seluruh elemen
+  dashboard.css             # gaya dashboard landing (bento, kartu review, chip melayang)
+  originkit/PlushTile.tsx   # komponen Originkit Plush Tile, verbatim, jangan diedit
+  originkit/PlushTile.d.ts  # deklarasi tipe luar untuk pemakaian PlushTile
+  story.tsx                 # pinned prinsip + horizontal journey (hidup di bawah dashboard)
+  motion.tsx                # hook/komponen motion: Reveal, Scramble, Parallax, logo
+  motion.css                # lapisan morph menyeluruh + gaya cerita
+  components.tsx            # component library produksi (button, form, overlay, …)
+  IconLibrary.tsx           # katalog ikon penuh (lazy chunk)
+  iconFilter.js             # sumber kebenaran katalog ikon (app + skrip inventaris)
+  iconFilter.d.ts
+  tokens.css                # token semantik light/dark (satu sumber kebenaran)
+  app.css                   # gaya shell + komponen, memakai token
+scripts/
+  icon-inventory.mjs        # inventaris ikon
+  contrast.mjs              # rasio kontras token
+  smoke.mjs                 # smoke test headless Chromium + screenshot
+docs/
+  AKSESIBILITAS.md          # target WCAG 2.2 AA + angka kontras
+  HASIL-TES.md              # hasil tes yang benar-benar dijalankan
+screenshots/                # screenshot hasil smoke test
+```
+
+## Pemetaan section dokumentasi
+
+Semua 28 section yang diminta tersedia sebagai halaman tersendiri (hash routing, mis. `#/buttons`), dikelompokkan di sidebar:
+
+| Kelompok | Section |
+|---|---|
+| Mulai | Overview, Brand Identity, Design Principles |
+| Foundations | Foundations, Colors, Typography, Spacing, Border Radius, Elevation, Motion, Iconography, Icon Library |
+| Components | Buttons, Forms, Navigation, Cards, Feedback, Overlays, Data Display |
+| Patterns | Layout Patterns (calendar/date-range, file manager, code block, copy button, color picker, theme selector, profile menu, notification center, search command) |
+| Guidelines | Responsive Guidelines, Accessibility, Dark Mode, Light Mode, Usage Guidelines, Do and Don't, Component Playground, Changelog |
+
+Tidak ada kategori yang digabung atau dihilangkan. Tekan **Ctrl+K** untuk command palette dan melompat ke section mana pun.
+
+## Keputusan terkunci
+
+- Di teks biasa nama brand ditulis **LINTANG** (keputusan pemilik 26 Des 2026 malam, diterapkan di dashboard landing dan judul halaman). Di elemen logo, artwork logo tampil apa adanya tanpa diubah. Section dokumentasi lama masih memakai ejaan `LINTA[\\]G` lewat konstanta `BRAND`.
+- Logo baru tidak digambar ulang: berkas asli vertikal berisi dua varian berdampingan (kiri putih-di-hitam, kanan hitam); varian light/dark hanya crop `viewBox` per varian (240×1000) plus font Source Sans 3 tertanam agar teks logo tidak terpotong font fallback. Tampilan horizontal adalah rotasi CSS 90°; di sidebar ciut logo tampil vertikal apa adanya.
+- Motion menyeluruh (2.1.0): semua elemen bermorph, hyper frame kinetic + parallax, pinned section prinsip, horizontal journey lima langkah. `prefers-reduced-motion` mematikan parallax/pinned/horizontal/kinetic dan menampilkan keadaan akhir vertikal.
+- Dashboard landing (2.2.0): halaman pertama adalah dashboard dengan hero tile plush berlogo (komponen Originkit Plush Tile dipasang verbatim di `src/originkit/PlushTile.tsx`, artwork-nya logo pemilik `public/plush-logo.png`, lazy chunk, fallback logo statis bila WebGL2 tidak tersedia), kartu KPI, bento ringkasan, review seluruh elemen (12 panel komponen produksi hidup), dan tombol **Review Semua** menuju dokumentasi lengkap. Pinned prinsip dan horizontal journey tetap hidup di bawah dashboard.
+- Ikon Phosphor eksklusif; tidak ada Lucide/Material/FontAwesome/emoji sebagai ikon.
+- Komponen memakai token semantik dari `src/tokens.css`, bukan hex acak.
+- Data pada demo adalah data contoh realistis dan ditandai sebagai contoh.
+# lintang-design-by-auqi
