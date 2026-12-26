@@ -1,0 +1,149 @@
+// Smoke test runtime: jalankan terhadap server preview/dev yang sudah hidup.
+// Pemakaian: BASE_URL=http://127.0.0.1:4173 node scripts/smoke.mjs
+import { chromium } from 'playwright-core';
+import { mkdirSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
+const EXE = process.env.CHROMIUM_PATH || join(homedir(), '.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell');
+mkdirSync(new URL('../screenshots', import.meta.url), { recursive: true });
+const shot = (name) => fileURLToPath(new URL(`../screenshots/${name}`, import.meta.url));
+
+const results = [];
+const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); console.log(`${ok ? 'LULUS' : 'GAGAL'} ${name}${detail ? ' — ' + detail : ''}`); };
+
+const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 950 } });
+page.setDefaultTimeout(90000);
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e)));
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+
+await page.goto(BASE, { waitUntil: 'networkidle' });
+check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.2', await page.title());
+const h1 = await page.locator('h1').first().innerText();
+check('H1 teks brand LINTANG', h1.includes('LINTANG Design System'), h1);
+check('Dashboard landing tampil pertama', await page.locator('.dash-hero').isVisible());
+await page.waitForTimeout(2500);
+check('PlushTile berlogo ter-render (canvas)', await page.locator('[data-testid="plush-tile"] canvas').count() === 1);
+check('Review seluruh elemen 12 panel', await page.locator('.review-card').count() === 12, `${await page.locator('.review-card').count()} panel`);
+await page.getByTestId('review-semua').evaluate((el) => el.scrollIntoView());
+await page.waitForTimeout(700);
+await page.getByTestId('review-semua').evaluate((el) => el.click());
+await page.waitForTimeout(500);
+check('Tombol Review Semua ke dokumentasi lengkap', (await page.locator('h1').first().innerText()) === 'Fondasi');
+await page.goto(BASE + '/#/overview', { waitUntil: 'networkidle' });
+await page.waitForTimeout(600);
+await page.screenshot({ path: shot('desktop-light-overview.png') });
+
+// Sidebar toggle
+const w0 = await page.locator('.sidebar').evaluate((el) => el.getBoundingClientRect().width);
+await page.getByRole('button', { name: 'Perluas sidebar' }).click();
+await page.waitForTimeout(450);
+const w1 = await page.locator('.sidebar').evaluate((el) => el.getBoundingClientRect().width);
+check('Sidebar expand', w0 < 90 && w1 > 240, `${w0}px -> ${w1}px`);
+await page.screenshot({ path: shot('desktop-light-sidebar-expanded.png') });
+await page.getByRole('button', { name: 'Ciutkan sidebar' }).click();
+await page.waitForTimeout(450);
+
+// Tema dark + persistensi
+await page.getByRole('button', { name: 'Dark', exact: true }).first().click();
+await page.waitForTimeout(350);
+check('Tema dark aktif', await page.evaluate(() => document.documentElement.dataset.theme) === 'dark');
+check('Dashboard dark tampil', await page.locator('.dash-hero').isVisible());
+await page.screenshot({ path: shot('desktop-dark-overview.png') });
+await page.reload({ waitUntil: 'networkidle' });
+check('Tema persisten setelah reload', await page.evaluate(() => document.documentElement.dataset.theme) === 'dark');
+await page.getByRole('button', { name: 'Light', exact: true }).first().click();
+await page.waitForTimeout(300);
+
+// Command palette
+await page.keyboard.press('Control+k');
+await page.waitForTimeout(300);
+check('Command palette terbuka (Ctrl+K)', await page.getByRole('dialog', { name: 'Command palette' }).isVisible());
+await page.getByLabel('Cari section').fill('buttons');
+await page.waitForTimeout(200);
+await page.keyboard.press('Enter');
+await page.waitForTimeout(400);
+check('Command palette navigasi ke Buttons', (await page.locator('h1').first().innerText()) === 'Buttons');
+await page.screenshot({ path: shot('desktop-light-buttons.png') });
+
+// Dropdown (overlays) + modal + Esc + fokus kembali
+await page.goto(`${BASE}/#/overlays`, { waitUntil: 'networkidle' });
+await page.getByRole('button', { name: 'Dropdown' }).click();
+await page.waitForTimeout(250);
+check('Dropdown terbuka', await page.getByRole('menuitem', { name: /Edit/ }).isVisible());
+await page.keyboard.press('Escape');
+await page.getByRole('button', { name: 'Modal', exact: true }).click();
+await page.waitForTimeout(400);
+check('Modal terbuka', await page.getByRole('dialog', { name: /Modal contoh/ }).isVisible());
+await page.screenshot({ path: shot('desktop-light-modal.png') });
+await page.keyboard.press('Escape');
+await page.waitForTimeout(250);
+check('Modal tertutup via Esc', await page.getByRole('dialog', { name: /Modal contoh/ }).count() === 0);
+const focusBack = await page.evaluate(() => document.activeElement?.textContent?.trim());
+check('Fokus kembali ke pemicu modal', focusBack === 'Modal', `fokus: ${focusBack}`);
+
+// Validasi form
+await page.goto(`${BASE}/#/forms`, { waitUntil: 'networkidle' });
+await page.getByRole('button', { name: 'Kirim formulir' }).click();
+await page.waitForTimeout(350);
+check('Validasi form menampilkan error', await page.getByText('Nama minimal 3 karakter.').isVisible());
+await page.screenshot({ path: shot('desktop-light-forms.png') });
+await page.getByLabel('Nama lengkap').fill('Muhammad Abdurrahman');
+await page.getByLabel('Email', { exact: true }).fill('muhammad@contoh.id');
+await page.getByLabel(/Saya setuju/).check();
+await page.getByRole('button', { name: 'Kirim formulir' }).click();
+await page.waitForTimeout(350);
+check('Form valid terkirim (toast sukses)', await page.getByText(/Formulir terkirim/).isVisible());
+
+// Icon library: muat katalog, cari, hitung
+await page.goto(`${BASE}/#/icon-library`, { waitUntil: 'networkidle' });
+await page.waitForSelector('.icon-cell', { timeout: 20000 });
+const cellCount = await page.locator('.icon-cell').count();
+check('Katalog ikon render halaman pertama', cellCount === 120, `${cellCount} sel`);
+check('Hitungan katalog 1.512 tampil', await page.getByText('1.512').first().isVisible());
+await page.getByLabel('Cari ikon').fill('house');
+await page.waitForTimeout(400);
+const houseCount = await page.locator('.icon-cell').count();
+check('Pencarian ikon "house" menyaring', houseCount > 0 && houseCount < 120, `${houseCount} hasil`);
+await page.locator('.icon-cell').first().click();
+await page.waitForTimeout(250);
+check('Detail ikon + salin import tampil', await page.getByRole('button', { name: 'Salin import' }).isVisible());
+await page.screenshot({ path: shot('desktop-light-icon-library.png') });
+
+// Overflow di berbagai lebar (overview + forms + icon library)
+for (const width of [320, 375, 430, 768, 1024, 1280, 1440, 1920]) {
+  await page.setViewportSize({ width, height: 900 });
+  for (const route of ['overview', 'forms', 'buttons']) {
+    await page.goto(`${BASE}/#/${route}`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(250);
+    const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
+    check(`Tanpa overflow horizontal ${width}px #/${route}`, m.sw <= m.iw, `scrollWidth=${m.sw} innerWidth=${m.iw}`);
+  }
+}
+
+// Mobile: bottom nav + drawer + screenshot
+await page.setViewportSize({ width: 375, height: 812 });
+await page.goto(`${BASE}/#/overview`, { waitUntil: 'networkidle' });
+await page.waitForTimeout(350);
+check('Bottom navigation mobile tampil', await page.locator('.bottom-nav').isVisible());
+await page.screenshot({ path: shot('mobile-light-overview.png') });
+await page.locator('.bottom-nav').getByRole('button', { name: /semua/i }).click();
+await page.waitForTimeout(400);
+check('Drawer navigasi mobile terbuka', await page.getByRole('dialog', { name: 'Semua section dokumentasi' }).isVisible());
+await page.screenshot({ path: shot('mobile-light-drawer.png') });
+await page.getByRole('button', { name: 'Tutup navigasi' }).click();
+await page.evaluate(() => { localStorage.setItem('lintag-theme', 'dark'); });
+await page.reload({ waitUntil: 'networkidle' });
+await page.waitForTimeout(350);
+await page.screenshot({ path: shot('mobile-dark-overview.png') });
+check('Mobile dark aktif', await page.evaluate(() => document.documentElement.dataset.theme) === 'dark');
+
+check('Tidak ada error konsol/halaman', errors.length === 0, errors.slice(0, 3).join(' | '));
+await browser.close();
+const failed = results.filter((r) => !r.ok);
+console.log(`\n${results.length - failed.length}/${results.length} pemeriksaan lulus`);
+process.exit(failed.length ? 1 : 0);

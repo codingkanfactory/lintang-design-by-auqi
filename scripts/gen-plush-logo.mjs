@@ -1,0 +1,11 @@
+import { chromium } from 'playwright-core';
+import { homedir } from 'node:os'; import { join } from 'node:path'; import { readFileSync } from 'node:fs';
+const EXE = join(homedir(), '.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell');
+const svg = readFileSync('public/logo-light.svg').toString('base64');
+const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 1024, height: 1024 } });
+await page.setContent(`<body style="margin:0;background:transparent"><img src="data:image/svg+xml;base64,${svg}" style="position:absolute;left:50%;top:50%;width:226px;height:auto;transform:translate(-50%,-50%) rotate(90deg)"></body>`);
+await page.waitForTimeout(600);
+await page.screenshot({ path: 'public/plush-logo.png', omitBackground: true });
+await browser.close();
+console.log('ok');
