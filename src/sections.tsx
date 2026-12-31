@@ -16,6 +16,7 @@ import {
 } from './components';
 import { BrandLogo, Reveal, Scramble } from './motion';
 import { DashboardLanding } from './dashboard';
+import { LogoPhilosophy } from './philosophy';
 import { Banner, NotificationCard, NotificationList, useNotifications } from './notifications';
 
 const IconLibrary = lazy(() => import('./IconLibrary'));
@@ -23,9 +24,12 @@ export type SectionDef = { id: string; label: string; group: string; icon: React
 const I = (C: React.ElementType) => <C size={21} />;
 
 /* ================= FOUNDATIONS ================= */
-function Brand() {
+function Brand({ nav }: { nav: (id: string) => void }) {
   return (<>
-    <SectionHead overline="Brand Identity" title={`Identitas ${BRAND}`} lead="Nama brand ditulis LINTA[\\]G — dua backslash di dalam kurung siku adalah bagian dari identitas, bukan kesalahan ketik. Jangan pernah menuliskannya sebagai LINTANG atau dengan satu backslash." />
+    <SectionHead overline="Brand Identity" title="Identitas LINTANG" lead="Di teks biasa nama brand ditulis LINTANG. Di elemen logo, artwork logo tampil apa adanya dan tidak diubah. Konsep asal namanya, LINTA[\\]G dengan dua backslash di dalam kurung array, adalah filosofinya — dijelaskan lengkap di halaman Filosofi Logo." />
+    <div className="row" style={{ marginBottom: 8 }}>
+      <Button icon={<Star size={17} weight="fill" />} onClick={() => nav('filosofi-logo')} data-testid="brand-ke-filosofi">Mengapa mengambil nama LINTANG?</Button>
+    </div>
     <DualTheme label="Logo resmi">
       <BrandLogo style={{ width: 'min(320px, 100%)' }} />
       <p className="small" style={{ marginTop: 12 }}>Logo baru dari berkas pemilik (LINTANF.svg), desainnya dipakai apa adanya dan disusun horizontal. Berkas aslinya vertikal berisi dua varian berdampingan; varian light/dark hanya crop viewBox per varian plus font Source Sans 3 tertanam agar teks logo tidak terpotong. Bentuk tidak digambar ulang dan tidak diubah.</p>
@@ -33,9 +37,10 @@ function Brand() {
     <div className="grid grid-2">
       <div className="card"><h4>Penulisan nama</h4>
         <ul>
-          <li>Benar: <strong>{BRAND}</strong> (dua backslash).</li>
-          <li>Salah: LINTANG, LINTA[\]G (satu backslash), Linta G.</li>
-          <li>Di kode JSX tulis sebagai string: <code>{'{"LINTA[\\\\\\\\]G"}'}</code> atau konstanta <code>BRAND</code> agar tampil dua backslash.</li>
+          <li>Teks biasa: <strong>LINTANG</strong> — judul, paragraf, label, percakapan.</li>
+          <li>Elemen logo: artwork logo apa adanya, bentuk tidak diubah.</li>
+          <li>Konsep asal: <strong>LINTANG</strong> (dua backslash di kurung array) — asal-usul dan filosofi nama, dibedah di halaman Filosofi Logo.</li>
+          <li>Salah: menulis konsepnya dengan satu backslash, atau menggambar ulang logonya.</li>
         </ul></div>
       <div className="card"><h4>Logo</h4>
         <ul>
@@ -159,7 +164,7 @@ function Typography() {
     <SectionHead overline="Foundations" title="Typography" lead="Montserrat untuk semua teks antarmuka, dimuat lokal lewat @fontsource agar bekerja offline. Kode memakai JetBrains Mono bila tersedia, jatuh ke monospace sistem." />
     <div className="demo">
       {rows.map(([name, spec, style]) => (
-        <div className="type-row" key={name}><span style={{ ...style, minWidth: 0 }}>{name} — {BRAND}</span><span className="spec">{spec}</span></div>
+        <div className="type-row" key={name}><span style={{ ...style, minWidth: 0 }}>{name} — LINTANG</span><span className="spec">{spec}</span></div>
       ))}
     </div>
     <p>Judul rata kiri secara bawaan; teks tengah hanya untuk empty state dan dialog konfirmasi pendek. Panjang baris body maksimal ±72 karakter.</p>
@@ -546,7 +551,7 @@ function Feedback() {
         <Banner tone="warning" title="Sesi akan berakhir" action={{ label: 'Perpanjang sesi', onAction: () => toast({ kind: 'success', title: 'Sesi diperpanjang (contoh)' }) }}>
           Banner menetap sampai kamu bertindak atau menutupnya; bukan untuk kabar sesaat.
         </Banner>
-        <Banner tone="info" title="Versi 2.3.0 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
+        <Banner tone="info" title="Versi 2.4.0 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
           Sistem notifikasi baru bisa dicoba di lonceng topbar dan section ini.
         </Banner>
       </div>
@@ -857,7 +862,7 @@ function ThemeSection({ mode }: { mode: 'dark' | 'light' }) {
         : 'Latar #F7F8FC, permukaan putih, primary #2341C4 penuh, accent #F0FFFA sebagai permukaan lembut. Tema bawaan untuk dokumentasi dan formulir panjang.'} />
     <div className="theme-pane" data-theme={mode}>
       <p className="demo-label">Pratinjau {mode}</p>
-      <BrandLogo style={{ width: 'min(300px, 100%)' }} label={`Logo ${BRAND} ${mode}`} />
+      <BrandLogo style={{ width: 'min(300px, 100%)' }} label={`Logo LINTANG ${mode}`} />
       <h3 style={{ marginTop: 16 }}>Judul di tema {mode}</h3>
       <p>Teks sekunder tetap terbaca; aksi utama tetap paling menonjol.</p>
       <div className="row"><Button>Aksi utama</Button><Button variant="secondary">Sekunder</Button><Badge tone="accent">Accent</Badge><Badge tone="success">Berhasil</Badge></div>
@@ -965,7 +970,13 @@ function Changelog() {
   return (<>
     <SectionHead overline="Releases" title="Changelog" lead="Riwayat perubahan sistem desain. Versi mengikuti semver: mayor untuk perubahan token/komponen yang mematahkan, minor untuk tambahan, patch untuk perbaikan." />
     <ul className="timeline" style={{ marginTop: 20 }}>
-      <li><span className="t-dot" /><div className="row"><strong>2.3.0</strong><Badge tone="primary">Saat ini</Badge><span className="small">26 Desember 2026</span></div>
+      <li><span className="t-dot" /><div className="row"><strong>2.4.0</strong><Badge tone="primary">Saat ini</Badge><span className="small">26 Desember 2026</span></div>
+        <ul>
+          <li>Halaman khusus <strong>Filosofi Logo</strong> (section ke-29, grup Mulai): mengapa mengambil nama LINTANG — bintang sebagai pemandu arah, standar tertinggi, dan titik fokus; anatomi konsep {BRAND} (escape + kurung array menjembatani seni dan kode); array [ design, sistem, deploy ]; ruang aman, ukuran minimum, dan Do &amp; Don’t logo visual.</li>
+          <li>Aturan teks diselaraskan di Brand Identity, footer, dan label logo: teks biasa ditulis LINTANG, artwork logo apa adanya; konsep {BRAND} dijelaskan sebagai asal-usul/filosofi, bukan dihapus.</li>
+          <li>Hitungan section diperbarui jujur 28 → 29 di KPI dashboard, chart section per kelompok (Mulai 4), dan teks review.</li>
+        </ul></li>
+      <li><span className="t-dot" /><div className="row"><strong>2.3.0</strong><span className="small">26 Desember 2026</span></div>
         <ul>
           <li>Sistem notifikasi lengkap hasil riset Pinterest, Apple HIG, Material, GitHub, dan Linear: pusat notifikasi di lonceng topbar (badge belum-dibaca bermorph, grup waktu Hari ini/Kemarin/Lebih lama, filter Semua/Belum dibaca, tandai dibaca, hapus, tandai semua, empty state), toast bertumpuk maks 3 dengan empat jenis, satu aksi Urungkan, progress yang berhenti saat hover/fokus, serta banner inline dan notification card satu anatomi round.</li>
           <li>Unread ditandai titik + tint + judul bold (bukan warna saja); error tetap bisa ditemukan di panel setelah toast hilang; data contoh ditandai contoh.</li>
@@ -1000,7 +1011,8 @@ function Changelog() {
 
 export const SECTIONS: SectionDef[] = [
   { id: 'overview', label: 'Dashboard', group: 'Mulai', icon: I(House), render: (nav) => <DashboardLanding nav={nav} /> },
-  { id: 'brand', label: 'Brand Identity', group: 'Mulai', icon: I(Sparkle), render: () => <Brand /> },
+  { id: 'brand', label: 'Brand Identity', group: 'Mulai', icon: I(Sparkle), render: (nav) => <Brand nav={nav} /> },
+  { id: 'filosofi-logo', label: 'Filosofi Logo', group: 'Mulai', icon: I(Star), render: (nav) => <LogoPhilosophy nav={nav} /> },
   { id: 'principles', label: 'Design Principles', group: 'Mulai', icon: I(Compass), render: () => <Principles /> },
   { id: 'foundations', label: 'Foundations', group: 'Foundations', icon: I(Stack), render: (nav) => <Foundations nav={nav} /> },
   { id: 'colors', label: 'Colors', group: 'Foundations', icon: I(Palette), render: () => <Colors /> },

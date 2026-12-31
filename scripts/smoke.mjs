@@ -10,6 +10,9 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:4173';
 const EXE = process.env.CHROMIUM_PATH || join(homedir(), '.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell');
 mkdirSync(new URL('../screenshots', import.meta.url), { recursive: true });
 const shot = (name) => fileURLToPath(new URL(`../screenshots/${name}`, import.meta.url));
+const PUB = join(homedir(), 'workspace/your_files/linta-g-design-system-2-screenshots');
+mkdirSync(PUB, { recursive: true });
+const pubShot = (name) => join(PUB, name);
 
 const results = [];
 const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); console.log(`${ok ? 'LULUS' : 'GAGAL'} ${name}${detail ? ' — ' + detail : ''}`); };
@@ -22,7 +25,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.3', await page.title());
+check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.4', await page.title());
 const h1 = await page.locator('h1').first().innerText();
 check('H1 teks brand LINTANG', h1.includes('LINTANG Design System'), h1);
 check('Dashboard landing tampil pertama', await page.locator('.dash-hero').isVisible());
@@ -37,6 +40,44 @@ check('Tombol Review Semua ke dokumentasi lengkap', (await page.locator('h1').fi
 await page.goto(BASE + '/#/overview', { waitUntil: 'networkidle' });
 await page.waitForTimeout(600);
 await page.screenshot({ path: shot('desktop-light-overview.png') });
+
+// Halaman Filosofi Logo: dari dashboard, logo light/dark, anatomi, array, sidebar
+check('Hitungan 29 section konsisten di dashboard', await page.getByText('29 section dokumentasi').first().isVisible());
+await page.getByTestId('ke-filosofi-logo').click();
+await page.waitForTimeout(700);
+check('Tombol dashboard membuka Filosofi Logo', await page.getByTestId('filosofi-page').isVisible());
+check('H1 Mengapa namanya LINTANG', (await page.locator('h1').first().innerText()).includes('Mengapa namanya LINTANG'));
+check('Logo besar tampil di hero filosofi', await page.locator('.philo-hero-logo .brand-logo').isVisible());
+check('Logo varian light tampil', await page.locator('.theme-pane[data-theme="light"] .only-light-logo').first().isVisible());
+check('Logo varian dark tampil', await page.locator('.theme-pane[data-theme="dark"] .only-dark-logo').first().isVisible());
+check('Tiga makna bintang tampil', await page.locator('.philo-meaning').count() === 3, `${await page.locator('.philo-meaning').count()} kartu`);
+const anatomi = await page.locator('.philo-anatomy').innerText();
+check('Anatomi konsep dua backslash tampil', anatomi.includes('[\\\\]'), anatomi.replace(/\n/g, ' | ').slice(0, 90));
+check('Tiga kartu array index tampil', await page.locator('.philo-array').count() === 3);
+await page.screenshot({ path: pubShot('37-desktop-light-filosofi-logo.png') });
+await page.locator('.philo-anatomy').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+await page.waitForTimeout(650);
+await page.screenshot({ path: pubShot('38-desktop-light-filosofi-anatomi-array.png') });
+await page.getByRole('button', { name: /Lihat motion/ }).click();
+await page.waitForTimeout(500);
+check('Tautan array deploy membuka Motion', (await page.locator('h1').first().innerText()) === 'Motion');
+await page.locator('.sidebar').getByRole('button', { name: 'Filosofi Logo' }).click();
+await page.waitForTimeout(600);
+check('Sidebar membuka Filosofi Logo', await page.getByTestId('filosofi-page').isVisible());
+check('Positioning satu array terpadu tampil', await page.getByText('Satu array terpadu. Tanpa terjemahan ulang.').isVisible());
+await page.locator('.philo-positioning').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+await page.waitForTimeout(650);
+await page.screenshot({ path: pubShot('41-desktop-light-filosofi-array-positioning.png') });
+await page.getByRole('button', { name: 'Dark', exact: true }).first().click();
+await page.waitForTimeout(450);
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(350);
+check('Filosofi Logo tampil di dark', await page.locator('.philo-hero').isVisible());
+await page.screenshot({ path: pubShot('39-desktop-dark-filosofi-logo.png') });
+await page.getByRole('button', { name: 'Light', exact: true }).first().click();
+await page.waitForTimeout(350);
+await page.goto(BASE + '/#/overview', { waitUntil: 'networkidle' });
+await page.waitForTimeout(500);
 
 // Pusat notifikasi: badge, panel, filter, tandai dibaca, Esc + fokus kembali
 const bell = page.getByRole('button', { name: /Notifikasi, 4 belum dibaca/ });
@@ -161,7 +202,7 @@ check('Urungkan memulihkan notifikasi contoh', await page.locator('.notif-row').
 // Overflow di berbagai lebar (overview + forms + icon library)
 for (const width of [320, 375, 430, 768, 1024, 1280, 1440, 1920]) {
   await page.setViewportSize({ width, height: 900 });
-  for (const route of ['overview', 'forms', 'buttons']) {
+  for (const route of ['overview', 'forms', 'buttons', 'filosofi-logo']) {
     await page.goto(`${BASE}/#/${route}`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(250);
     const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
@@ -174,6 +215,15 @@ await page.setViewportSize({ width: 375, height: 812 });
 await page.goto(`${BASE}/#/overview`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(350);
 check('Bottom navigation mobile tampil', await page.locator('.bottom-nav').isVisible());
+await page.goto(BASE + '/#/filosofi-logo', { waitUntil: 'networkidle' });
+await page.waitForTimeout(600);
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(300);
+check('Filosofi Logo tampil di mobile', await page.locator('.philo-hero').isVisible());
+await page.waitForFunction(() => /pemandu arah\.|standar tertinggi\.|titik fokus\./.test(document.querySelector('.philo-hero .lead')?.textContent || ''), null, { timeout: 20000, polling: 250 }).catch(() => {});
+await page.screenshot({ path: pubShot('40-mobile-light-filosofi-logo.png') });
+await page.goto(BASE + '/#/overview', { waitUntil: 'networkidle' });
+await page.waitForTimeout(350);
 await page.screenshot({ path: shot('mobile-light-overview.png') });
 await page.locator('.bottom-nav').getByRole('button', { name: /semua/i }).click();
 await page.waitForTimeout(400);

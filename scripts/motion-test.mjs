@@ -153,6 +153,9 @@ const rmWord = await rm.locator('.morph-word').innerText();
 check('Reduced-motion: kata final langsung tampil', ['Bulat.', 'Taktil.', 'Hidup.', 'Konsisten.'].includes(rmWord), rmWord);
 check('Reduced-motion: dashboard + plush tampil', await rm.locator('.dash-hero').isVisible());
 await rm.screenshot({ path: shot('30-desktop-reduced-motion-dashboard.png') });
+await rm.goto(`${BASE}/#/filosofi-logo`, { waitUntil: 'networkidle' });
+await rm.waitForTimeout(500);
+check('Reduced-motion: Filosofi Logo keadaan akhir terbaca', (await rm.locator('h1').first().innerText()).includes('Mengapa namanya LINTANG'));
 check('Reduced-motion: tanpa error halaman', rmErrors.length === 0, rmErrors.join(' | '));
 
 check('Tidak ada error konsol/halaman', errors.length === 0, errors.slice(0, 3).join(' | '));

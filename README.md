@@ -1,6 +1,6 @@
-# LINTANG Design System 2.3
+# LINTANG Design System 2.4
 
-Dashboard landing page dan dokumentasi component library **LINTANG Design System 2.3**. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
+Dashboard landing page, halaman Filosofi Logo, dan dokumentasi component library **LINTANG Design System 2.4**. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
 
 ## Menjalankan di Linux Mint
 
@@ -50,7 +50,9 @@ public/
 src/
   main.tsx                  # entry: font Montserrat lokal + CSS + App
   App.tsx                   # shell: sidebar, topbar, bottom nav, command palette, tema
-  sections.tsx              # 28 section dokumentasi + registry SECTIONS
+  sections.tsx              # 29 section dokumentasi + registry SECTIONS
+  philosophy.tsx            # halaman khusus Filosofi Logo (mengapa nama LINTANG)
+  philosophy.css            # gaya halaman filosofi (hero, anatomi, array, positioning)
   dashboard.tsx             # dashboard landing: hero plush berlogo, KPI, bento, review seluruh elemen
   dashboard.css             # gaya dashboard landing (bento, kartu review, chip melayang)
   originkit/PlushTile.tsx   # komponen Originkit Plush Tile, verbatim, jangan diedit
@@ -78,11 +80,11 @@ screenshots/                # screenshot hasil smoke test
 
 ## Pemetaan section dokumentasi
 
-Semua 28 section yang diminta tersedia sebagai halaman tersendiri (hash routing, mis. `#/buttons`), dikelompokkan di sidebar:
+Semua 29 section tersedia sebagai halaman tersendiri (hash routing, mis. `#/buttons`), dikelompokkan di sidebar:
 
 | Kelompok | Section |
 |---|---|
-| Mulai | Overview, Brand Identity, Design Principles |
+| Mulai | Overview (Dashboard), Brand Identity, Filosofi Logo, Design Principles |
 | Foundations | Foundations, Colors, Typography, Spacing, Border Radius, Elevation, Motion, Iconography, Icon Library |
 | Components | Buttons, Forms, Navigation, Cards, Feedback, Overlays, Data Display |
 | Patterns | Layout Patterns (calendar/date-range, file manager, code block, copy button, color picker, theme selector, profile menu, notification center, search command) |
@@ -92,11 +94,12 @@ Tidak ada kategori yang digabung atau dihilangkan. Tekan **Ctrl+K** untuk comman
 
 ## Keputusan terkunci
 
-- Di teks biasa nama brand ditulis **LINTANG** (keputusan pemilik 26 Des 2026 malam, diterapkan di dashboard landing dan judul halaman). Di elemen logo, artwork logo tampil apa adanya tanpa diubah. Section dokumentasi lama masih memakai ejaan `LINTA[\\]G` lewat konstanta `BRAND`.
+- Di teks biasa nama brand ditulis **LINTANG** (keputusan pemilik 26 Des 2026 malam, diterapkan di dashboard landing dan judul halaman). Di elemen logo, artwork logo tampil apa adanya tanpa diubah. Konsep asal `LINTA[\\]G` (dua backslash di kurung array) dijelaskan sebagai filosofi di halaman Filosofi Logo dan Brand Identity; konstanta `BRAND` hanya untuk menampilkan konsep itu.
 - Logo baru tidak digambar ulang: berkas asli vertikal berisi dua varian berdampingan (kiri putih-di-hitam, kanan hitam); varian light/dark hanya crop `viewBox` per varian (240×1000) plus font Source Sans 3 tertanam agar teks logo tidak terpotong font fallback. Tampilan horizontal adalah rotasi CSS 90°; di sidebar ciut logo tampil vertikal apa adanya.
 - Motion menyeluruh (2.1.0): semua elemen bermorph, hyper frame kinetic + parallax, pinned section prinsip, horizontal journey lima langkah. `prefers-reduced-motion` mematikan parallax/pinned/horizontal/kinetic dan menampilkan keadaan akhir vertikal.
 - Dashboard landing (2.2.0): halaman pertama adalah dashboard dengan hero tile plush berlogo (komponen Originkit Plush Tile dipasang verbatim di `src/originkit/PlushTile.tsx`, artwork-nya logo pemilik `public/plush-logo.png`, lazy chunk, fallback logo statis bila WebGL2 tidak tersedia), kartu KPI, bento ringkasan, review seluruh elemen (12 panel komponen produksi hidup), dan tombol **Review Semua** menuju dokumentasi lengkap. Pinned prinsip dan horizontal journey tetap hidup di bawah dashboard.
 - Ikon Phosphor eksklusif; tidak ada Lucide/Material/FontAwesome/emoji sebagai ikon.
 - Komponen memakai token semantik dari `src/tokens.css`, bukan hex acak.
 - Sistem notifikasi (2.3.0): pusat notifikasi di lonceng topbar (badge belum-dibaca bermorph dibatasi 9+, grup waktu Hari ini/Kemarin/Lebih lama, filter Semua/Belum dibaca, tandai dibaca/hapus/tandai semua, empty state), toast bertumpuk maks 3 empat jenis dengan satu aksi (Urungkan) dan progress berhenti saat hover/fokus, banner inline, notification card — satu anatomi round, state bersama lewat `NotificationProvider`. Risetnya di `docs/RISET.md` bagian 7. Data notifikasi adalah contoh dan ditandai contoh; tidak dikirim ke server.
+- Filosofi Logo (2.4.0): halaman khusus mengapa mengambil nama LINTANG — bintang sebagai pemandu arah, standar tertinggi, titik fokus; anatomi konsep asal (escape + kurung array menjembatani seni dan kode); array [ design, sistem, deploy ] (Soft Pastel / Tactile Precision / Adaptive Motion); ruang aman, ukuran minimum, Do & Don't logo visual. Makna resmi dari pemilik (2026-12-15), tidak dikarang ulang. Terjangkau dari sidebar grup Mulai, tombol "Mengapa LINTANG?" di dashboard, dan Brand Identity. Jumlah section 29.
 - Data pada demo adalah data contoh realistis dan ditandai sebagai contoh.

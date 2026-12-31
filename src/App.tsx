@@ -4,7 +4,7 @@ import {
   SignOut, SlidersHorizontal, Sun, User, X,
 } from '@phosphor-icons/react';
 import { SECTIONS } from './sections';
-import { Avatar, BRAND, Button, IconButton, Menu, Segmented, useOverlay, useToast } from './components';
+import { Avatar, Button, IconButton, Menu, Segmented, useOverlay, useToast } from './components';
 import { NotificationBell, NotificationProvider } from './notifications';
 import { BrandLogo, useReducedMotion } from './motion';
 
@@ -127,7 +127,7 @@ function Shell() {
       <aside className={`sidebar${expanded ? ' expanded' : ''}`} aria-label="Navigasi dokumentasi">
         <div className="side-logo">
           <BrandLogo />
-          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.3</strong> : null}
+          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.4</strong> : null}
         </div>
         <nav aria-label="Section dokumentasi">{navList()}</nav>
       </aside>
@@ -167,7 +167,7 @@ function Shell() {
           {current.render(nav)}
           <hr className="divider" />
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <p className="small">{BRAND} Design System 2.3 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
+            <p className="small">LINTANG Design System 2.4 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
             <Button variant="ghost" size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Kembali ke atas</Button>
           </div>
         </main>

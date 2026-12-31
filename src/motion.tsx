@@ -23,7 +23,7 @@ export function useReducedMotion(): boolean {
     Di sini hanya diputar 90 derajat lewat CSS, bentuk tidak diubah. */
 export function BrandLogo({ className = '', style, label }: { className?: string; style?: React.CSSProperties; label?: string }) {
   return (
-    <span className={`brand-logo ${className}`} style={style} role="img" aria-label={label || 'Logo LINTA[\\\\]G'}>
+    <span className={`brand-logo ${className}`} style={style} role="img" aria-label={label || 'Logo LINTANG'}>
       <img src="/logo-light.svg" alt="" aria-hidden className="only-light-logo" />
       <img src="/logo-dark.svg" alt="" aria-hidden className="only-dark-logo" />
     </span>

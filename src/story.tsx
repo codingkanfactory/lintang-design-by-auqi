@@ -53,7 +53,7 @@ function HeroStory({ nav }: { nav: (id: string) => void }) {
         </div>
         <div className="hero-stats" aria-label="Angka sistem desain">
           <div className="hero-stat"><strong><CountUp value={1512} /></strong><span className="small">ikon Phosphor terdokumentasi, tanpa satu pun terlewat</span></div>
-          <div className="hero-stat"><strong><CountUp value={28} /></strong><span className="small">section dokumentasi interaktif</span></div>
+          <div className="hero-stat"><strong><CountUp value={29} /></strong><span className="small">section dokumentasi interaktif</span></div>
           <div className="hero-stat"><strong><CountUp value={38} /></strong><span className="small">pasangan token lulus kontras AA</span></div>
           <div className="hero-stat"><strong><CountUp value={47} suffix="/47" /></strong><span className="small">smoke test runtime lulus</span></div>
         </div>

@@ -163,3 +163,25 @@ Hasil tes yang benar-benar dijalankan:
 - Folder bernama mengandung spasi + "(3)" diverifikasi lagi jalan (perbaikan `decodeURIComponent` 2.2.1 utuh).
 
 Batas jujur: belum diuji di perangkat fisik/laptop pemilik dan pembaca layar nyata; perilaku sentuh dan performa GPU PlushTile tetap menunggu verdict pemilik.
+
+## Versi 2.4.0 — Halaman Filosofi Logo (26 Desember 2026)
+
+Perintah pemilik: halaman khusus filosofi logo dan mengapa mengambil nama LINTANG. Makna yang ditampilkan adalah makna resmi pemilik (2026-12-15), tidak dikarang ulang: nama dibaca fonetik LINTANG = bintang (pemandu arah, standar tertinggi, titik fokus); konsep asal LINTA[\\]G, dua backslash di kurung array = escape/syntax menjembatani seni dan kode antara desainer dan developer; array [ design, sistem, deploy ] = Soft Pastel / Tactile Precision / Adaptive Motion; positioning "Satu array terpadu. Tanpa terjemahan ulang. Dari sketsa pastel hingga produksi."
+
+Yang dibangun (`src/philosophy.tsx` + `src/philosophy.css`, route `#/filosofi-logo`, grup Mulai sesudah Brand Identity; terjangkau dari sidebar, tombol "Mengapa LINTANG?" di hero dashboard, Brand Identity, dan notifikasi contoh):
+
+- Pembuka bercerita: hyper-frame mengunci "Mengapa mengambil nama LINTANG?", kata morph pemandu arah/standar tertinggi/titik fokus, parallax glyph kurung dan bintang, logo besar apa adanya, varian light/dark berdampingan.
+- Tiga makna bintang divisualkan: diagram jalur titik menuju bintang (pemandu arah), podium bertingkat berbintang (standar tertinggi), cincin konsentris berbintang (titik fokus), ikon Phosphor round.
+- Anatomi konsep LINTA + [\\] + G, aturan teks biasa LINTANG vs artwork logo apa adanya, susunan horizontal, diagram ruang aman (≥ tinggi huruf L), ukuran minimum digital 96px (panduan sistem ini), Do & Don't visual (benar / jangan regangkan / jangan ganti warna / jangan tambah efek; contoh salah dari salinan tampilan, berkas logo tidak diubah).
+- Tiga kartu array index[0..2] bermorph dengan tautan nyata ke Colors, Buttons, Motion; band positioning penutup dengan Review Semua dan Brand Identity.
+- Brand Identity, footer, dan label aria logo diselaraskan ke aturan teks LINTANG; konsep asal dijelaskan sebagai filosofi, sejarahnya tidak dihapus (dicatat di changelog 2.4.0). Jumlah section 28 → 29 diperbarui di KPI dashboard, chart per kelompok (Mulai 4), teks review, dan story.
+
+Hasil tes yang benar-benar dijalankan:
+
+- TypeScript (`tsc --noEmit`) bersih; build produksi bersih.
+- Smoke test **86/86 lulus** (naik dari 64; pemeriksaan filosofi baru: hitungan 29 section konsisten, tombol dashboard membuka halaman, H1, logo hero, varian light/dark tampil, 3 kartu makna, anatomi dua backslash tampil, 3 kartu array, tautan array ke Motion, sidebar membuka halaman, positioning tampil, dark tampil, mobile tampil; overflow route `#/filosofi-logo` nol di 320/375/430/768/1024/1280/1440/1920px) + nol error konsol/halaman. Dijalankan dua kali; run terakhir sesudah perbaikan kontras teks positioning yang ditemukan dari screenshot.
+- Motion test **30/30 lulus** (termasuk reduced-motion: Filosofi Logo keadaan akhir terbaca); total dashboard 116/116.
+- Inventaris ikon bersih (1.512, 0 hilang/duplikat/invalid); kontras semua pasangan lulus AA.
+- Screenshot baru 37–41 (desktop light, anatomi, desktop dark, mobile, array+positioning) dibuka dan diperiksa visual; teks positioning yang semula gelap di atas primary dan kata morph yang tertangkap di tengah scramble diperbaiki lalu diambil ulang.
+
+Batas jujur: belum diuji di perangkat fisik/laptop pemilik dan pembaca layar nyata; ukuran minimum 96px dan ruang aman adalah panduan sistem ini, bukan ketentuan tertulis pemilik.
