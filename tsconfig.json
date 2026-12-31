@@ -19,6 +19,9 @@
     "paths": {
       "originkit/PlushTile": [
         "src/originkit/PlushTile.d.ts"
+      ],
+      "@/components/originkit/*": [
+        "src/originkit/*"
       ]
     }
   },

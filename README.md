@@ -1,6 +1,6 @@
-# LINTANG Design System 2.4
+# LINTANG Design System 2.5
 
-Dashboard landing page, halaman Filosofi Logo, dan dokumentasi component library **LINTANG Design System 2.4**. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
+Hero full screen Originkit hero-90, dashboard landing page, halaman Filosofi Logo, dan dokumentasi component library **LINTANG Design System 2.5**. Halaman pertama dibuka hero full screen; saat scroll elemennya bubar lalu bersatu ke section kedua bertombol **Buka Desain** menuju dashboard. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
 
 ## Menjalankan di Linux Mint
 
@@ -46,6 +46,7 @@ public/
   logo-lintanf-asli.svg     # logo baru asli pemilik (LINTANF.svg), byte identik
   logo-light.svg            # crop viewBox varian kanan (logo hitam) + font tertanam
   plush-logo.png            # artwork logo horizontal untuk tile plush (dari logo-light.svg)
+  originkit/hero-90/        # font Michroma + Switzer hero-90 (diunduh lokal, bukan CDN)
   logo-dark.svg             # crop viewBox varian kiri (logo putih di hitam), favicon
 src/
   main.tsx                  # entry: font Montserrat lokal + CSS + App
@@ -55,6 +56,13 @@ src/
   philosophy.css            # gaya halaman filosofi (hero, anatomi, array, positioning)
   dashboard.tsx             # dashboard landing: hero plush berlogo, KPI, bento, review seluruh elemen
   dashboard.css             # gaya dashboard landing (bento, kartu review, chip melayang)
+  intro.tsx                 # pintu masuk: hero full screen hero-90, bubar->bersatu, Buka Desain
+  intro.css                 # gaya intro + hamburger morph + drawer morph
+  hamburger.tsx             # tombol hamburger bermorph jadi X
+  originkit/hero-90.tsx     # entry Originkit hero-90, verbatim, jangan diedit
+  originkit/post.css        # CSS section hero-90, verbatim
+  originkit/fonts-local.css # @font-face Michroma/Switzer lokal hero-90, verbatim
+  originkit/ui/hero-90/     # subkomponen hero-90 verbatim (OnyxRiddle, ScanGridButton, TextColourSweep, fonts, konten contoh)
   originkit/PlushTile.tsx   # komponen Originkit Plush Tile, verbatim, jangan diedit
   originkit/PlushTile.d.ts  # deklarasi tipe luar untuk pemakaian PlushTile
   story.tsx                 # pinned prinsip + horizontal journey (hidup di bawah dashboard)
@@ -97,6 +105,7 @@ Tidak ada kategori yang digabung atau dihilangkan. Tekan **Ctrl+K** untuk comman
 - Di teks biasa nama brand ditulis **LINTANG** (keputusan pemilik 26 Des 2026 malam, diterapkan di dashboard landing dan judul halaman). Di elemen logo, artwork logo tampil apa adanya tanpa diubah. Konsep asal `LINTA[\\]G` (dua backslash di kurung array) dijelaskan sebagai filosofi di halaman Filosofi Logo dan Brand Identity; konstanta `BRAND` hanya untuk menampilkan konsep itu.
 - Logo baru tidak digambar ulang: berkas asli vertikal berisi dua varian berdampingan (kiri putih-di-hitam, kanan hitam); varian light/dark hanya crop `viewBox` per varian (240×1000) plus font Source Sans 3 tertanam agar teks logo tidak terpotong font fallback. Tampilan horizontal adalah rotasi CSS 90°; di sidebar ciut logo tampil vertikal apa adanya.
 - Motion menyeluruh (2.1.0): semua elemen bermorph, hyper frame kinetic + parallax, pinned section prinsip, horizontal journey lima langkah. `prefers-reduced-motion` mematikan parallax/pinned/horizontal/kinetic dan menampilkan keadaan akhir vertikal.
+- Pintu masuk (2.5.0): section pertama hero full screen Originkit hero-90 ("Vanta Hero", setara `npx originkit@latest add hero-90`; source verbatim di `src/originkit/`, dependensi framer-motion + motion + three, chunk intro lazy 761,75 kB / gzip 213,24 kB). File konten bawaannya memuat teks contoh "Vanta Robotics" ter-bake tanpa props, jadi komposisi LINTANG memakai subkomponen verbatim yang sama (OnyxRiddle kubus BULAT/TAKTIL/HIDUP/ARAH, ScanGridButton, TextColourSweep) lewat props/wrapper dan kelas vt-* dari post.css; Tailwind v4 tidak dipasang karena satu-satunya kelas Tailwind di payload adalah `h-dvh w-full` pada entry yang tidak dirender, seluruh gaya section dari post.css (terbukti screenshot). Font Michroma/Switzer hanya di dalam hero; identitas sistem tetap Montserrat. Scroll membubarkan elemen hero lalu menyatukan elemen section kedua di sekitar tombol Buka Desain; dashboard masuk dengan elemen bubar lalu bersatu. Hamburger bermorph jadi X, panel menu/drawer membesar bermorph dari tombol, item berurutan, Esc/klik luar/fokus kembali.
 - Dashboard landing (2.2.0): halaman pertama adalah dashboard dengan hero tile plush berlogo (komponen Originkit Plush Tile dipasang verbatim di `src/originkit/PlushTile.tsx`, artwork-nya logo pemilik `public/plush-logo.png`, lazy chunk, fallback logo statis bila WebGL2 tidak tersedia), kartu KPI, bento ringkasan, review seluruh elemen (12 panel komponen produksi hidup), dan tombol **Review Semua** menuju dokumentasi lengkap. Pinned prinsip dan horizontal journey tetap hidup di bawah dashboard.
 - Ikon Phosphor eksklusif; tidak ada Lucide/Material/FontAwesome/emoji sebagai ikon.
 - Komponen memakai token semantik dari `src/tokens.css`, bukan hex acak.

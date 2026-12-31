@@ -25,10 +25,50 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.4', await page.title());
+check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.5', await page.title());
+await page.waitForTimeout(3000);
+check('Section pertama full screen hero-90 tampil', await page.locator('[data-testid="intro-hero"]').isVisible());
+check('Hero tanpa teks contoh Vanta', !(await page.locator('body').innerText()).includes('Vanta Robotics'));
+check('Kubus hero-90 ter-render (canvas)', await page.locator('[data-testid="intro-hero"] canvas').count() >= 1);
+await page.screenshot({ path: pubShot('42-desktop-light-hero-fullscreen.png') });
+// Hamburger morph di hero
+await page.getByTestId('intro-hamburger').click();
+await page.waitForTimeout(650);
+check('Hamburger morph membuka menu', await page.getByTestId('intro-menu').isVisible()
+  && await page.getByTestId('intro-hamburger').getAttribute('aria-expanded') === 'true');
+await page.screenshot({ path: pubShot('45-desktop-light-hamburger-morph.png') });
+await page.keyboard.press('Escape');
+await page.waitForTimeout(300);
+check('Menu hamburger tertutup via Esc', await page.getByTestId('intro-menu').count() === 0);
+// Scroll: bubar -> bersatu terukur
+const introTotal = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+const missionX = () => page.evaluate(() => {
+  const el = document.querySelector('.vt-mission');
+  return Math.round(new DOMMatrixReadOnly(getComputedStyle(el).transform).e);
+});
+const chipX = () => page.evaluate(() => {
+  const el = document.querySelector('.gate-chip');
+  return Math.round(new DOMMatrixReadOnly(getComputedStyle(el).transform).e);
+});
+const mx0 = await missionX();
+await page.evaluate((y) => window.scrollTo(0, y), introTotal * 0.34);
+await page.waitForTimeout(700);
+const mx1 = await missionX();
+check('Scroll membubarkan elemen hero', mx1 < mx0 - 100, `mission x ${mx0} -> ${mx1}`);
+check('Fase bubar terbaca', await page.locator('[data-testid="intro-stage"]').getAttribute('data-phase') === 'bubar');
+await page.screenshot({ path: pubShot('43-desktop-light-bubar.png') });
+const cx1 = await chipX();
+await page.evaluate((y) => window.scrollTo(0, y), introTotal);
+await page.waitForTimeout(700);
+const cx2 = await chipX();
+check('Elemen section kedua bersatu kembali', Math.abs(cx2) < Math.abs(cx1) - 50, `chip x ${cx1} -> ${cx2}`);
+check('Tombol Buka Desain tampil di section kedua', await page.locator('.gate-cta').isVisible());
+await page.screenshot({ path: pubShot('44-desktop-light-bersatu-buka-desain.png') });
+await page.locator('.gate-cta').click();
+await page.waitForTimeout(900);
 const h1 = await page.locator('h1').first().innerText();
 check('H1 teks brand LINTANG', h1.includes('LINTANG Design System'), h1);
-check('Dashboard landing tampil pertama', await page.locator('.dash-hero').isVisible());
+check('Buka Desain menuju dashboard', await page.locator('.dash-hero').isVisible());
 await page.waitForTimeout(2500);
 check('PlushTile berlogo ter-render (canvas)', await page.locator('[data-testid="plush-tile"] canvas').count() === 1);
 check('Review seluruh elemen 12 panel', await page.locator('.review-card').count() === 12, `${await page.locator('.review-card').count()} panel`);
@@ -105,12 +145,12 @@ check('Fokus kembali ke lonceng', /Notifikasi/.test(bellFocus), `fokus: ${bellFo
 
 // Sidebar toggle
 const w0 = await page.locator('.sidebar').evaluate((el) => el.getBoundingClientRect().width);
-await page.getByRole('button', { name: 'Perluas sidebar' }).click();
+await page.getByTestId('shell-hamburger').click();
 await page.waitForTimeout(450);
 const w1 = await page.locator('.sidebar').evaluate((el) => el.getBoundingClientRect().width);
 check('Sidebar expand', w0 < 90 && w1 > 240, `${w0}px -> ${w1}px`);
 await page.screenshot({ path: shot('desktop-light-sidebar-expanded.png') });
-await page.getByRole('button', { name: 'Ciutkan sidebar' }).click();
+await page.getByTestId('shell-hamburger').click();
 await page.waitForTimeout(450);
 
 // Tema dark + persistensi
@@ -121,6 +161,11 @@ check('Dashboard dark tampil', await page.locator('.dash-hero').isVisible());
 await page.screenshot({ path: shot('desktop-dark-overview.png') });
 await page.reload({ waitUntil: 'networkidle' });
 check('Tema persisten setelah reload', await page.evaluate(() => document.documentElement.dataset.theme) === 'dark');
+await page.waitForTimeout(2500);
+await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+await page.waitForTimeout(600);
+await page.locator('.gate-cta').click();
+await page.waitForTimeout(700);
 await page.getByRole('button', { name: 'Light', exact: true }).first().click();
 await page.waitForTimeout(300);
 
@@ -215,6 +260,7 @@ await page.setViewportSize({ width: 375, height: 812 });
 await page.goto(`${BASE}/#/overview`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(350);
 check('Bottom navigation mobile tampil', await page.locator('.bottom-nav').isVisible());
+await page.evaluate(() => localStorage.setItem('lintag-theme', 'light'));
 await page.goto(BASE + '/#/filosofi-logo', { waitUntil: 'networkidle' });
 await page.waitForTimeout(600);
 await page.evaluate(() => window.scrollTo(0, 0));
@@ -229,7 +275,7 @@ await page.locator('.bottom-nav').getByRole('button', { name: /semua/i }).click(
 await page.waitForTimeout(400);
 check('Drawer navigasi mobile terbuka', await page.getByRole('dialog', { name: 'Semua section dokumentasi' }).isVisible());
 await page.screenshot({ path: shot('mobile-light-drawer.png') });
-await page.getByRole('button', { name: 'Tutup navigasi' }).click();
+await page.getByTestId('drawer-close').click();
 await page.evaluate(() => { localStorage.setItem('lintag-theme', 'dark'); });
 await page.reload({ waitUntil: 'networkidle' });
 await page.waitForTimeout(350);

@@ -1,7 +1,7 @@
 {
   "name": "linta-g-design-system-2",
   "private": true,
-  "version": "2.4.0",
+  "version": "2.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
@@ -16,8 +16,11 @@
     "@fontsource/montserrat": "^5.1.0",
     "@fontsource/source-sans-3": "^5.3.2",
     "@phosphor-icons/react": "^2.1.7",
+    "framer-motion": "^15.1.0",
+    "motion": "^15.1.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.3",

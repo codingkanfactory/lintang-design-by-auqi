@@ -970,7 +970,13 @@ function Changelog() {
   return (<>
     <SectionHead overline="Releases" title="Changelog" lead="Riwayat perubahan sistem desain. Versi mengikuti semver: mayor untuk perubahan token/komponen yang mematahkan, minor untuk tambahan, patch untuk perbaikan." />
     <ul className="timeline" style={{ marginTop: 20 }}>
-      <li><span className="t-dot" /><div className="row"><strong>2.4.0</strong><Badge tone="primary">Saat ini</Badge><span className="small">26 Desember 2026</span></div>
+      <li><span className="t-dot" /><div className="row"><strong>2.5.0</strong><Badge tone="primary">Saat ini</Badge><span className="small">31 Desember 2026</span></div>
+        <ul>
+          <li>Halaman pertama dibuka <strong>hero full screen Originkit hero-90</strong> (source verbatim di <code>src/originkit/</code>, kubus puzzle BULAT/TAKTIL/HIDUP/ARAH, font Michroma/Switzer lokal di <code>public/originkit/hero-90/</code>). Saat scroll elemen hero <strong>bubar</strong> menyebar lalu elemen section kedua <strong>bersatu</strong> kembali di sekitar tombol <strong>Buka Desain</strong>, yang menuju dashboard dengan elemen masuk bubar lalu bersatu.</li>
+          <li><strong>Hamburger morph</strong>: garis menyatu berputar menjadi X, panel menu/drawer membesar bermorph dari tombol, item masuk berurutan; Esc dan klik luar menutup, fokus kembali.</li>
+          <li>Dashboard, KPI, review seluruh elemen, Review Semua, pinned, horizontal, notifikasi, Filosofi Logo, 29 section, dan katalog 1.512 ikon tetap utuh; yang berubah pintu masuknya.</li>
+        </ul></li>
+      <li><span className="t-dot" /><div className="row"><strong>2.4.0</strong><span className="small">26 Desember 2026</span></div>
         <ul>
           <li>Halaman khusus <strong>Filosofi Logo</strong> (section ke-29, grup Mulai): mengapa mengambil nama LINTANG — bintang sebagai pemandu arah, standar tertinggi, dan titik fokus; anatomi konsep {BRAND} (escape + kurung array menjembatani seni dan kode); array [ design, sistem, deploy ]; ruang aman, ukuran minimum, dan Do &amp; Don’t logo visual.</li>
           <li>Aturan teks diselaraskan di Brand Identity, footer, dan label logo: teks biasa ditulis LINTANG, artwork logo apa adanya; konsep {BRAND} dijelaskan sebagai asal-usul/filosofi, bukan dihapus.</li>

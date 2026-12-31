@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Bell, CaretRight, Command, GearSix, House, List, MagnifyingGlass, Moon, Shapes,
   SignOut, SlidersHorizontal, Sun, User, X,
@@ -7,6 +7,12 @@ import { SECTIONS } from './sections';
 import { Avatar, Button, IconButton, Menu, Segmented, useOverlay, useToast } from './components';
 import { NotificationBell, NotificationProvider } from './notifications';
 import { BrandLogo, useReducedMotion } from './motion';
+import { HamburgerButton } from './hamburger';
+import './intro.css';
+
+/* Intro full screen hero-90 dimuat lazy: three.js hanya untuk pintu masuk. */
+import { DashboardLanding } from './dashboard';
+const IntroFlow = lazy(() => import('./intro').then((m) => ({ default: m.IntroFlow })));
 
 type ThemePref = 'light' | 'dark' | 'system';
 function applyTheme(pref: ThemePref) {
@@ -50,6 +56,10 @@ function CommandPalette({ open, onClose, nav }: { open: boolean; onClose: () => 
   );
 }
 
+function DashboardWithScatter({ nav, scatterIn }: { nav: (id: string) => void; scatterIn: boolean }) {
+  return <div className={scatterIn ? 'scatter-wrap' : undefined}><DashboardLanding nav={nav} scatterIn={scatterIn} /></div>;
+}
+
 function Shell() {
   const toast = useToast();
   const [route, setRoute] = useState(() => {
@@ -58,14 +68,27 @@ function Shell() {
   });
   const [expanded, setExpanded] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
+  const [entered, setEntered] = useState(() => {
+    const h = window.location.hash.replace('#/', '');
+    return h !== '' && h !== 'overview';
+  });
+  const [scatterIn, setScatterIn] = useState(false);
+  const hamburgerRef = useRef<HTMLSpanElement>(null);
   const [palette, setPalette] = useState(false);
   const [themePref, setThemePref] = useState<ThemePref>(() => (document.documentElement.dataset.themePref as ThemePref) || 'system');
   const mainRef = useRef<HTMLElement>(null);
 
   const nav = useCallback((id: string) => {
+    setEntered(true);
     setRoute(id); setMobileNav(false);
     window.history.replaceState(null, '', `#/${id}`);
     mainRef.current?.scrollTo({ top: 0 }); window.scrollTo({ top: 0 });
+  }, []);
+  const enterDesign = useCallback(() => {
+    setEntered(true); setScatterIn(true); setRoute('overview'); setMobileNav(false);
+    window.history.replaceState(null, '', '#/overview');
+    window.scrollTo({ top: 0 });
+    window.setTimeout(() => setScatterIn(false), 1600);
   }, []);
   useEffect(() => {
     const onHash = () => { const h = window.location.hash.replace('#/', ''); if (SECTIONS.some((s) => s.id === h)) setRoute(h); };
@@ -88,6 +111,14 @@ function Shell() {
 
   useEffect(() => { document.documentElement.classList.add('motion-ready'); }, []);
   useEffect(() => {
+    if (!mobileNav) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { setMobileNav(false); hamburgerRef.current?.querySelector('button')?.focus(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileNav]);
+  useEffect(() => {
     let raf = 0; let ticking = false;
     const update = () => {
       ticking = false;
@@ -107,9 +138,9 @@ function Shell() {
   const navList = (onPick?: () => void) => groups.map((g) => (
     <React.Fragment key={g}>
       <div className="side-group">{g}</div>
-      {SECTIONS.filter((s) => s.group === g).map((s) => (
+      {SECTIONS.filter((s) => s.group === g).map((s, i) => (
         <button key={s.id} className={`nav-item${route === s.id ? ' active' : ''}`} aria-current={route === s.id ? 'page' : undefined}
-          title={s.label} onClick={() => { nav(s.id); onPick?.(); }}>{s.icon}<span>{s.label}</span></button>
+          title={s.label} style={{ '--i': i } as React.CSSProperties} onClick={() => { nav(s.id); onPick?.(); }}>{s.icon}<span>{s.label}</span></button>
       ))}
     </React.Fragment>
   ));
@@ -120,6 +151,14 @@ function Shell() {
     { id: 'playground', label: 'Playground', icon: <Command size={21} /> },
   ];
 
+  if (!entered && route === 'overview') {
+    return (
+      <Suspense fallback={<div className="intro-loading" role="status">Memuat LINTANG…</div>}>
+        <IntroFlow nav={nav} onEnter={enterDesign} />
+      </Suspense>
+    );
+  }
+
   return (
     <div className="shell">
       <div className="scroll-progress" aria-hidden><div /></div>
@@ -127,16 +166,21 @@ function Shell() {
       <aside className={`sidebar${expanded ? ' expanded' : ''}`} aria-label="Navigasi dokumentasi">
         <div className="side-logo">
           <BrandLogo />
-          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.4</strong> : null}
+          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.5</strong> : null}
         </div>
         <nav aria-label="Section dokumentasi">{navList()}</nav>
       </aside>
 
       <div className="main-col">
         <header className="topbar">
-          <IconButton label={expanded ? 'Ciutkan sidebar' : 'Perluas sidebar'} onClick={() => {
-            if (window.innerWidth < 768) setMobileNav(true); else setExpanded(!expanded);
-          }}><List size={21} /></IconButton>
+          <span ref={hamburgerRef}>
+            <HamburgerButton open={mobileNav || expanded}
+              label={mobileNav ? 'Tutup navigasi' : expanded ? 'Ciutkan sidebar' : 'Buka menu navigasi'}
+              testId="shell-hamburger"
+              onClick={() => {
+                if (window.innerWidth < 768) setMobileNav(!mobileNav); else setExpanded(!expanded);
+              }} />
+          </span>
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <span>{current.group}</span><CaretRight size={14} aria-hidden />
             <span aria-current="page">{current.label}</span>
@@ -164,10 +208,10 @@ function Shell() {
         </header>
 
         <main className="content" id="konten" ref={mainRef} tabIndex={-1}>
-          {current.render(nav)}
+          {route === 'overview' ? <DashboardWithScatter nav={nav} scatterIn={scatterIn} /> : current.render(nav)}
           <hr className="divider" />
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <p className="small">LINTANG Design System 2.4 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
+            <p className="small">LINTANG Design System 2.5 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
             <Button variant="ghost" size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Kembali ke atas</Button>
           </div>
         </main>
@@ -179,15 +223,15 @@ function Shell() {
             {b.icon}{b.label}
           </button>
         ))}
-        <button onClick={() => setMobileNav(true)} aria-label="Buka semua section"><List size={21} />Semua</button>
+        <button onClick={() => setMobileNav(!mobileNav)} aria-label="Buka semua section" aria-expanded={mobileNav}><span className={`hb-mini${mobileNav ? ' open' : ''}`} aria-hidden><i /><i /><i /></span>Semua</button>
       </nav>
 
       {mobileNav ? (
         <div className="drawer-wrap" onMouseDown={(e) => { if (e.target === e.currentTarget) setMobileNav(false); }}>
-          <div className="drawer left" role="dialog" aria-modal="true" aria-label="Semua section dokumentasi">
+          <div className="drawer left morph-drawer" role="dialog" aria-modal="true" aria-label="Semua section dokumentasi" data-testid="nav-drawer">
             <div className="row" style={{ justifyContent: 'space-between' }}>
               <BrandLogo />
-              <IconButton label="Tutup navigasi" onClick={() => setMobileNav(false)}><X size={20} /></IconButton>
+              <HamburgerButton open label="Tutup drawer navigasi" testId="drawer-close" onClick={() => { setMobileNav(false); hamburgerRef.current?.querySelector('button')?.focus(); }} />
             </div>
             <div style={{ marginTop: 14 }}><p className="demo-label">Tema</p>
               <Segmented label="Tema" value={themePref} onChange={setTheme} options={[

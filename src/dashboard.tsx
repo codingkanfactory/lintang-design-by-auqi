@@ -57,7 +57,7 @@ function PlushLogo() {
         />
       </Suspense>)}
       <span className="plush-chip chip-a"><Shapes size={16} weight="bold" aria-hidden />1.512 ikon</span>
-      <span className="plush-chip chip-b"><CheckCircle size={16} weight="bold" aria-hidden />Tes 116/116</span>
+      <span className="plush-chip chip-b"><CheckCircle size={16} weight="bold" aria-hidden />Tes 130/130</span>
     </div>
   );
 }
@@ -100,7 +100,7 @@ function ReviewCard({ icon, title, desc, target, nav, children }: {
   );
 }
 
-export function DashboardLanding({ nav }: { nav: (id: string) => void }) {
+export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string) => void; scatterIn?: boolean }) {
   const toast = useToast();
   const [tab, setTab] = useState('ringkas');
   const [page, setPage] = useState(2);
@@ -110,11 +110,11 @@ export function DashboardLanding({ nav }: { nav: (id: string) => void }) {
   const [agree, setAgree] = useState(true);
   const [seg, setSeg] = useState('semua');
 
-  return (<div className="dashboard">
+  return (<div className={`dashboard${scatterIn ? ' scatter-in' : ''}`} data-testid="dashboard">
     {/* ---------- HERO DASHBOARD ---------- */}
     <section className="dash-hero" aria-label="Dashboard LINTANG Design System">
       <div className="dash-hero-text">
-        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.4</Badge>
+        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.5</Badge>
         <p className="overline" style={{ marginTop: 18 }}>
           <Scramble text="LINTANG Design System · Review seluruh elemen" speed={6} />
         </p>
@@ -140,7 +140,7 @@ export function DashboardLanding({ nav }: { nav: (id: string) => void }) {
         <Kpi icon={<Shapes size={22} weight="duotone" />} value={1512} label="ikon Phosphor terdokumentasi, tanpa satu pun terlewat" delta="lengkap" />
         <Kpi icon={<Stack size={22} weight="duotone" />} value={29} label="section dokumentasi interaktif" delta="5 kelompok" />
         <Kpi icon={<Palette size={22} weight="duotone" />} value={38} label="pasangan token lulus kontras AA" delta="light+dark" />
-        <Kpi icon={<ShieldCheck size={22} weight="duotone" />} value={116} suffix="/116" label="smoke + motion test runtime lulus" delta="terverifikasi" />
+        <Kpi icon={<ShieldCheck size={22} weight="duotone" />} value={130} suffix="/130" label="smoke + motion test runtime lulus" delta="terverifikasi" />
       </div>
     </section>
 
@@ -177,6 +177,7 @@ export function DashboardLanding({ nav }: { nav: (id: string) => void }) {
         <article className="dash-card">
           <p className="overline">Aktivitas terakhir</p>
           <ul className="activity">
+            <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.5.0</strong> — hero full screen Originkit, bubar lalu bersatu, tombol Buka Desain, hamburger morph</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.4.0</strong> — halaman khusus Filosofi Logo: mengapa nama LINTANG</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.3.0</strong> — sistem notifikasi lengkap: panel lonceng, toast, banner</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.2.0</strong> — dashboard landing + tile plush berlogo</span></li>

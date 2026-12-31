@@ -9,6 +9,7 @@ export default defineConfig({
       // sehingga folder proyek bernama mis. "linta-g-design-system-2 (3)"
       // gagal dibuka esbuild saat dep-scan (ENOENT ...%20(3)...).
       'originkit/PlushTile': decodeURIComponent(new URL('./src/originkit/PlushTile.tsx', import.meta.url).pathname),
+      '@/components/originkit': decodeURIComponent(new URL('./src/originkit', import.meta.url).pathname),
     },
   },
   server: { host: '127.0.0.1', port: 5173 },
