@@ -152,3 +152,47 @@ PlushTile dan hero-90 verbatim, alur intro, morph sebagai bahasa
 gerak, pinned/horizontal, jumlah section dan ikon, positioning.
 Menghapusnya atas nama anti-slop justru menghilangkan design system
 yang Muhammad perintahkan untuk dipertahankan.
+
+
+## Navbar mobile pill morph + About (2.7.0, 1 Januari 2027)
+
+Perintah Muhammad: navbar mobile "[ikon label samping Home] [ikon] [ikon]
+[ikon], jadi dia morph, gunakan seluruh skill", lalu halaman About yang
+dikoreksi menjadi hanya nama, produk, dan GitHub.
+
+Keputusan per skill:
+- tactile_precision_design: dock navigasi memang dispesifikasikan sebagai
+  kapsul aktif yang bermorph dari ikon saja menjadi pill ikon+label;
+  geometri full-round, spring token proyek, target 52px.
+- anti_slop: PASS — tidak ada kontrol mati (Semua membuka drawer, label
+  tersembunyi tetap bernama aksesibel), tanpa overflow 320px (label
+  terpanjang Playground muat terukur), kontras token AA, fokus terlihat.
+- impeccable: hierarki satu pill primary, sisanya tenang; tidak ada
+  dekorasi baru; keadaan aktif terbaca tanpa membaca label.
+- emil_design_eng + improve_animations: tujuan motion = penanda state +
+  konsistensi ruang; transition (bisa diinterupsi/dibalik di tengah),
+  bukan keyframes; durasi token emphasized 480ms untuk morph kompleks
+  sesuai band tactile; hover digerbang pointer halus; press scale .96;
+  reduced-motion keadaan akhir langsung, label aktif tetap tampil.
+  Pengecualian terdokumentasi: flex-grow/max-width dianimasikan karena
+  morph lebar pill adalah inti polanya; hanya 5 item, terukur tanpa
+  overflow/lompatan.
+- better_typography: label token label-s 12px bobot 800, satu baris,
+  tidak terpotong di 320px (diukur scrollWidth label).
+- better_colors: hanya token primary/surface/foreground; aktif primary
+  dengan foreground-nya, tidak aktif foreground-secondary di surface
+  elevated, pasangan yang sama sudah lulus kontras AA.
+- better_layout: satu baris, urutan visual = DOM, safe-area bawah,
+  padding konten 110px agar bar tidak menutupi isi, item ikon 44px.
+- better_microcopy + humanizer: label kata benda singkat yang sudah ada
+  (Beranda, Ikon, Komponen, Playground, Semua) dipertahankan, tidak
+  dipadatkan menjadi singkatan membingungkan; About hanya nama, produk,
+  GitHub tanpa pengisi.
+- frontend_design_aesthetics: satu elemen diingat (pill morph), sisanya
+  disiplin; arah visual tidak diganti.
+- vercel_web_design_guidelines: tombol asli bernama aksesibel,
+  aria-current, aria-expanded pada Semua, fokus :focus-visible,
+  tautan GitHub target _blank rel noreferrer.
+- verify_rendered_deliverables: screenshot sebelum (51), sesudah (52),
+  About desktop/mobile (53/54), 320px label terpanjang (55), dark (56)
+  dibuka dan dilihat; ZIP dibuktikan dari folder berspasi.

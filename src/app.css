@@ -294,9 +294,20 @@ kbd{font-family:var(--font-code);font-size:11px;background:var(--color-surface-m
   .mobile-menu-btn{display:inline-flex}
   .content{padding:20px 16px 110px}
   .topbar{padding:8px 12px}
-  .bottom-nav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:70;background:var(--color-surface-elevated);border:1px solid var(--color-border-subtle);border-radius:var(--radius-full);box-shadow:var(--shadow-lg);padding:6px;gap:2px}
-  .bottom-nav button{flex:1;min-height:52px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--color-foreground-secondary);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background var(--motion-normal),color var(--motion-normal)}
-  .bottom-nav button.active{background:var(--color-primary);color:var(--color-primary-foreground)}
+  /* Navbar mobile morph (2.7.0): item aktif pill melebar ikon+label sebaris,
+     tidak aktif ikon saja. Label disembunyikan visual, nama tetap di aria-label. */
+  .bottom-nav{display:flex;position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:70;background:var(--color-surface-elevated);border:1px solid var(--color-border-subtle);border-radius:var(--radius-full);box-shadow:var(--shadow-lg);padding:5px;gap:1px}
+  .bottom-nav button{flex:0 1 44px;min-width:44px;min-height:52px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--color-foreground-secondary);font-size:var(--text-label-s);font-weight:800;letter-spacing:.01em;display:flex;flex-direction:row;align-items:center;justify-content:center;padding:0 4px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:flex-grow var(--motion-emphasized) var(--ease-spring),color var(--motion-normal) var(--ease-standard),transform var(--motion-fast) var(--ease-spring)}
+  .bottom-nav button.active{flex-grow:1;color:var(--color-primary-foreground)}
+  .bottom-nav button:active{transform:scale(.96)}
+  .bottom-nav button:focus-visible{outline:2px solid var(--color-focus-ring);outline-offset:2px}
+  .bn-icon{display:grid;place-items:center;flex:0 0 auto;line-height:0}
+  .bn-icon svg{width:20px;height:20px}
+  .bn-label{max-width:0;margin-inline-start:0;opacity:0;overflow:hidden;white-space:nowrap;transform:translateX(-5px);transition:max-width var(--motion-emphasized) var(--ease-spring),margin-inline-start var(--motion-emphasized) var(--ease-spring),opacity var(--motion-normal) var(--ease-standard),transform var(--motion-slow) var(--ease-emphasized)}
+  .bottom-nav button.active .bn-label{max-width:104px;margin-inline-start:6px;opacity:1;transform:none}
+  @media (hover:hover) and (pointer:fine){
+    .bottom-nav button:not(.active):hover{background:var(--color-surface-interactive);color:var(--color-primary)}
+  }
   .toast-region{bottom:96px;right:16px;left:16px;max-width:none}
   .kv{grid-template-columns:1fr}
   .demo{padding:16px}

@@ -301,6 +301,7 @@ export function LogoPhilosophy({ nav }: { nav: (id: string) => void }) {
             <Button size="lg" icon={<ArrowRight size={19} weight="bold" />} onClick={() => nav('foundations')}
               data-testid="filosofi-review-semua">Review Semua</Button>
             <Button size="lg" variant="outline" onClick={() => nav('brand')}>Buka Brand Identity</Button>
+            <Button size="lg" variant="ghost" onClick={() => nav('about')} data-testid="filosofi-ke-about">About pembuatnya</Button>
           </div>
         </section>
       </Reveal>

@@ -30,7 +30,7 @@ export interface NotifItem {
 }
 
 const seed = (): NotifItem[] => [
-  { id: 'n-rilis', kind: 'release', title: 'Versi 2.6.0 siap ditinjau', body: 'Audit slop selesai: token intro, tipografi, dan microcopy dirapikan. (contoh)', ageMinutes: 12, read: false, target: 'filosofi-logo', actionLabel: 'Buka Filosofi Logo' },
+  { id: 'n-rilis', kind: 'release', title: 'Versi 2.7.0 siap ditinjau', body: 'Navbar mobile kini pill morph: aktif ikon dan label, lainnya ikon saja. (contoh)', ageMinutes: 12, read: false, target: 'filosofi-logo', actionLabel: 'Buka Filosofi Logo' },
   { id: 'n-tes', kind: 'success', title: 'Smoke dan motion test hijau', body: 'Seluruh pemeriksaan runtime lulus pada build terakhir. (contoh)', ageMinutes: 48, read: false, target: 'feedback', actionLabel: 'Lihat Feedback' },
   { id: 'n-review', kind: 'review', title: 'Review elemen menunggu', body: 'Panel Feedback di dashboard berubah; periksa sebelum rilis berikutnya. (contoh)', ageMinutes: 180, read: false, target: 'overview', actionLabel: 'Buka dashboard' },
   { id: 'n-ikon', kind: 'icon', title: 'Katalog Phosphor lengkap', body: '1.512 ikon kanonis terdokumentasi, tanpa satu pun terlewat. (contoh)', ageMinutes: 60 * 26, read: false, target: 'icon-library', actionLabel: 'Jelajahi ikon' },

@@ -40,7 +40,7 @@ function HeroStory({ nav }: { nav: (id: string) => void }) {
           <BrandLogo className="big" />
         </div>
         <p className="overline" style={{ marginTop: 22 }}>
-          <Scramble text="Design System · Versi 2.6 · Scroll untuk bercerita" />
+          <Scramble text="Design System · Versi 2.7 · Scroll untuk bercerita" />
         </p>
         <h1>{BRAND} Design System 2.0
           <span style={{ display: 'block' }}>Antarmuka yang <MorphWord words={['Bulat.', 'Taktil.', 'Hidup.', 'Konsisten.']} className="morph-word" /></span>
@@ -53,7 +53,7 @@ function HeroStory({ nav }: { nav: (id: string) => void }) {
         </div>
         <div className="hero-stats" aria-label="Angka sistem desain">
           <div className="hero-stat"><strong><CountUp value={1512} /></strong><span className="small">ikon Phosphor terdokumentasi, tanpa satu pun terlewat</span></div>
-          <div className="hero-stat"><strong><CountUp value={29} /></strong><span className="small">section dokumentasi interaktif</span></div>
+          <div className="hero-stat"><strong><CountUp value={30} /></strong><span className="small">section dokumentasi interaktif</span></div>
           <div className="hero-stat"><strong><CountUp value={38} /></strong><span className="small">pasangan token lulus kontras AA</span></div>
           <div className="hero-stat"><strong><CountUp value={47} suffix="/47" /></strong><span className="small">smoke test runtime lulus</span></div>
         </div>
@@ -212,7 +212,7 @@ export function OverviewStory({ nav }: { nav: (id: string) => void }) {
     <HeroStory nav={nav} />
     <PinnedPrinciples />
     <HorizontalJourney nav={nav} />
-    <Reveal><h2>Apa yang ada di versi 2.6</h2></Reveal>
+    <Reveal><h2>Apa yang ada di versi 2.7</h2></Reveal>
     <div className="grid grid-3">
       {[['Token semantik', 'Warna, tipografi, spacing, radius, elevasi, dan motion sebagai CSS variables satu sumber kebenaran untuk light dan dark.'],
         ['Ikon Phosphor penuh', 'Seluruh ikon dari paket @phosphor-icons/react dienumerasi otomatis, bisa dicari, difilter, dan disalin import-nya.'],

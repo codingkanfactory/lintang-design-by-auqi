@@ -17,6 +17,7 @@ import {
 import { BrandLogo, Reveal, Scramble } from './motion';
 import { DashboardLanding } from './dashboard';
 import { LogoPhilosophy } from './philosophy';
+import { About } from './about';
 import { Banner, NotificationCard, NotificationList, useNotifications } from './notifications';
 
 const IconLibrary = lazy(() => import('./IconLibrary'));
@@ -439,7 +440,7 @@ function Forms() {
 function NavigationDemo({ nav }: { nav: (id: string) => void }) {
   const [tab, setTab] = useState('ringkasan'); const [page, setPage] = useState(3);
   return (<>
-    <SectionHead overline="Components" title="Navigation" lead="Sidebar desktop icon-only yang bisa diperluas, top navigation, breadcrumbs, tabs, pagination, bottom navigation mobile, navigation menu, dan command menu (Ctrl+K) — semuanya hidup di shell aplikasi ini." />
+    <SectionHead overline="Components" title="Navigation" lead="Sidebar desktop icon-only yang bisa diperluas, top navigation, breadcrumbs, tabs, pagination, bottom navigation mobile pill morph, navigation menu, dan command menu (Ctrl+K) — semuanya hidup di shell aplikasi ini." />
     <Demo label="Breadcrumbs">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <a href="#/overview" onClick={(e) => { e.preventDefault(); nav('overview'); }}>Beranda</a><span aria-hidden>›</span>
@@ -456,6 +457,12 @@ function NavigationDemo({ nav }: { nav: (id: string) => void }) {
       <p style={{ marginTop: 14 }}>Panel aktif: <strong>{tab}</strong>. Indikator aktif berpindah halus; tab terpilih memakai permukaan elevated dan teks primary.</p>
     </Demo>
     <Demo label="Pagination"><Pagination page={page} total={12} onChange={setPage} /><p className="small" style={{ marginTop: 8 }}>Halaman {page} dari 12</p></Demo>
+    <Demo label="Bottom navigation mobile — pill morph">
+      <p style={{ margin: 0 }}>Di mobile, item aktif melebar jadi pill berisi ikon dan label sebaris,
+        misalnya <strong>[⌂ Beranda]</strong>, sedangkan item lain hanya ikon: <strong>[⌂ Beranda] [ikon] [ikon] [ikon]</strong>.
+        Saat pindah, label lama menyusut hilang dan item baru melebar dengan spring; pill primary ikut bermorph.
+        Coba di lebar mobile: ketuk Beranda, Ikon, Komponen, Playground, atau Semua di bar bawah.</p>
+    </Demo>
     <Demo label="Top navigation & navigation menu (contoh)">
       <div className="row" style={{ justifyContent: 'space-between', background: 'var(--color-surface)', border: '1px solid var(--color-border-subtle)', borderRadius: 'var(--radius-full)', padding: '6px 8px 6px 18px' }}>
         <strong>{BRAND}</strong>
@@ -471,11 +478,11 @@ function NavigationDemo({ nav }: { nav: (id: string) => void }) {
           <Button size="sm">Masuk</Button>
         </div>
       </div>
-      <p className="small" style={{ marginTop: 10 }}>Sidebar asli ada di kiri (tombol hamburger di topbar memperluasnya); di mobile ia menjadi bottom navigation + drawer. Command menu: tekan <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
+      <p className="small" style={{ marginTop: 10 }}>Sidebar asli ada di kiri (tombol hamburger di topbar memperluasnya); di mobile ia menjadi bottom navigation pill morph + drawer. Command menu: tekan <kbd>Ctrl</kbd>+<kbd>K</kbd>.</p>
     </Demo>
-    <Guide use="Indikator aktif harus terlihat tanpa membaca label: pill primary penuh. Label navigasi kata benda singkat dan konsisten."
-      a11y="Landmark nav berlabel, aria-current pada halaman aktif, tabs mendukung panah keyboard, menu bisa ditutup Esc."
-      responsive="Desktop sidebar icon-only 76px → expanded 272px; tablet menyempit; mobile bottom navigation 5 tujuan utama + drawer untuk sisanya." />
+    <Guide use="Indikator aktif harus terlihat tanpa membaca label: pill primary penuh. Di bottom nav mobile hanya item aktif yang menampilkan label di samping ikon; label kata benda singkat dan konsisten."
+      a11y="Landmark nav berlabel, aria-current pada halaman aktif, label item tidak aktif tersembunyi visual tetapi nama aksesibelnya tetap ada di aria-label, tabs mendukung panah keyboard, menu bisa ditutup Esc."
+      responsive="Desktop sidebar icon-only 76px → expanded 272px; tablet menyempit; mobile bottom navigation pill morph 5 tujuan (aktif ikon+label, lain ikon saja, target 52px, safe-area dihormati) + drawer untuk sisanya." />
   </>);
 }
 
@@ -515,7 +522,7 @@ function Feedback() {
   return (<>
     <SectionHead overline="Components" title="Feedback" lead="Alert, toast, snackbar, tooltip, popover, progress, skeleton, loading, empty, error, dan success — status selalu ikon + teks, tidak hanya warna." />
     <div className="stack">
-      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Token intro sudah semantik di versi 2.6.0.</Alert>
+      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Token intro sudah semantik di versi 2.7.0.</Alert>
       <Alert tone="success" icon={<CheckCircle size={22} weight="fill" />} title="Berhasil">Perubahan tersimpan dan berlaku untuk semua anggota.</Alert>
       <Alert tone="warning" icon={<Warning size={22} weight="fill" />} title="Perhatian">Sesi akan berakhir dalam 5 menit. Simpan pekerjaanmu.</Alert>
       <Alert tone="error" icon={<XCircle size={22} weight="fill" />} title="Gagal">Koneksi terputus. Periksa jaringan lalu coba lagi.</Alert>
@@ -551,7 +558,7 @@ function Feedback() {
         <Banner tone="warning" title="Sesi akan berakhir" action={{ label: 'Perpanjang sesi', onAction: () => toast({ kind: 'success', title: 'Sesi diperpanjang (contoh)' }) }}>
           Banner menetap sampai kamu bertindak atau menutupnya; bukan untuk kabar sesaat.
         </Banner>
-        <Banner tone="info" title="Versi 2.6.0 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
+        <Banner tone="info" title="Versi 2.7.0 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
           Hasil audit slop bisa dilihat di docs/AUDIT-SLOP.md dan section ini.
         </Banner>
       </div>
@@ -970,7 +977,12 @@ function Changelog() {
   return (<>
     <SectionHead overline="Releases" title="Changelog" lead="Riwayat perubahan sistem desain. Versi mengikuti semver: mayor untuk perubahan token/komponen yang mematahkan, minor untuk tambahan, patch untuk perbaikan." />
     <ul className="timeline" style={{ marginTop: 20 }}>
-      <li><span className="t-dot" /><div className="row"><strong>2.6.0</strong><Badge tone="primary">Saat ini</Badge><span className="small">1 Januari 2027</span></div>
+      <li><span className="t-dot" /><div className="row"><strong>2.7.0</strong><Badge tone="primary">Saat ini</Badge><span className="small">1 Januari 2027</span></div>
+        <ul>
+          <li><strong>Navbar mobile pill morph</strong>: item aktif melebar menampilkan ikon dan label sebaris, item lain hanya ikon; pindah item bermorph spring, label menyusut dan muncul mengikuti. Nama aksesibel item tidak aktif tetap ada, target sentuh 52px, safe-area dihormati.</li>
+          <li><strong>Halaman About</strong> (section ke-30, grup Mulai): hanya nama Muhammad Abdurrahman As-Syauqi, produk LINTANG Design System, dan GitHub codingkanfactory. Hitungan section 29 → 30 diperbarui di KPI, chart (Mulai 5), chip bersatu, dan panel Sistem hero.</li>
+        </ul></li>
+      <li><span className="t-dot" /><div className="row"><strong>2.6.0</strong><span className="small">1 Januari 2027</span></div>
         <ul>
           <li><strong>Audit slop menyeluruh</strong> memakai semua skill desain (tactile precision, anti-slop, impeccable, emil/improve-animations, better typography/colors/layout/microcopy, frontend aesthetics, humanizer, vercel guidelines, verify rendered) — laporan per skill di <code>docs/AUDIT-SLOP.md</code>. Design system tidak dihilangkan: identitas ROUND, token, Montserrat, Phosphor 1.512 ikon, hero/bubar/bersatu/Buka Desain, hamburger morph, 29 section tetap utuh.</li>
           <li>Dirapikan: warna dan radius intro menjadi token semantik, glass blur dihapus, avatar hanya dari ramp token, teks versi basi diselaraskan, label mungil naik ke lantai caption, input mobile 16px, angka tabular, hover gerak digerbang pointer halus, petunjuk scroll berhenti berputar, grid kartu setinggi isi, microcopy dipadatkan.</li>
@@ -1024,6 +1036,7 @@ export const SECTIONS: SectionDef[] = [
   { id: 'overview', label: 'Dashboard', group: 'Mulai', icon: I(House), render: (nav) => <DashboardLanding nav={nav} /> },
   { id: 'brand', label: 'Brand Identity', group: 'Mulai', icon: I(Sparkle), render: (nav) => <Brand nav={nav} /> },
   { id: 'filosofi-logo', label: 'Filosofi Logo', group: 'Mulai', icon: I(Star), render: (nav) => <LogoPhilosophy nav={nav} /> },
+  { id: 'about', label: 'About', group: 'Mulai', icon: I(User), render: (nav) => <About nav={nav} /> },
   { id: 'principles', label: 'Design Principles', group: 'Mulai', icon: I(Compass), render: () => <Principles /> },
   { id: 'foundations', label: 'Foundations', group: 'Foundations', icon: I(Stack), render: (nav) => <Foundations nav={nav} /> },
   { id: 'colors', label: 'Colors', group: 'Foundations', icon: I(Palette), render: () => <Colors /> },

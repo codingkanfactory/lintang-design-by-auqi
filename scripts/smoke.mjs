@@ -25,7 +25,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.6', await page.title());
+check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7', await page.title());
 await page.waitForTimeout(3000);
 check('Section pertama full screen hero-90 tampil', await page.locator('[data-testid="intro-hero"]').isVisible());
 check('Hero tanpa teks contoh Vanta', !(await page.locator('body').innerText()).includes('Vanta Robotics'));
@@ -82,7 +82,7 @@ await page.waitForTimeout(600);
 await page.screenshot({ path: shot('desktop-light-overview.png') });
 
 // Halaman Filosofi Logo: dari dashboard, logo light/dark, anatomi, array, sidebar
-check('Hitungan 29 section konsisten di dashboard', await page.getByText('29 section dokumentasi').first().isVisible());
+check('Hitungan 30 section konsisten di dashboard', await page.getByText('30 section dokumentasi').first().isVisible());
 await page.getByTestId('ke-filosofi-logo').click();
 await page.waitForTimeout(700);
 check('Tombol dashboard membuka Filosofi Logo', await page.getByTestId('filosofi-page').isVisible());
@@ -116,6 +116,18 @@ check('Filosofi Logo tampil di dark', await page.locator('.philo-hero').isVisibl
 await page.screenshot({ path: pubShot('39-desktop-dark-filosofi-logo.png') });
 await page.getByRole('button', { name: 'Light', exact: true }).first().click();
 await page.waitForTimeout(350);
+await page.goto(BASE + '/#/overview', { waitUntil: 'networkidle' });
+await page.waitForTimeout(500);
+
+// Halaman About: hanya nama, produk, GitHub
+await page.getByTestId('ke-about').click();
+await page.waitForTimeout(600);
+check('About: nama tampil', await page.getByRole('heading', { name: 'Muhammad Abdurrahman As-Syauqi' }).first().isVisible());
+check('About: produk tampil', await page.getByText('LINTANG Design System — sistem desain bertema ROUND').isVisible());
+check('About: tautan GitHub benar', await page.locator('a[href="https://github.com/codingkanfactory"]').isVisible());
+const aboutText = await page.locator('main').innerText();
+check('About: tanpa NIM/Instagram/kampus', !/607062630012|auqirahman|Telkom|D3IF/.test(aboutText));
+await page.screenshot({ path: pubShot('53-desktop-light-about.png') });
 await page.goto(BASE + '/#/overview', { waitUntil: 'networkidle' });
 await page.waitForTimeout(500);
 
@@ -247,7 +259,7 @@ check('Urungkan memulihkan notifikasi contoh', await page.locator('.notif-row').
 // Overflow di berbagai lebar (overview + forms + icon library)
 for (const width of [320, 375, 430, 768, 1024, 1280, 1440, 1920]) {
   await page.setViewportSize({ width, height: 900 });
-  for (const route of ['overview', 'forms', 'buttons', 'filosofi-logo']) {
+  for (const route of ['overview', 'forms', 'buttons', 'filosofi-logo', 'about']) {
     await page.goto(`${BASE}/#/${route}`, { waitUntil: 'networkidle' });
     await page.waitForTimeout(250);
     const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
@@ -260,6 +272,32 @@ await page.setViewportSize({ width: 375, height: 812 });
 await page.goto(`${BASE}/#/overview`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(350);
 check('Bottom navigation mobile tampil', await page.locator('.bottom-nav').isVisible());
+// Navbar morph: aktif ikon+label sebaris dan lebih lebar, lain ikon saja
+const navState = () => page.evaluate(() => [...document.querySelectorAll('.bottom-nav button')].map((x) => {
+  const r = x.getBoundingClientRect(); const l = x.querySelector('.bn-label'); const lr = l.getBoundingClientRect();
+  const icon = x.querySelector('.bn-icon').getBoundingClientRect();
+  return { name: x.getAttribute('aria-label'), w: r.width, h: r.height, labelW: lr.width, labelScroll: l.scrollWidth,
+    inline: Math.abs((icon.top + icon.height / 2) - (lr.top + lr.height / 2)) < 4, current: x.getAttribute('aria-current') };
+}));
+let ns = await navState();
+const act = ns.find((n) => n.current === 'page'); const inact = ns.filter((n) => n.current !== 'page');
+check('Navbar morph: aktif lebih lebar + label sebaris', !!act && act.w > Math.max(...inact.map((n) => n.w)) + 30 && act.labelW > 30 && act.inline, JSON.stringify(ns.map((n) => [n.name, Math.round(n.w)])));
+check('Navbar morph: tidak aktif ikon saja, target >=44x52', inact.every((n) => n.labelW === 0 && n.w >= 44 && n.h >= 52));
+await page.locator('.bottom-nav').getByRole('button', { name: 'Playground' }).click();
+await page.waitForTimeout(900);
+ns = await navState();
+const pg = ns.find((n) => n.name === 'Playground');
+check('Navbar morph: klik memindahkan pill + label mengikuti', pg.current === 'page' && pg.labelW >= pg.labelScroll - 1, `label ${Math.round(pg.labelW)}/${pg.labelScroll}`);
+await page.setViewportSize({ width: 320, height: 700 });
+await page.waitForTimeout(700);
+ns = await navState();
+const pg320 = ns.find((n) => n.name === 'Playground');
+check('Navbar morph 320px: label terpanjang muat, tanpa overflow', pg320.labelW >= pg320.labelScroll - 1 &&
+  await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `label ${Math.round(pg320.labelW)}/${pg320.labelScroll}`);
+await page.screenshot({ path: pubShot('55-mobile-320-navbar-morph-playground.png') });
+await page.setViewportSize({ width: 375, height: 812 });
+await page.goto(`${BASE}/#/overview`, { waitUntil: 'networkidle' });
+await page.waitForTimeout(350);
 await page.evaluate(() => localStorage.setItem('lintag-theme', 'light'));
 await page.goto(BASE + '/#/filosofi-logo', { waitUntil: 'networkidle' });
 await page.waitForTimeout(600);

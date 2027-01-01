@@ -170,6 +170,13 @@ await rm.screenshot({ path: shot('30-desktop-reduced-motion-dashboard.png') });
 await rm.goto(`${BASE}/#/filosofi-logo`, { waitUntil: 'networkidle' });
 await rm.waitForTimeout(500);
 check('Reduced-motion: Filosofi Logo keadaan akhir terbaca', (await rm.locator('h1').first().innerText()).includes('Mengapa namanya LINTANG'));
+await rm.setViewportSize({ width: 375, height: 812 });
+await rm.goto(`${BASE}/#/buttons`, { waitUntil: 'networkidle' });
+await rm.waitForTimeout(400);
+const rmNav = await rm.evaluate(() => { const a = document.querySelector('.bottom-nav button.active');
+  const l = a.querySelector('.bn-label'); return { w: a.getBoundingClientRect().width, labelW: l.getBoundingClientRect().width,
+    dur: getComputedStyle(a).transitionDuration }; });
+check('Reduced-motion: label aktif navbar tetap tampil', rmNav.labelW > 30, JSON.stringify(rmNav));
 check('Reduced-motion: tanpa error halaman', rmErrors.length === 0, rmErrors.join(' | '));
 
 check('Tidak ada error konsol/halaman', errors.length === 0, errors.slice(0, 3).join(' | '));

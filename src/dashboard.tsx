@@ -76,7 +76,7 @@ function Kpi({ icon, value, suffix, label, delta }: {
 }
 
 const GROUP_BARS: [string, number][] = [
-  ['Mulai', 4], ['Foundations', 9], ['Components', 7], ['Patterns', 1], ['Guidelines', 8],
+  ['Mulai', 5], ['Foundations', 9], ['Components', 7], ['Patterns', 1], ['Guidelines', 8],
 ];
 
 function ReviewCard({ icon, title, desc, target, nav, children }: {
@@ -114,7 +114,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
     {/* ---------- HERO DASHBOARD ---------- */}
     <section className="dash-hero" aria-label="Dashboard LINTANG Design System">
       <div className="dash-hero-text">
-        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.6</Badge>
+        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.7</Badge>
         <p className="overline" style={{ marginTop: 18 }}>
           <Scramble text="LINTANG Design System · Review seluruh elemen" speed={6} />
         </p>
@@ -128,8 +128,9 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
           <Button size="lg" variant="outline" onClick={() => nav('playground')}>Coba Playground</Button>
           <Button size="lg" variant="ghost" icon={<Star size={19} weight="fill" />} onClick={() => nav('filosofi-logo')}
             data-testid="ke-filosofi-logo">Mengapa LINTANG?</Button>
+          <Button size="lg" variant="ghost" onClick={() => nav('about')} data-testid="ke-about">About</Button>
         </div>
-        <p className="small" style={{ marginTop: 14 }}>29 section dokumentasi · light &amp; dark · Montserrat · Phosphor eksklusif</p>
+        <p className="small" style={{ marginTop: 14 }}>30 section dokumentasi · light &amp; dark · Montserrat · Phosphor eksklusif</p>
       </div>
       <PlushLogo />
     </section>
@@ -138,9 +139,9 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
     <section aria-label="Angka sistem desain">
       <div className="kpi-row">
         <Kpi icon={<Shapes size={22} weight="duotone" />} value={1512} label="ikon Phosphor terdokumentasi, tanpa satu pun terlewat" delta="lengkap" />
-        <Kpi icon={<Stack size={22} weight="duotone" />} value={29} label="section dokumentasi interaktif" delta="5 kelompok" />
+        <Kpi icon={<Stack size={22} weight="duotone" />} value={30} label="section dokumentasi interaktif" delta="5 kelompok" />
         <Kpi icon={<Palette size={22} weight="duotone" />} value={38} label="pasangan token lulus kontras AA" delta="light+dark" />
-        <Kpi icon={<ShieldCheck size={22} weight="duotone" />} value={130} suffix="/130" label="smoke + motion test runtime lulus" delta="terverifikasi" />
+        <Kpi icon={<ShieldCheck size={22} weight="duotone" />} value={147} suffix="/147" label="smoke + motion test runtime lulus" delta="terverifikasi" />
       </div>
     </section>
 
@@ -149,9 +150,9 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
       <article className="dash-card bento-chart">
         <header className="dash-card-head">
           <div><p className="overline">Dokumentasi</p><h2>Section per kelompok</h2></div>
-          <Badge tone="primary">29 section</Badge>
+          <Badge tone="primary">30 section</Badge>
         </header>
-        <div className="bar-chart" role="img" aria-label="Grafik batang jumlah section: Mulai 4, Foundations 9, Components 7, Patterns 1, Guidelines 8">
+        <div className="bar-chart" role="img" aria-label="Grafik batang jumlah section: Mulai 5, Foundations 9, Components 7, Patterns 1, Guidelines 8">
           {GROUP_BARS.map(([label, n]) => (
             <div className="bar-col" key={label}>
               <span className="bar-num">{n}</span>
@@ -177,6 +178,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
         <article className="dash-card">
           <p className="overline">Aktivitas terakhir</p>
           <ul className="activity">
+            <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.7.0</strong> — navbar mobile pill morph + halaman About</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.6.0</strong> — audit slop semua skill, token intro, tipografi, microcopy</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.5.0</strong> — hero full screen Originkit, bubar lalu bersatu, tombol Buka Desain, hamburger morph</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.4.0</strong> — halaman khusus Filosofi Logo: mengapa nama LINTANG</span></li>
@@ -320,7 +322,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
       <div className="review-all-band">
         <div>
           <h2 style={{ margin: 0 }}>Sudah lihat ringkasnya?</h2>
-          <p style={{ margin: '6px 0 0' }}>Dokumentasi lengkapnya 29 section: fondasi, komponen, pola, panduan, playground, changelog.</p>
+          <p style={{ margin: '6px 0 0' }}>Dokumentasi lengkapnya 30 section: fondasi, komponen, pola, panduan, playground, changelog.</p>
         </div>
         <Button size="lg" icon={<ArrowRight size={19} weight="bold" />} onClick={() => nav('foundations')}
           data-testid="review-semua">Review Semua</Button>

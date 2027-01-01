@@ -137,7 +137,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                 initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
                 <span className="vt-logo lintang-logo">
                   <BrandLogo label="Logo LINTANG" />
-                  <span>LINTANG<em>Design System 2.6</em></span>
+                  <span>LINTANG<em>Design System 2.7</em></span>
                 </span>
                 <nav aria-label="Pintasan hero">
                   <button type="button" onClick={() => nav('filosofi-logo')}>Filosofi</button>
@@ -186,9 +186,9 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                 initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: reduced ? 0 : 0.6 }}>
                 <div className="vt-tele-head"><b>Sistem</b><span><i data-on="" />{walk ? 'Bermorph' : 'Diam'}</span></div>
                 <dl>
-                  <div><dt>Section</dt><dd>29</dd></div>
+                  <div><dt>Section</dt><dd>30</dd></div>
                   <div><dt>Ikon</dt><dd>1.512</dd></div>
-                  <div><dt>Versi</dt><dd>2.6</dd></div>
+                  <div><dt>Versi</dt><dd>2.7</dd></div>
                 </dl>
                 <ul className="vt-log" aria-label="Array LINTANG">
                   {log.map((l, k) => <li key={`${l}-${k}`} style={{ opacity: 1 - k * 0.3 }}>{l}</li>)}
@@ -233,7 +233,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
         {/* ---------- SECTION 2: BUBAR -> BERSATU + BUKA DESAIN ---------- */}
         <section className="intro-gate" aria-label="Buka desain LINTANG" data-testid="intro-gate">
           <span className="gate-chip unite-el" style={{ '--dx': '-20vw', '--dy': '-18vh', '--rot': '-14deg' } as React.CSSProperties}><Shapes size={17} weight="duotone" aria-hidden />1.512 ikon Phosphor</span>
-          <span className="gate-chip unite-el" style={{ '--dx': '20vw', '--dy': '-16vh', '--rot': '12deg' } as React.CSSProperties}><Sparkle size={17} weight="duotone" aria-hidden />29 section</span>
+          <span className="gate-chip unite-el" style={{ '--dx': '20vw', '--dy': '-16vh', '--rot': '12deg' } as React.CSSProperties}><Sparkle size={17} weight="duotone" aria-hidden />30 section</span>
           <span className="gate-chip unite-el" style={{ '--dx': '-20vw', '--dy': '16vh', '--rot': '10deg' } as React.CSSProperties}><Bell size={17} weight="duotone" aria-hidden />Pusat notifikasi</span>
           <span className="gate-chip unite-el" style={{ '--dx': '20vw', '--dy': '18vh', '--rot': '-11deg' } as React.CSSProperties}><Star size={17} weight="duotone" aria-hidden />Filosofi logo</span>
           <span className="gate-chip unite-el" style={{ '--dx': '0px', '--dy': '-20vh', '--rot': '5deg' } as React.CSSProperties}><Compass size={17} weight="duotone" aria-hidden />Review seluruh elemen</span>
@@ -241,7 +241,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
           <div className="gate-center unite-el" style={{ '--dx': '0px', '--dy': '18vh', '--rot': '0deg' } as React.CSSProperties}>
             <BrandLogo className="gate-logo" label="Logo LINTANG" />
             <h2>Satu array terpadu.</h2>
-            <p>Elemennya tadi bubar, sekarang bersatu. Di dalamnya dashboard, review seluruh elemen, dan 29 section dokumentasi menunggu.</p>
+            <p>Elemennya tadi bubar, sekarang bersatu. Di dalamnya dashboard, review seluruh elemen, dan 30 section dokumentasi menunggu.</p>
             <span className="gate-cta" onClick={onEnter}>
               <ScanGridButton
                 label="Buka Desain"

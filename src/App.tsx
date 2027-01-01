@@ -166,7 +166,7 @@ function Shell() {
       <aside className={`sidebar${expanded ? ' expanded' : ''}`} aria-label="Navigasi dokumentasi">
         <div className="side-logo">
           <BrandLogo />
-          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.6</strong> : null}
+          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.7</strong> : null}
         </div>
         <nav aria-label="Section dokumentasi">{navList()}</nav>
       </aside>
@@ -211,7 +211,7 @@ function Shell() {
           {route === 'overview' ? <DashboardWithScatter nav={nav} scatterIn={scatterIn} /> : current.render(nav)}
           <hr className="divider" />
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <p className="small">LINTANG Design System 2.6 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
+            <p className="small">LINTANG Design System 2.7 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
             <Button variant="ghost" size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Kembali ke atas</Button>
           </div>
         </main>
@@ -219,11 +219,17 @@ function Shell() {
 
       <nav className="bottom-nav" aria-label="Navigasi utama mobile">
         {bottomItems.map((b) => (
-          <button key={b.id} className={route === b.id ? 'active' : ''} aria-current={route === b.id ? 'page' : undefined} onClick={() => nav(b.id)}>
-            {b.icon}{b.label}
+          <button key={b.id} className={route === b.id ? 'active' : ''} aria-label={b.label}
+            aria-current={route === b.id ? 'page' : undefined} onClick={() => nav(b.id)}>
+            <span className="bn-icon" aria-hidden>{b.icon}</span>
+            <span className="bn-label" aria-hidden>{b.label}</span>
           </button>
         ))}
-        <button onClick={() => setMobileNav(!mobileNav)} aria-label="Buka semua section" aria-expanded={mobileNav}><span className={`hb-mini${mobileNav ? ' open' : ''}`} aria-hidden><i /><i /><i /></span>Semua</button>
+        <button className={mobileNav ? 'active' : ''} onClick={() => setMobileNav(!mobileNav)}
+          aria-label={mobileNav ? 'Tutup semua section' : 'Buka semua section'} aria-expanded={mobileNav}>
+          <span className="bn-icon" aria-hidden><span className={`hb-mini${mobileNav ? ' open' : ''}`}><i /><i /><i /></span></span>
+          <span className="bn-label" aria-hidden>Semua</span>
+        </button>
       </nav>
 
       {mobileNav ? (
