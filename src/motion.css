@@ -42,10 +42,10 @@
 .fab:hover{border-radius:var(--radius-xl)}
 
 .card{transition:transform var(--motion-normal) var(--ease-emphasized),box-shadow var(--motion-normal),border-color var(--motion-normal),border-radius var(--motion-slow) var(--ease-emphasized)}
-.card:hover{border-radius:var(--radius-2xl);box-shadow:var(--shadow-md)}
+.card.interactive:hover{box-shadow:var(--shadow-md)}
 .card.interactive:hover{transform:translateY(-4px) scale(1.005)}
 .demo{transition:border-radius var(--motion-slow) var(--ease-emphasized),box-shadow var(--motion-normal)}
-.demo:hover{border-radius:var(--radius-2xl)}
+
 .swatch,.theme-pane,.table-wrap,.accordion-item{transition:border-radius var(--motion-slow) var(--ease-emphasized),box-shadow var(--motion-normal)}
 .swatch:hover,.theme-pane:hover{border-radius:var(--radius-xl)}
 
@@ -141,7 +141,7 @@ html.motion-ready .reveal:not(.in){opacity:0;transform:translateY(34px) scale(.9
 .hero-stat:hover{border-radius:var(--radius-full);transform:translateY(-3px)}
 .hero-stat strong{display:block;font-size:1.7rem;line-height:1.1}
 .scroll-hint{display:inline-flex;gap:8px;align-items:center;margin-top:26px;font-weight:700;font-size:var(--text-label-m);color:var(--color-foreground-muted)}
-.scroll-hint svg{animation:hint-bounce 1.6s var(--ease-emphasized) infinite}
+.scroll-hint svg{animation:hint-bounce 1.6s var(--ease-emphasized) 4}
 @keyframes hint-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
 /* ---------- pinned section cerita ---------- */
@@ -224,3 +224,13 @@ html{scroll-behavior:auto}
 @media (max-width:767px){.chapter-num{font-size:130px;opacity:.7}}
 .hero-glyph.two{opacity:.32}
 .sidebar:not(.expanded) .side-logo .brand-logo{width:18px}
+
+/* Audit slop 2.6.0 (emil): hover gerak hanya untuk pointer halus;
+   sentuh tidak memicu hover palsu saat tap. */
+@media (hover:none),(pointer:coarse){
+  .nav-item:hover svg,.btn:hover svg,.icon-btn:hover,.fab:hover,.chip:hover,
+  .pagination button:hover,.badge:hover,.avatar:hover,.icon-cell:hover svg,
+  .cal button:hover,.card.interactive:hover,.check-row:hover .check-box{transform:none}
+  .btn:hover,.icon-btn:hover,.fab:hover,.chip:hover,.pagination button:hover,
+  .badge:hover,.avatar:hover,.icon-cell:hover{border-radius:var(--radius-full)}
+}

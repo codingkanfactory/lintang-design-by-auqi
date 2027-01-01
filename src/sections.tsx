@@ -494,11 +494,11 @@ function Cards() {
       <div className="card"><div className="row"><Avatar name="Muhammad Abdurrahman" size="lg" /><div><h4 style={{ margin: 0 }}>Muhammad Abdurrahman</h4><p className="small" style={{ margin: 0 }}>D3 RPLA · Telkom University (contoh profil)</p></div></div>
         <div className="row" style={{ marginTop: 14 }}><Button size="sm">Ikuti</Button><Button variant="outline" size="sm">Pesan</Button></div></div>
       <div className="card"><div className="row" style={{ justifyContent: 'space-between' }}><h4 style={{ margin: 0 }}>Info card</h4><Info size={21} /></div>
-        <p className="small" style={{ color: 'var(--color-foreground-secondary)', marginTop: 8 }}>Token warna diperbarui di versi 2.0. Periksa kontras sebelum rilis.</p></div>
+        <p className="small" style={{ color: 'var(--color-foreground-secondary)', marginTop: 8 }}>Token warna intro kini semantik. Periksa kontras sebelum rilis.</p></div>
       <div className="card"><Sparkle size={28} /><h4 style={{ marginTop: 10 }}>Feature card</h4><p className="small" style={{ color: 'var(--color-foreground-secondary)' }}>Satu kemampuan, satu ikon Phosphor, satu kalimat konkret.</p></div>
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-        <div style={{ height: 130, background: 'var(--color-primary)', color: 'var(--color-primary-foreground)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><ImageIcon size={44} weight="duotone" /></div>
-        <div style={{ padding: 20 }}><h4>Media card</h4><p className="small" style={{ color: 'var(--color-foreground-secondary)' }}>Area media di atas, teks di bawah, radius luar XL konsisten.</p>
+        <div style={{ height: 130, background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 18 }}><img src="/plush-logo.png" alt="Artwork logo LINTANG pada tile plush" style={{ maxHeight: '100%', maxWidth: '80%', objectFit: 'contain' }} /></div>
+        <div style={{ padding: 20 }}><h4>Media card</h4><p className="small" style={{ color: 'var(--color-foreground-secondary)' }}>Artwork logo di atas, teks di bawah, radius luar XL konsisten.</p>
           <div className="row"><IconButton label={liked ? 'Batalkan suka' : 'Suka'} filled={liked} onClick={() => setLiked(!liked)}><Heart size={19} weight={liked ? 'fill' : 'regular'} /></IconButton><span className="small">{liked ? 'Disukai' : 'Belum disukai'}</span></div></div>
       </div>
       <div className="card empty-state"><Tray size={40} /><h4>Empty card</h4><p className="small">Belum ada item. Buat item pertama untuk memulai.</p><Button size="sm" icon={<Plus size={16} weight="bold" />}>Buat item</Button></div>
@@ -515,7 +515,7 @@ function Feedback() {
   return (<>
     <SectionHead overline="Components" title="Feedback" lead="Alert, toast, snackbar, tooltip, popover, progress, skeleton, loading, empty, error, dan success — status selalu ikon + teks, tidak hanya warna." />
     <div className="stack">
-      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Pembaruan token tersedia di versi 2.0.</Alert>
+      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Token intro sudah semantik di versi 2.6.0.</Alert>
       <Alert tone="success" icon={<CheckCircle size={22} weight="fill" />} title="Berhasil">Perubahan tersimpan dan berlaku untuk semua anggota.</Alert>
       <Alert tone="warning" icon={<Warning size={22} weight="fill" />} title="Perhatian">Sesi akan berakhir dalam 5 menit. Simpan pekerjaanmu.</Alert>
       <Alert tone="error" icon={<XCircle size={22} weight="fill" />} title="Gagal">Koneksi terputus. Periksa jaringan lalu coba lagi.</Alert>
@@ -551,8 +551,8 @@ function Feedback() {
         <Banner tone="warning" title="Sesi akan berakhir" action={{ label: 'Perpanjang sesi', onAction: () => toast({ kind: 'success', title: 'Sesi diperpanjang (contoh)' }) }}>
           Banner menetap sampai kamu bertindak atau menutupnya; bukan untuk kabar sesaat.
         </Banner>
-        <Banner tone="info" title="Versi 2.4.0 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
-          Sistem notifikasi baru bisa dicoba di lonceng topbar dan section ini.
+        <Banner tone="info" title="Versi 2.6.0 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
+          Hasil audit slop bisa dilihat di docs/AUDIT-SLOP.md dan section ini.
         </Banner>
       </div>
     </Demo>
@@ -970,7 +970,12 @@ function Changelog() {
   return (<>
     <SectionHead overline="Releases" title="Changelog" lead="Riwayat perubahan sistem desain. Versi mengikuti semver: mayor untuk perubahan token/komponen yang mematahkan, minor untuk tambahan, patch untuk perbaikan." />
     <ul className="timeline" style={{ marginTop: 20 }}>
-      <li><span className="t-dot" /><div className="row"><strong>2.5.0</strong><Badge tone="primary">Saat ini</Badge><span className="small">31 Desember 2026</span></div>
+      <li><span className="t-dot" /><div className="row"><strong>2.6.0</strong><Badge tone="primary">Saat ini</Badge><span className="small">1 Januari 2027</span></div>
+        <ul>
+          <li><strong>Audit slop menyeluruh</strong> memakai semua skill desain (tactile precision, anti-slop, impeccable, emil/improve-animations, better typography/colors/layout/microcopy, frontend aesthetics, humanizer, vercel guidelines, verify rendered) — laporan per skill di <code>docs/AUDIT-SLOP.md</code>. Design system tidak dihilangkan: identitas ROUND, token, Montserrat, Phosphor 1.512 ikon, hero/bubar/bersatu/Buka Desain, hamburger morph, 29 section tetap utuh.</li>
+          <li>Dirapikan: warna dan radius intro menjadi token semantik, glass blur dihapus, avatar hanya dari ramp token, teks versi basi diselaraskan, label mungil naik ke lantai caption, input mobile 16px, angka tabular, hover gerak digerbang pointer halus, petunjuk scroll berhenti berputar, grid kartu setinggi isi, microcopy dipadatkan.</li>
+        </ul></li>
+      <li><span className="t-dot" /><div className="row"><strong>2.5.0</strong><span className="small">31 Desember 2026</span></div>
         <ul>
           <li>Halaman pertama dibuka <strong>hero full screen Originkit hero-90</strong> (source verbatim di <code>src/originkit/</code>, kubus puzzle BULAT/TAKTIL/HIDUP/ARAH, font Michroma/Switzer lokal di <code>public/originkit/hero-90/</code>). Saat scroll elemen hero <strong>bubar</strong> menyebar lalu elemen section kedua <strong>bersatu</strong> kembali di sekitar tombol <strong>Buka Desain</strong>, yang menuju dashboard dengan elemen masuk bubar lalu bersatu.</li>
           <li><strong>Hamburger morph</strong>: garis menyatu berputar menjadi X, panel menu/drawer membesar bermorph dari tombol, item masuk berurutan; Esc dan klik luar menutup, fokus kembali.</li>

@@ -32,12 +32,12 @@ button{font-family:inherit;cursor:pointer}
 .bottom-nav{display:none}
 .mobile-menu-btn{display:none}
 /* ---------- generic ---------- */
-h1{font-size:var(--text-h1);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+h1{font-size:var(--text-h1);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
 h2{font-size:var(--text-h2);line-height:1.25;margin:34px 0 10px}
 h3{font-size:var(--text-h3);margin:26px 0 8px}
 h4{font-size:var(--text-h4);margin:20px 0 6px}
 p{margin:0 0 12px;color:var(--color-foreground-secondary);max-width:72ch}
-.lead{font-size:var(--text-body-l);color:var(--color-foreground-secondary)}
+.lead{font-size:var(--text-body-l);color:var(--color-foreground-secondary);text-wrap:pretty;max-width:72ch}
 .overline{font-size:var(--text-overline);letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--color-primary);margin:0 0 8px}
 .small{font-size:var(--text-body-s);color:var(--color-foreground-muted)}
 code{font-family:var(--font-code);font-size:var(--text-code);background:var(--color-surface-muted);padding:1px 6px;border-radius:var(--radius-xs)}
@@ -91,7 +91,7 @@ table.doc th{color:var(--color-foreground-muted);font-size:var(--text-label-s);t
 .fab:active{transform:scale(.96)}
 .spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .7s linear infinite;flex:0 0 auto}
 @keyframes spin{to{transform:rotate(360deg)}}
-.dot-badge{position:absolute;top:4px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:var(--radius-full);background:var(--color-error);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.dot-badge{position:absolute;top:4px;right:4px;min-width:20px;height:20px;padding:0 5px;border-radius:var(--radius-full);background:var(--color-error);color:#fff;font-size:11px;font-variant-numeric:tabular-nums;font-weight:800;display:flex;align-items:center;justify-content:center}
 [data-theme="dark"] .dot-badge{color:#2A0B0E}
 /* ---------- forms ---------- */
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -145,7 +145,7 @@ input[type="range"].slider::-moz-range-thumb{width:22px;height:22px;border-radiu
 .card.interactive{transition:transform var(--motion-normal) var(--ease-emphasized),box-shadow var(--motion-normal),border-color var(--motion-normal);cursor:pointer;text-align:left;width:100%;color:inherit;font:inherit}
 .card.interactive:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--color-border)}
 .card h3,.card h4{margin-top:0}
-.stat-value{font-size:2rem;font-weight:800;line-height:1.1}
+.stat-value{font-size:2rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .badge{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px 11px;border-radius:var(--radius-full);font-size:var(--text-label-s);font-weight:800;background:var(--color-secondary);color:var(--color-secondary-foreground)}
 .badge.success{background:var(--color-success-bg);color:var(--color-success)}
 .badge.warning{background:var(--color-warning-bg);color:var(--color-warning)}
@@ -264,7 +264,7 @@ kbd{font-family:var(--font-code);font-size:11px;background:var(--color-surface-m
 .type-row .spec{font-size:var(--text-caption);color:var(--color-foreground-muted);font-family:var(--font-code)}
 /* icon library */
 .icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.icon-cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 12px;border:1px solid var(--color-border-subtle);border-radius:var(--radius-2xl);background:var(--color-surface);color:var(--color-foreground);font-size:11px;font-weight:600;word-break:break-all;text-align:center;transition:border-color var(--motion-fast),transform var(--motion-fast),background var(--motion-fast);min-height:96px}
+.icon-cell{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 12px;border:1px solid var(--color-border-subtle);border-radius:var(--radius-2xl);background:var(--color-surface);color:var(--color-foreground);font-size:12px;font-weight:600;overflow-wrap:anywhere;text-align:center;transition:border-color var(--motion-fast),transform var(--motion-fast),background var(--motion-fast);min-height:96px}
 .icon-cell:hover{border-color:var(--color-primary);transform:translateY(-2px)}
 .icon-cell.selected{border-color:var(--color-primary);background:var(--color-surface-interactive)}
 /* calendar */
@@ -295,7 +295,7 @@ kbd{font-family:var(--font-code);font-size:11px;background:var(--color-surface-m
   .content{padding:20px 16px 110px}
   .topbar{padding:8px 12px}
   .bottom-nav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:70;background:var(--color-surface-elevated);border:1px solid var(--color-border-subtle);border-radius:var(--radius-full);box-shadow:var(--shadow-lg);padding:6px;gap:2px}
-  .bottom-nav button{flex:1;min-height:52px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--color-foreground-secondary);font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background var(--motion-normal),color var(--motion-normal)}
+  .bottom-nav button{flex:1;min-height:52px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--color-foreground-secondary);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background var(--motion-normal),color var(--motion-normal)}
   .bottom-nav button.active{background:var(--color-primary);color:var(--color-primary-foreground)}
   .toast-region{bottom:96px;right:16px;left:16px;max-width:none}
   .kv{grid-template-columns:1fr}
@@ -330,3 +330,15 @@ html[data-theme="light"] .only-dark-logo{display:none}
 }
 .sidebar.expanded .side-logo img{height:24px;max-width:116px}
 .sidebar.expanded .side-logo strong{font-size:13px}
+
+/* Audit slop 2.6.0: input mobile 16px anti-zoom iOS, grid kartu setinggi isi,
+   angka berubah tabular, topbar sangat kecil tidak terhimpit. */
+.grid{align-items:start}
+.kpi-value,.stat-value,.notif-count,.notif-badge{font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+  .input-wrap input,.input-wrap select,textarea.input-area{font-size:16px}
+}
+@media (max-width:420px){
+  .topbar .segmented button span{display:none}
+  .topbar .crumb{max-width:34vw}
+}

@@ -62,7 +62,7 @@
 .data-rows .badge{margin-left:auto}
 .icon-weights{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;text-align:center;color:var(--color-primary)}
 .icon-weights span{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--color-surface);border:1px solid var(--color-border-subtle);border-radius:var(--radius-full);padding:10px 2px}
-.icon-weights small{font-size:10px;font-weight:700;color:var(--color-foreground-muted);overflow-wrap:anywhere}
+.icon-weights small{font-size:11px;font-weight:700;color:var(--color-foreground-muted);overflow-wrap:anywhere}
 
 .review-all-band{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;background:var(--color-primary);color:var(--color-primary-foreground);border-radius:var(--radius-2xl);padding:30px 34px;box-shadow:var(--shadow-md)}
 .review-all-band p{color:inherit;opacity:.88}

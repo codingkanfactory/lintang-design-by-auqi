@@ -97,11 +97,12 @@ export function Slider({ value, min = 0, max = 100, label, onChange }: { value: 
 export function Badge({ tone, children }: { tone?: 'success' | 'warning' | 'error' | 'info' | 'accent' | 'primary'; children: React.ReactNode }) {
   return <span className={`badge${tone ? ` ${tone}` : ''}`}>{children}</span>;
 }
-const AVATAR_COLORS = ['var(--color-primary)', 'var(--color-accent-strong)', '#7C3AED', '#B45309', '#0E7490', '#BE185D'];
+/* Avatar hanya dari ramp token: primary, accent-strong, info, success. */
+const AVATAR_COLORS = ['var(--color-brand-fixed)', 'var(--color-accent-strong)', 'var(--color-info)', 'var(--color-success)'];
 export function Avatar({ name, size }: { name: string; size?: 'sm' | 'lg' }) {
   const initials = name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
   const color = AVATAR_COLORS[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVATAR_COLORS.length];
-  return <span className={`avatar${size ? ` ${size}` : ''}`} style={{ background: color, color: '#fff' }} role="img" aria-label={`Avatar ${name}`}>{initials}</span>;
+  return <span className={`avatar${size ? ` ${size}` : ''}`} style={{ background: color, color: 'var(--color-brand-fixed-ink)' }} role="img" aria-label={`Avatar ${name}`}>{initials}</span>;
 }
 export function Progress({ value, label }: { value: number; label: string }) {
   return <div className="progress" role="progressbar" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}><div style={{ width: `${Math.min(100, Math.max(0, value))}%` }} /></div>;

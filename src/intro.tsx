@@ -137,7 +137,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                 initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
                 <span className="vt-logo lintang-logo">
                   <BrandLogo label="Logo LINTANG" />
-                  <span>LINTANG<em>Design System 2.5</em></span>
+                  <span>LINTANG<em>Design System 2.6</em></span>
                 </span>
                 <nav aria-label="Pintasan hero">
                   <button type="button" onClick={() => nav('filosofi-logo')}>Filosofi</button>
@@ -188,7 +188,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                 <dl>
                   <div><dt>Section</dt><dd>29</dd></div>
                   <div><dt>Ikon</dt><dd>1.512</dd></div>
-                  <div><dt>Versi</dt><dd>2.5</dd></div>
+                  <div><dt>Versi</dt><dd>2.6</dd></div>
                 </dl>
                 <ul className="vt-log" aria-label="Array LINTANG">
                   {log.map((l, k) => <li key={`${l}-${k}`} style={{ opacity: 1 - k * 0.3 }}>{l}</li>)}

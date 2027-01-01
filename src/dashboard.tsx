@@ -114,14 +114,14 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
     {/* ---------- HERO DASHBOARD ---------- */}
     <section className="dash-hero" aria-label="Dashboard LINTANG Design System">
       <div className="dash-hero-text">
-        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.5</Badge>
+        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.6</Badge>
         <p className="overline" style={{ marginTop: 18 }}>
           <Scramble text="LINTANG Design System · Review seluruh elemen" speed={6} />
         </p>
         <h1>LINTANG Design System
           <span style={{ display: 'block' }}>Antarmuka yang <MorphWord words={['Bulat.', 'Taktil.', 'Hidup.', 'Konsisten.']} className="morph-word" /></span>
         </h1>
-        <p className="lead">Satu dashboard untuk meninjau seluruh elemen sistem desain: token, ikon Phosphor lengkap, komponen produksi, dan motion. Gerakkan kursor di atas tile plush berlogo di samping — bulunya bereaksi. Lalu gulir untuk review semua elemennya.</p>
+        <p className="lead">Token, 1.512 ikon Phosphor, komponen, dan motion dalam satu dashboard. Gerakkan kursor di atas tile plush berlogo, bulunya bereaksi. Gulir untuk meninjau semua elemennya.</p>
         <div className="row" style={{ marginTop: 22 }}>
           <Button size="lg" icon={<ArrowRight size={19} weight="bold" />} onClick={() => nav('foundations')}
             data-testid="review-semua-hero">Review Semua</Button>
@@ -177,6 +177,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
         <article className="dash-card">
           <p className="overline">Aktivitas terakhir</p>
           <ul className="activity">
+            <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.6.0</strong> — audit slop semua skill, token intro, tipografi, microcopy</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.5.0</strong> — hero full screen Originkit, bubar lalu bersatu, tombol Buka Desain, hamburger morph</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.4.0</strong> — halaman khusus Filosofi Logo: mengapa nama LINTANG</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.3.0</strong> — sistem notifikasi lengkap: panel lonceng, toast, banner</span></li>
@@ -194,7 +195,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
       <Reveal>
         <p className="overline">Review seluruh elemen</p>
         <h2 style={{ marginTop: 0 }}>Semua elemen, hidup di satu halaman</h2>
-        <p className="lead">Setiap panel di bawah adalah komponen produksi yang benar-benar bekerja — klik, ketik, geser, buka. Panel per keluarga elemen, seperti lembar spesimen design system.</p>
+        <p className="lead">Panel di bawah memakai komponen yang sama dengan dokumentasi. Klik, ketik, dan geser untuk mencobanya.</p>
       </Reveal>
 
       <div className="review-grid">
@@ -263,7 +264,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
             <ProgressCircle value={86} label="Cakupan review elemen 86 persen" />
           </div>
           <div className="row">
-            <Button variant="secondary" size="sm" onClick={() => toast({ kind: 'success', title: 'Toast dari dashboard', body: 'Feedback hidup, bukan gambar.' })}>Coba toast</Button>
+            <Button variant="secondary" size="sm" onClick={() => toast({ kind: 'success', title: 'Toast dari dashboard', body: 'Toast ini memakai komponen Feedback yang sama.' })}>Coba toast</Button>
             <Button variant="ghost" size="sm" onClick={() => toast({ kind: 'info', title: 'Item dihapus (contoh)', action: { label: 'Urungkan', onAction: () => toast({ kind: 'success', title: 'Dibatalkan (contoh)' }) } })}>Toast + Urungkan</Button>
           </div>
           <p className="small" style={{ marginTop: 10 }}>Pusat notifikasi hidup ada di lonceng topbar: badge belum-dibaca, grup waktu, tandai dibaca.</p>

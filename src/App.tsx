@@ -166,7 +166,7 @@ function Shell() {
       <aside className={`sidebar${expanded ? ' expanded' : ''}`} aria-label="Navigasi dokumentasi">
         <div className="side-logo">
           <BrandLogo />
-          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.5</strong> : null}
+          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.6</strong> : null}
         </div>
         <nav aria-label="Section dokumentasi">{navList()}</nav>
       </aside>
@@ -211,7 +211,7 @@ function Shell() {
           {route === 'overview' ? <DashboardWithScatter nav={nav} scatterIn={scatterIn} /> : current.render(nav)}
           <hr className="divider" />
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <p className="small">LINTANG Design System 2.5 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
+            <p className="small">LINTANG Design System 2.6 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
             <Button variant="ghost" size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Kembali ke atas</Button>
           </div>
         </main>

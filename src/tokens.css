@@ -35,6 +35,10 @@
   --shadow-xs:0 1px 2px rgba(20,26,46,.06);--shadow-sm:0 2px 8px -2px rgba(20,26,46,.10);
   --shadow-md:0 8px 24px -8px rgba(20,26,46,.16);--shadow-lg:0 16px 40px -12px rgba(20,26,46,.22);
   --shadow-xl:0 24px 56px -16px rgba(20,26,46,.28);
+  /* intro hero-90: permukaan panggung, tetap dari ramp primary */
+  --color-brand-fixed:#2341C4;--color-brand-fixed-ink:#FFFFFF;--color-stage:#E9E9E6;--color-stage-soft:#F3F3F1;--color-stage-deep:#141E5E;
+  --color-stage-glow:rgba(0,183,181,.14);--color-stage-chip:rgba(255,255,255,.92);
+  --color-stage-ink:#141E5E;--color-stage-line:rgba(35,65,196,.22);
 }
 [data-theme="dark"]{
   color-scheme:dark;
@@ -53,6 +57,9 @@
   --shadow-xs:0 1px 2px rgba(0,0,0,.4);--shadow-sm:0 2px 8px -2px rgba(0,0,0,.5);
   --shadow-md:0 8px 24px -8px rgba(0,0,0,.55);--shadow-lg:0 16px 40px -12px rgba(0,0,0,.6);
   --shadow-xl:0 24px 56px -16px rgba(0,0,0,.65);
+  --color-brand-fixed:#2341C4;--color-brand-fixed-ink:#FFFFFF;--color-stage:#0B1026;--color-stage-soft:#141E5E;--color-stage-deep:#141E5E;
+  --color-stage-glow:rgba(0,183,181,.18);--color-stage-chip:rgba(20,30,94,.92);
+  --color-stage-ink:#F0FFFA;--color-stage-line:rgba(244,246,255,.16);
 }
 @media (prefers-reduced-motion:reduce){
   :root{--motion-instant:1ms;--motion-fast:1ms;--motion-normal:1ms;--motion-slow:1ms;--motion-emphasized:1ms}
