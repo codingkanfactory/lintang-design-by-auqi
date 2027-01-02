@@ -144,7 +144,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                 initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
                 <span className="vt-logo lintang-logo">
                   <BrandLogo label="Logo LINTANG" />
-                  <span>LINTANG<em>Design System 2.7.3</em></span>
+                  <span>LINTANG<em>Design System 2.7.4</em></span>
                 </span>
                 <nav aria-label="Pintasan hero">
                   <button type="button" onClick={() => nav('filosofi-logo')}>Filosofi</button>
@@ -195,7 +195,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                 <dl>
                   <div><dt>Section</dt><dd>30</dd></div>
                   <div><dt>Ikon</dt><dd>1.512</dd></div>
-                  <div><dt>Versi</dt><dd>2.7.3</dd></div>
+                  <div><dt>Versi</dt><dd>2.7.4</dd></div>
                 </dl>
                 <ul className="vt-log" aria-label="Array LINTANG">
                   {log.map((l, k) => <li key={`${l}-${k}`} style={{ opacity: 1 - k * 0.3 }}>{l}</li>)}
@@ -266,6 +266,13 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
             <button type="button" className="gate-skip" onClick={() => nav('foundations')}>atau langsung Review Semua</button>
           </div>
         </section>
+        {/* 2.7.4: jangkar visual fase bubar tengah — pill logo + petunjuk
+            yang memuncak saat scatter penuh dan unite belum mulai, lalu
+            hilang total di hero dan bersatu (konsep bubar-bersatu utuh). */}
+        <div className="intro-anchor" aria-hidden data-testid="intro-anchor">
+          <BrandLogo label="" />
+          <span>Elemennya bubar — terus gulir, nanti bersatu</span>
+        </div>
       </div>
     </div>
   );

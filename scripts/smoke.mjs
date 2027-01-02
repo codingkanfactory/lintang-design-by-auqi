@@ -25,7 +25,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7.3', await page.title());
+check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7.4', await page.title());
 await page.waitForTimeout(3000);
 check('Section pertama full screen hero-90 tampil', await page.locator('[data-testid="intro-hero"]').isVisible());
 check('Hero tanpa teks contoh Vanta', !(await page.locator('body').innerText()).includes('Vanta Robotics'));
@@ -56,7 +56,9 @@ await page.waitForTimeout(700);
 const mx1 = await missionX();
 check('Scroll membubarkan elemen hero', mx1 < mx0 - 100, `mission x ${mx0} -> ${mx1}`);
 check('Fase bubar terbaca', await page.locator('[data-testid="intro-stage"]').getAttribute('data-phase') === 'bubar');
-await page.screenshot({ path: pubShot('43-desktop-light-bubar.png') });
+await page.screenshot({ path: pubShot('68-desktop-light-bubar-berjangkar-274.png') });
+const anchorOp = await page.evaluate(() => +getComputedStyle(document.querySelector('[data-testid="intro-anchor"]')).opacity);
+check('Fase bubar tengah berjangkar visual (pill logo+petunjuk)', anchorOp > 0.4, `opacity ${anchorOp}`);
 const cx1 = await chipX();
 await page.evaluate((y) => window.scrollTo(0, y), introTotal);
 await page.waitForTimeout(700);
@@ -166,9 +168,23 @@ await page.getByTestId('shell-hamburger').click();
 await page.waitForTimeout(450);
 const w1 = await page.locator('.sidebar').evaluate((el) => el.getBoundingClientRect().width);
 check('Sidebar expand', w0 < 90 && w1 > 240, `${w0}px -> ${w1}px`);
-await page.screenshot({ path: shot('desktop-light-sidebar-expanded.png') });
+const side274 = await page.evaluate(() => {
+  const sb = document.querySelector('.sidebar'); const logo = sb.querySelector('.brand-logo');
+  const txt = sb.querySelector('.side-logo-text'); const cs = getComputedStyle(sb);
+  return { logoW: Math.round(logo.getBoundingClientRect().width),
+    txtRight: Math.round(txt.getBoundingClientRect().right), sbRight: Math.round(sb.getBoundingClientRect().right),
+    txtW: Math.round(txt.getBoundingClientRect().width), txtScrollW: txt.scrollWidth,
+    sbw: cs.scrollbarWidth, sbc: cs.scrollbarColor };
+});
+check('Scrollbar sidebar tipis token (thin + warna)', side274.sbw === 'thin' && side274.sbc !== 'auto', JSON.stringify(side274));
+check('Teks versi sidebar expanded utuh tidak terpotong', side274.txtRight <= side274.sbRight - 8 && side274.txtW >= side274.txtScrollW - 1, JSON.stringify(side274));
+await page.screenshot({ path: pubShot('69-desktop-light-sidebar-expanded-274.png') });
 await page.getByTestId('shell-hamburger').click();
 await page.waitForTimeout(450);
+const collapsedLogo = await page.evaluate(() => { const l = document.querySelector('.sidebar .brand-logo').getBoundingClientRect();
+  return { w: Math.round(l.width), h: Math.round(l.height) }; });
+check('Logo sidebar collapsed utuh terbaca (>=26px lebar)', collapsedLogo.w >= 26 && collapsedLogo.h >= 100, JSON.stringify(collapsedLogo));
+await page.screenshot({ path: pubShot('70-desktop-light-sidebar-collapsed-274.png') });
 
 // Tema dark + persistensi
 await page.getByRole('button', { name: 'Dark', exact: true }).first().click();
@@ -335,7 +351,7 @@ await page.screenshot({ path: pubShot('40-mobile-light-filosofi-logo.png') });
 await page.goto(BASE + '/#/overview', { waitUntil: 'networkidle' });
 await page.waitForTimeout(350);
 await page.screenshot({ path: shot('mobile-light-overview.png') });
-// 2.7.3: band Review Semua lega + kontras tombol dark AA
+// 2.7.4: band Review Semua lega + kontras tombol dark AA
 await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
 await page.waitForTimeout(500);
 const band = await page.evaluate(() => {

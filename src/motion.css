@@ -6,7 +6,7 @@
 .brand-logo{position:relative;display:inline-block;aspect-ratio:1000/240;flex:0 0 auto}
 .brand-logo img{position:absolute;left:50%;top:50%;width:24%;height:auto;transform:translate(-50%,-50%) rotate(90deg);border-radius:10px}
 .side-logo .brand-logo{width:54px}
-.sidebar.expanded .side-logo .brand-logo{width:116px}
+.sidebar.expanded .side-logo .brand-logo{width:92px}
 .drawer .brand-logo{width:120px}
 .hero .brand-logo{width:min(430px,86%)}
 .brand-logo.big{width:min(430px,86%)}
@@ -211,9 +211,9 @@ html{scroll-behavior:auto}
 .hero-glyph-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}
 .hero-glyph{font-size:clamp(150px,22vw,260px);opacity:.6;right:.02em;top:-.22em}
 .hero-glyph.two{opacity:.5;left:-.04em;bottom:-.3em}
-.sidebar:not(.expanded) .side-logo .brand-logo{width:15px;aspect-ratio:240/1000}
+.sidebar:not(.expanded) .side-logo .brand-logo{width:28px;aspect-ratio:240/1000}
 .sidebar:not(.expanded) .side-logo .brand-logo img{width:100%;transform:translate(-50%,-50%) rotate(0deg);border-radius:4px}
-.sidebar:not(.expanded) .side-logo{min-height:76px}
+.sidebar:not(.expanded) .side-logo{min-height:132px}
 .pinned-chapter .badge,.journey-panel .badge{align-self:flex-start}
 .pinned-chapter{max-width:700px}
 .chapter-num{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:clamp(150px,24vw,280px);font-weight:800;line-height:1;color:var(--color-surface-muted);z-index:-1;pointer-events:none;user-select:none}
@@ -221,7 +221,7 @@ html{scroll-behavior:auto}
 .journey-panel{position:relative;overflow:hidden}
 @media (max-width:767px){.chapter-num{font-size:130px;opacity:.7}}
 .hero-glyph.two{opacity:.32}
-.sidebar:not(.expanded) .side-logo .brand-logo{width:18px}
+/* 2.7.4: logo collapsed vertikal 28px utuh terbaca (sebelumnya 18px serpihan) */
 
 /* Audit slop 2.6.0 (emil): hover gerak hanya untuk pointer halus;
    sentuh tidak memicu hover palsu saat tap. */
@@ -232,3 +232,8 @@ html{scroll-behavior:auto}
   .btn:hover,.icon-btn:hover,.fab:hover,.chip:hover,.pagination button:hover,
   .badge:hover,.avatar:hover,.icon-cell:hover{border-radius:var(--radius-full)}
 }
+.side-logo .brand-logo{transition:width var(--motion-slow) var(--ease-emphasized)}
+.sidebar.expanded .side-logo{gap:8px;padding-inline:2px}
+/* 2.7.4 akar logo mungil: app.css memaksa img sidebar height 22-30px,
+   menimpa geometri putar BrandLogo. Kembalikan height auto. */
+.sidebar .side-logo .brand-logo img{height:auto;max-width:none}
