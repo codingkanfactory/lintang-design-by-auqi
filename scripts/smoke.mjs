@@ -25,7 +25,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7.1', await page.title());
+check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7.2', await page.title());
 await page.waitForTimeout(3000);
 check('Section pertama full screen hero-90 tampil', await page.locator('[data-testid="intro-hero"]').isVisible());
 check('Hero tanpa teks contoh Vanta', !(await page.locator('body').innerText()).includes('Vanta Robotics'));
@@ -301,6 +301,26 @@ const pg320 = ns.find((n) => n.name === 'Playground');
 check('Navbar morph 320px: label terpanjang muat, tanpa overflow', pg320.labelW >= pg320.labelScroll - 1 &&
   await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `label ${Math.round(pg320.labelW)}/${pg320.labelScroll}`);
 await page.screenshot({ path: pubShot('55-mobile-320-navbar-morph-playground.png') });
+
+// 2.7.2: induk aktif navbar + changelog seimbang + topbar full (screenshot HP pemilik)
+await page.setViewportSize({ width: 375, height: 812 });
+await page.goto(`${BASE}/#/changelog`, { waitUntil: 'networkidle' });
+await page.waitForTimeout(700);
+ns = await navState();
+const semua = ns.find((n) => /semua/i.test(n.name));
+check('Navbar Changelog: induk Semua aktif berlabel', !!semua && semua.labelW > 30, JSON.stringify(ns.map((n) => [n.name, Math.round(n.labelW)])));
+const cl = await page.evaluate(() => { const li = document.querySelector('.changelog-items li'); const tb = document.querySelector('.topbar');
+  return { itemW: li.getBoundingClientRect().width, docW: document.documentElement.scrollWidth, iw: innerWidth,
+    topX: tb.getBoundingClientRect().x, topW: tb.getBoundingClientRect().width }; });
+check('Changelog mobile lebar penuh tanpa overflow/zoom', cl.itemW >= 300 && cl.docW <= cl.iw, JSON.stringify(cl));
+check('Topbar mobile full width terukur', cl.topX === 0 && cl.topW === cl.iw, JSON.stringify(cl));
+await page.screenshot({ path: pubShot('60-mobile-light-changelog-272.png') });
+await page.goto(`${BASE}/#/data-display`, { waitUntil: 'networkidle' });
+await page.waitForTimeout(700);
+ns = await navState();
+const komp = ns.find((n) => n.name === 'Komponen');
+check('Navbar Data Display: induk Komponen aktif berlabel', !!komp && komp.labelW > 30, JSON.stringify(ns.map((n) => [n.name, Math.round(n.labelW)])));
+await page.screenshot({ path: pubShot('61-mobile-light-data-display-272.png') });
 await page.setViewportSize({ width: 375, height: 812 });
 await page.goto(`${BASE}/#/overview`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(350);

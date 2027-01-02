@@ -150,6 +150,13 @@ function Shell() {
     { id: 'buttons', label: 'Komponen', icon: <SlidersHorizontal size={21} /> },
     { id: 'playground', label: 'Playground', icon: <Command size={21} /> },
   ];
+  /* 2.7.2: section yang bukan tujuan bottom-nav langsung tetap punya
+     induk aktif berlabel (kelompoknya), navbar tidak pernah mati. */
+  const bottomParent: Record<string, string> = {
+    Mulai: 'overview', Foundations: 'icon-library', Components: 'buttons',
+    Patterns: 'buttons', Guidelines: 'semua',
+  };
+  const bottomActive = bottomItems.some((b) => b.id === route) ? route : bottomParent[current.group];
 
   if (!entered && route === 'overview') {
     return (
@@ -166,7 +173,7 @@ function Shell() {
       <aside className={`sidebar${expanded ? ' expanded' : ''}`} aria-label="Navigasi dokumentasi">
         <div className="side-logo">
           <BrandLogo />
-          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.7.1</strong> : null}
+          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.7.2</strong> : null}
         </div>
         <nav aria-label="Section dokumentasi">{navList()}</nav>
       </aside>
@@ -211,7 +218,7 @@ function Shell() {
           {route === 'overview' ? <DashboardWithScatter nav={nav} scatterIn={scatterIn} /> : current.render(nav)}
           <hr className="divider" />
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <p className="small">LINTANG Design System 2.7.1 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
+            <p className="small">LINTANG Design System 2.7.2 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
             <Button variant="ghost" size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Kembali ke atas</Button>
           </div>
         </main>
@@ -219,13 +226,13 @@ function Shell() {
 
       <nav className="bottom-nav" aria-label="Navigasi utama mobile">
         {bottomItems.map((b) => (
-          <button key={b.id} className={route === b.id ? 'active' : ''} aria-label={b.label}
+          <button key={b.id} className={bottomActive === b.id ? 'active' : ''} aria-label={b.label}
             aria-current={route === b.id ? 'page' : undefined} onClick={() => nav(b.id)}>
             <span className="bn-icon" aria-hidden>{b.icon}</span>
             <span className="bn-label" aria-hidden>{b.label}</span>
           </button>
         ))}
-        <button className={mobileNav ? 'active' : ''} onClick={() => setMobileNav(!mobileNav)}
+        <button className={mobileNav || bottomActive === 'semua' ? 'active' : ''} onClick={() => setMobileNav(!mobileNav)}
           aria-label={mobileNav ? 'Tutup semua section' : 'Buka semua section'} aria-expanded={mobileNav}>
           <span className="bn-icon" aria-hidden><span className={`hb-mini${mobileNav ? ' open' : ''}`}><i /><i /><i /></span></span>
           <span className="bn-label" aria-hidden>Semua</span>

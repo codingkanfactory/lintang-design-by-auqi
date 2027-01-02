@@ -1,6 +1,6 @@
-# LINTANG Design System 2.7.1
+# LINTANG Design System 2.7.2
 
-Hero full screen Originkit hero-90, dashboard landing page, halaman Filosofi Logo, dan dokumentasi component library **LINTANG Design System 2.7.1**. Halaman pertama dibuka hero full screen; saat scroll elemennya bubar lalu bersatu ke section kedua bertombol **Buka Desain** menuju dashboard. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
+Hero full screen Originkit hero-90, dashboard landing page, halaman Filosofi Logo, dan dokumentasi component library **LINTANG Design System 2.7.2**. Halaman pertama dibuka hero full screen; saat scroll elemennya bubar lalu bersatu ke section kedua bertombol **Buka Desain** menuju dashboard. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
 
 ## Menjalankan di Linux Mint
 
@@ -119,3 +119,9 @@ Tidak ada kategori yang digabung atau dihilangkan. Tekan **Ctrl+K** untuk comman
 - Perbaikan sisa samar transisi bubar/bersatu: opacity elemen hero mencapai tepat 0 dan fase yang lewat `visibility: hidden` dua arah (sebelumnya berhenti di 0,18, terlihat transparan di belakang fase bersatu).
 - Standar ikon UI Phosphor **bold** (round, sedikit tebal) lewat IconContext; fill status/aktif, duotone ilustrasi fungsional; katalog 1.512 ikon enam weight tetap, default pratinjau bold.
 - List skill dan peran: `docs/AUDIT-SLOP.md` bagian 2.7.1.
+
+## 2.7.2
+- Navbar mobile: section bukan tujuan langsung menandai induk kelompoknya (Mulai→Beranda, Foundations→Ikon, Components/Patterns→Komponen, Guidelines→Semua) sebagai pill aktif berlabel; morph tetap.
+- Changelog mobile seimbang: daftar isi tidak mewarisi padding timeline bersarang; isi lebar penuh tanpa diperkecil, dokumen tidak melebar melewati viewport.
+- Bar atas full: topbar `width:100%` full-bleed, padding safe-area.
+- Dikerjakan dengan skill graphify (petakan-query-patch) + seluruh skill desain; list dan peran di `docs/AUDIT-SLOP.md` bagian 2.7.2.

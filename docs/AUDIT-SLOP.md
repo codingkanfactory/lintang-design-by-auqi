@@ -240,3 +240,41 @@ Skill yang dipakai dan perannya:
   lewat dari tab order dan aksesibilitas; pointer-events none.
 - verify_rendered_deliverables: reproduksi screenshot pemilik di
   375/320px, screenshot sesudah 57–59 dibuka-dilihat, ZIP folder berspasi.
+
+## 2.7.2 — Navbar induk aktif + changelog seimbang + bar atas full (2 Januari 2027)
+
+Bukti pemilik: dua screenshot HP (Changelog, Data Display). Reproduksi
+375px + 320px: tidak ada `.bottom-nav button.active` di kedua section;
+isi changelog hanya 265px di 375px (210px di 320px) dan dokumen
+melebar 390px. Akar: (1) aktif hanya bila route persis tujuan bottom-nav;
+(2) daftar isi changelog mewarisi padding `.timeline li` bersarang +
+padding bawaan `ul`, bullet terakhir kena `.timeline li:last-child`;
+(3) dokumen yang melebar membuat bar atas terasa tidak full saat
+diperkecil. Perbaikan: peta induk per kelompok, kelas
+`.changelog-items` reset, topbar `width:100%` + safe-area. Sesudah:
+isi 319px di 375px, dokumen = viewport di 375/320, induk Semua
+(Changelog) dan Komponen (Data Display) aktif berlabel.
+
+Graphify: peta 33 file sumber/29 edge; query App.tsx + sections.tsx;
+yang dibaca/diubah hanya App.tsx, sections.tsx, app.css (+ permukaan
+versi dashboard/intro/story/notifications dan skrip tes), bukan 33 file.
+
+Skill yang dipakai dan perannya:
+- graphify: petakan-query-patch hemat token, titik ubah terkecil.
+- tactile_precision_design: pill morph dipertahankan, keadaan aktif
+  selalu terbaca, geometri ROUND tidak berubah.
+- anti_slop: gerbang PASS/FAIL — navbar mati dan teks terjepit = gagal.
+- impeccable: critique/polish hierarki changelog dan bar atas.
+- emil_design_eng + improve_animations: morph induk memakai transisi
+  yang sama, bisa diinterupsi, reduced-motion keadaan akhir langsung.
+- better_typography: ukuran teks changelog tidak dikecilkan; lebar
+  baris diperbaiki, bukan font-nya.
+- better_colors: tanpa warna baru, token primary yang sama.
+- better_layout: urutan visual = DOM, safe-area, overflow nol 320px.
+- better_microcopy + humanizer: label induk memakai kata yang sudah ada
+  (Beranda/Ikon/Komponen/Semua), entri changelog konkret tanpa pengisi.
+- frontend_design_aesthetics: keseimbangan panggung mobile.
+- vercel_web_design_guidelines: aria-current hanya route persis,
+  aria-expanded Semua tetap jujur, fokus terlihat.
+- verify_rendered_deliverables: reproduksi screenshot pemilik,
+  screenshot sesudah dibuka-dilihat, ZIP folder berspasi.

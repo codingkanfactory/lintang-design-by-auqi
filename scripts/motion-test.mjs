@@ -194,6 +194,11 @@ const rmNav = await rm.evaluate(() => { const a = document.querySelector('.botto
   const l = a.querySelector('.bn-label'); return { w: a.getBoundingClientRect().width, labelW: l.getBoundingClientRect().width,
     dur: getComputedStyle(a).transitionDuration }; });
 check('Reduced-motion: label aktif navbar tetap tampil', rmNav.labelW > 30, JSON.stringify(rmNav));
+await rm.goto(`${BASE}/#/changelog`, { waitUntil: 'networkidle' });
+await rm.waitForTimeout(500);
+const rmParent = await rm.evaluate(() => { const a = document.querySelector('.bottom-nav button.active');
+  return a ? { name: a.getAttribute('aria-label'), labelW: a.querySelector('.bn-label').getBoundingClientRect().width } : null; });
+check('Reduced-motion: induk aktif navbar di Changelog tampil', !!rmParent && rmParent.labelW > 30, JSON.stringify(rmParent));
 check('Reduced-motion: tanpa error halaman', rmErrors.length === 0, rmErrors.join(' | '));
 
 check('Tidak ada error konsol/halaman', errors.length === 0, errors.slice(0, 3).join(' | '));

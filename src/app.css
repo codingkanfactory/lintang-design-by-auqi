@@ -25,7 +25,7 @@ button{font-family:inherit;cursor:pointer}
 .sidebar:not(.expanded) .nav-item{justify-content:center;padding:9px 0}
 .sidebar:not(.expanded) .nav-item span{display:none}
 .main-col{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--color-background);border-bottom:1px solid var(--color-border-subtle)}
+.topbar{position:sticky;top:0;z-index:50;width:100%;align-self:stretch;display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--color-background);border-bottom:1px solid var(--color-border-subtle)}
 .topbar .crumb{font-weight:700;font-size:var(--text-label-l);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar .spacer{flex:1}
 .content{width:100%;max-width:1180px;margin:0 auto;padding:28px 24px 96px}
@@ -352,4 +352,21 @@ html[data-theme="light"] .only-dark-logo{display:none}
 @media (max-width:420px){
   .topbar .segmented button span{display:none}
   .topbar .crumb{max-width:34vw}
+}
+
+/* 2.7.2: changelog seimbang + bar atas full (bukti screenshot HP pemilik).
+   Akar sempit: daftar isi mewarisi padding .timeline li bersarang +
+   padding bawaan ul, teks terjepit dan dokumen melebar 390px di 375px. */
+.changelog-head{gap:8px;flex-wrap:wrap;align-items:center}
+.changelog-items{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.changelog-items li{position:relative;min-width:0;padding:0 0 0 18px;color:var(--color-foreground-secondary);overflow-wrap:break-word}
+.timeline .changelog-items li::before{display:block;content:"";position:absolute;left:2px;top:.55em;bottom:auto;width:7px;height:7px;border-radius:50%;background:var(--color-primary)}
+.changelog-items code{overflow-wrap:anywhere}
+@media (max-width:767px){
+  .main-col{width:100%}
+  .topbar{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  .timeline.changelog{padding-left:0}
+  .timeline.changelog>li{padding:0 0 26px 24px}
+  .timeline.changelog>li::before{left:7px}
+  .changelog-items li{padding-left:16px}
 }

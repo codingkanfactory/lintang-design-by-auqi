@@ -523,7 +523,7 @@ function Feedback() {
   return (<>
     <SectionHead overline="Components" title="Feedback" lead="Alert, toast, snackbar, tooltip, popover, progress, skeleton, loading, empty, error, dan success — status selalu ikon + teks, tidak hanya warna." />
     <div className="stack">
-      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Transisi bubar/bersatu bersih dan ikon UI bold di versi 2.7.1.</Alert>
+      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Transisi bubar/bersatu bersih dan ikon UI bold di versi 2.7.2.</Alert>
       <Alert tone="success" icon={<CheckCircle size={22} weight="fill" />} title="Berhasil">Perubahan tersimpan dan berlaku untuk semua anggota.</Alert>
       <Alert tone="warning" icon={<Warning size={22} weight="fill" />} title="Perhatian">Sesi akan berakhir dalam 5 menit. Simpan pekerjaanmu.</Alert>
       <Alert tone="error" icon={<XCircle size={22} weight="fill" />} title="Gagal">Koneksi terputus. Periksa jaringan lalu coba lagi.</Alert>
@@ -559,7 +559,7 @@ function Feedback() {
         <Banner tone="warning" title="Sesi akan berakhir" action={{ label: 'Perpanjang sesi', onAction: () => toast({ kind: 'success', title: 'Sesi diperpanjang (contoh)' }) }}>
           Banner menetap sampai kamu bertindak atau menutupnya; bukan untuk kabar sesaat.
         </Banner>
-        <Banner tone="info" title="Versi 2.7.1 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
+        <Banner tone="info" title="Versi 2.7.2 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
           Hasil audit slop bisa dilihat di docs/AUDIT-SLOP.md dan section ini.
         </Banner>
       </div>
@@ -977,55 +977,61 @@ function Playground() {
 function Changelog() {
   return (<>
     <SectionHead overline="Releases" title="Changelog" lead="Riwayat perubahan sistem desain. Versi mengikuti semver: mayor untuk perubahan token/komponen yang mematahkan, minor untuk tambahan, patch untuk perbaikan." />
-    <ul className="timeline" style={{ marginTop: 20 }}>
-      <li><span className="t-dot" /><div className="row"><strong>2.7.1</strong><Badge tone="primary">Saat ini</Badge><span className="small">2 Januari 2027</span></div>
-        <ul>
+    <ul className="timeline changelog" style={{ marginTop: 20 }}>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.7.2</strong><Badge tone="primary">Saat ini</Badge><span className="small">2 Januari 2027</span></div>
+        <ul className="changelog-items">
+          <li><strong>Navbar mobile tidak pernah mati</strong>: section yang bukan tujuan bottom-nav langsung (mis. Changelog, Data Display) kini menandai induk kelompoknya sebagai pill aktif berlabel, morph tetap berjalan saat pindah.</li>
+          <li><strong>Changelog mobile seimbang</strong>: daftar isi tidak lagi mewarisi padding timeline bersarang yang menjepit teks; versi, badge, dan tanggal sebaris ringkas, isi lebar penuh terbaca tanpa diperkecil.</li>
+          <li><strong>Bar atas full</strong>: topbar membentang penuh selebar layar dan dokumen tidak lagi melebar melewati viewport di halaman changelog.</li>
+        </ul></li>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.7.1</strong><span className="small">2 Januari 2027</span></div>
+        <ul className="changelog-items">
           <li><strong>Perbaikan sisa samar transisi</strong>: opacity elemen hero sebelumnya berhenti di 0,18 sehingga elemen fase sebelumnya terlihat transparan di belakang fase bersatu (bukti screenshot HP pemilik). Sekarang opacity mencapai tepat 0 dan fase yang lewat dimatikan dengan <code>visibility: hidden</code> dua arah; gate juga hilang total saat scroll naik ke hero.</li>
           <li><strong>Standar ikon UI Phosphor bold</strong> (round, sedikit tebal) lewat <code>IconContext</code>; fill untuk status/aktif, duotone untuk ilustrasi fungsional. Katalog tetap 1.512 ikon, enam weight, default pratinjau bold.</li>
         </ul></li>
-      <li><span className="t-dot" /><div className="row"><strong>2.7.0</strong><span className="small">1 Januari 2027</span></div>
-        <ul>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.7.0</strong><span className="small">1 Januari 2027</span></div>
+        <ul className="changelog-items">
           <li><strong>Navbar mobile pill morph</strong>: item aktif melebar menampilkan ikon dan label sebaris, item lain hanya ikon; pindah item bermorph spring, label menyusut dan muncul mengikuti. Nama aksesibel item tidak aktif tetap ada, target sentuh 52px, safe-area dihormati.</li>
           <li><strong>Halaman About</strong> (section ke-30, grup Mulai): hanya nama Muhammad Abdurrahman As-Syauqi, produk LINTANG Design System, dan GitHub codingkanfactory. Hitungan section 29 → 30 diperbarui di KPI, chart (Mulai 5), chip bersatu, dan panel Sistem hero.</li>
         </ul></li>
-      <li><span className="t-dot" /><div className="row"><strong>2.6.0</strong><span className="small">1 Januari 2027</span></div>
-        <ul>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.6.0</strong><span className="small">1 Januari 2027</span></div>
+        <ul className="changelog-items">
           <li><strong>Audit slop menyeluruh</strong> memakai semua skill desain (tactile precision, anti-slop, impeccable, emil/improve-animations, better typography/colors/layout/microcopy, frontend aesthetics, humanizer, vercel guidelines, verify rendered) — laporan per skill di <code>docs/AUDIT-SLOP.md</code>. Design system tidak dihilangkan: identitas ROUND, token, Montserrat, Phosphor 1.512 ikon, hero/bubar/bersatu/Buka Desain, hamburger morph, 29 section tetap utuh.</li>
           <li>Dirapikan: warna dan radius intro menjadi token semantik, glass blur dihapus, avatar hanya dari ramp token, teks versi basi diselaraskan, label mungil naik ke lantai caption, input mobile 16px, angka tabular, hover gerak digerbang pointer halus, petunjuk scroll berhenti berputar, grid kartu setinggi isi, microcopy dipadatkan.</li>
         </ul></li>
-      <li><span className="t-dot" /><div className="row"><strong>2.5.0</strong><span className="small">31 Desember 2026</span></div>
-        <ul>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.5.0</strong><span className="small">31 Desember 2026</span></div>
+        <ul className="changelog-items">
           <li>Halaman pertama dibuka <strong>hero full screen Originkit hero-90</strong> (source verbatim di <code>src/originkit/</code>, kubus puzzle BULAT/TAKTIL/HIDUP/ARAH, font Michroma/Switzer lokal di <code>public/originkit/hero-90/</code>). Saat scroll elemen hero <strong>bubar</strong> menyebar lalu elemen section kedua <strong>bersatu</strong> kembali di sekitar tombol <strong>Buka Desain</strong>, yang menuju dashboard dengan elemen masuk bubar lalu bersatu.</li>
           <li><strong>Hamburger morph</strong>: garis menyatu berputar menjadi X, panel menu/drawer membesar bermorph dari tombol, item masuk berurutan; Esc dan klik luar menutup, fokus kembali.</li>
           <li>Dashboard, KPI, review seluruh elemen, Review Semua, pinned, horizontal, notifikasi, Filosofi Logo, 29 section, dan katalog 1.512 ikon tetap utuh; yang berubah pintu masuknya.</li>
         </ul></li>
-      <li><span className="t-dot" /><div className="row"><strong>2.4.0</strong><span className="small">26 Desember 2026</span></div>
-        <ul>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.4.0</strong><span className="small">26 Desember 2026</span></div>
+        <ul className="changelog-items">
           <li>Halaman khusus <strong>Filosofi Logo</strong> (section ke-29, grup Mulai): mengapa mengambil nama LINTANG — bintang sebagai pemandu arah, standar tertinggi, dan titik fokus; anatomi konsep {BRAND} (escape + kurung array menjembatani seni dan kode); array [ design, sistem, deploy ]; ruang aman, ukuran minimum, dan Do &amp; Don’t logo visual.</li>
           <li>Aturan teks diselaraskan di Brand Identity, footer, dan label logo: teks biasa ditulis LINTANG, artwork logo apa adanya; konsep {BRAND} dijelaskan sebagai asal-usul/filosofi, bukan dihapus.</li>
           <li>Hitungan section diperbarui jujur 28 → 29 di KPI dashboard, chart section per kelompok (Mulai 4), dan teks review.</li>
         </ul></li>
-      <li><span className="t-dot" /><div className="row"><strong>2.3.0</strong><span className="small">26 Desember 2026</span></div>
-        <ul>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.3.0</strong><span className="small">26 Desember 2026</span></div>
+        <ul className="changelog-items">
           <li>Sistem notifikasi lengkap hasil riset Pinterest, Apple HIG, Material, GitHub, dan Linear: pusat notifikasi di lonceng topbar (badge belum-dibaca bermorph, grup waktu Hari ini/Kemarin/Lebih lama, filter Semua/Belum dibaca, tandai dibaca, hapus, tandai semua, empty state), toast bertumpuk maks 3 dengan empat jenis, satu aksi Urungkan, progress yang berhenti saat hover/fokus, serta banner inline dan notification card satu anatomi round.</li>
           <li>Unread ditandai titik + tint + judul bold (bukan warna saja); error tetap bisa ditemukan di panel setelah toast hilang; data contoh ditandai contoh.</li>
         </ul></li>
-      <li><span className="t-dot" /><div className="row"><strong>2.2.0</strong><span className="small">26 Desember 2026</span></div>
-        <ul>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.2.0</strong><span className="small">26 Desember 2026</span></div>
+        <ul className="changelog-items">
           <li>Halaman pertama menjadi dashboard landing page: hero dengan tile plush berlogo (komponen Originkit Plush Tile dipakai apa adanya, artwork-nya logo pemilik), kartu KPI, bento ringkasan, dan review seluruh elemen dengan komponen produksi yang hidup.</li>
           <li>Tombol Review Semua membawa pengunjung ke dokumentasi lengkap; tiap panel review mengarah ke section detailnya.</li>
           <li>Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo tampil apa adanya tanpa diubah.</li>
           <li>Pinned prinsip dan horizontal journey tetap hidup di bawah dashboard; 28 section, katalog Phosphor, token, dan playground tidak berubah.</li>
         </ul></li>
-      <li><span className="t-dot" /><div className="row"><strong>2.1.0</strong><span className="small">26 Desember 2026</span></div>
-        <ul>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.1.0</strong><span className="small">26 Desember 2026</span></div>
+        <ul className="changelog-items">
           <li>Logo baru pemilik (LINTANF.svg) dipakai apa adanya, disusun horizontal di sidebar, hero, brand identity, drawer, tema, dan favicon; menggantikan logo lama.</li>
           <li>Semua elemen bermorph dan beranimasi: indikator aktif meluncur, tombol/kartu/input/overlay bermorph radius dan clip-path, ganti tema bermorph.</li>
           <li>Overview menjadi scroll story: hero logo morph + hyper frame kinetic + parallax, pinned section prinsip, dan horizontal journey lima langkah dengan penanda progres.</li>
           <li>Reduced-motion mematikan parallax/pinned/horizontal/kinetic dan menampilkan keadaan akhir; dokumentasi Motion diperbarui dengan contoh hidup.</li>
         </ul></li>
-      <li><span className="t-dot" /><div className="row"><strong>2.0.0</strong><span className="small">26 Desember 2026</span></div>
-        <ul>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.0.0</strong><span className="small">26 Desember 2026</span></div>
+        <ul className="changelog-items">
           <li>Token semantik lengkap light &amp; dark sebagai CSS variables satu sumber.</li>
           <li>Icon Library: seluruh ikon Phosphor dienumerasi dari paket, pencarian, filter kelompok nama, 6 weight, salin import.</li>
           <li>Component library interaktif: forms tervalidasi, overlays dengan focus trap, data table sortable, command palette.</li>
