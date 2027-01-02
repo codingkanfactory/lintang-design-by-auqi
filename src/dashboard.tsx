@@ -57,7 +57,7 @@ function PlushLogo() {
         />
       </Suspense>)}
       <span className="plush-chip chip-a"><Shapes size={16} weight="bold" aria-hidden />1.512 ikon</span>
-      <span className="plush-chip chip-b"><CheckCircle size={16} weight="bold" aria-hidden />Tes 130/130</span>
+      <span className="plush-chip chip-b"><CheckCircle size={16} weight="bold" aria-hidden />Tes 150/150</span>
     </div>
   );
 }
@@ -114,7 +114,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
     {/* ---------- HERO DASHBOARD ---------- */}
     <section className="dash-hero" aria-label="Dashboard LINTANG Design System">
       <div className="dash-hero-text">
-        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.7</Badge>
+        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.7.1</Badge>
         <p className="overline" style={{ marginTop: 18 }}>
           <Scramble text="LINTANG Design System · Review seluruh elemen" speed={6} />
         </p>
@@ -141,7 +141,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
         <Kpi icon={<Shapes size={22} weight="duotone" />} value={1512} label="ikon Phosphor terdokumentasi, tanpa satu pun terlewat" delta="lengkap" />
         <Kpi icon={<Stack size={22} weight="duotone" />} value={30} label="section dokumentasi interaktif" delta="5 kelompok" />
         <Kpi icon={<Palette size={22} weight="duotone" />} value={38} label="pasangan token lulus kontras AA" delta="light+dark" />
-        <Kpi icon={<ShieldCheck size={22} weight="duotone" />} value={147} suffix="/147" label="smoke + motion test runtime lulus" delta="terverifikasi" />
+        <Kpi icon={<ShieldCheck size={22} weight="duotone" />} value={150} suffix="/150" label="smoke + motion test runtime lulus" delta="terverifikasi" />
       </div>
     </section>
 
@@ -178,6 +178,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
         <article className="dash-card">
           <p className="overline">Aktivitas terakhir</p>
           <ul className="activity">
+            <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.7.1</strong> — transisi bubar/bersatu bersih tanpa sisa samar, ikon UI Phosphor bold</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.7.0</strong> — navbar mobile pill morph + halaman About</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.6.0</strong> — audit slop semua skill, token intro, tipografi, microcopy</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.5.0</strong> — hero full screen Originkit, bubar lalu bersatu, tombol Buka Desain, hamburger morph</span></li>

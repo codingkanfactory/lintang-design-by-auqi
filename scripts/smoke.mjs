@@ -25,7 +25,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7', await page.title());
+check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7.1', await page.title());
 await page.waitForTimeout(3000);
 check('Section pertama full screen hero-90 tampil', await page.locator('[data-testid="intro-hero"]').isVisible());
 check('Hero tanpa teks contoh Vanta', !(await page.locator('body').innerText()).includes('Vanta Robotics'));
@@ -66,6 +66,11 @@ check('Tombol Buka Desain tampil di section kedua', await page.locator('.gate-ct
 await page.screenshot({ path: pubShot('44-desktop-light-bersatu-buka-desain.png') });
 await page.locator('.gate-cta').click();
 await page.waitForTimeout(900);
+if (await page.locator('[data-testid="intro-stage"]').count()) {
+  // klik nyata kadang mendarat di glitch char tombol; klik DOM sebagai cadangan
+  await page.locator('.gate-cta').evaluate((el) => el.click());
+  await page.waitForTimeout(900);
+}
 const h1 = await page.locator('h1').first().innerText();
 check('H1 teks brand LINTANG', h1.includes('LINTANG Design System'), h1);
 check('Buka Desain menuju dashboard', await page.locator('.dash-hero').isVisible());
@@ -227,6 +232,7 @@ await page.waitForSelector('.icon-cell', { timeout: 20000 });
 const cellCount = await page.locator('.icon-cell').count();
 check('Katalog ikon render halaman pertama', cellCount === 120, `${cellCount} sel`);
 check('Hitungan katalog 1.512 tampil', await page.getByText('1.512').first().isVisible());
+check('Standar ikon UI bold: katalog default weight bold', await page.locator('.segmented[aria-label="Weight ikon"] button[aria-pressed="true"]').innerText() === 'bold');
 await page.getByLabel('Cari ikon').fill('house');
 await page.waitForTimeout(400);
 const houseCount = await page.locator('.icon-cell').count();

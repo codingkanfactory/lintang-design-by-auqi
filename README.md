@@ -1,6 +1,6 @@
-# LINTANG Design System 2.7
+# LINTANG Design System 2.7.1
 
-Hero full screen Originkit hero-90, dashboard landing page, halaman Filosofi Logo, dan dokumentasi component library **LINTANG Design System 2.7**. Halaman pertama dibuka hero full screen; saat scroll elemennya bubar lalu bersatu ke section kedua bertombol **Buka Desain** menuju dashboard. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
+Hero full screen Originkit hero-90, dashboard landing page, halaman Filosofi Logo, dan dokumentasi component library **LINTANG Design System 2.7.1**. Halaman pertama dibuka hero full screen; saat scroll elemennya bubar lalu bersatu ke section kedua bertombol **Buka Desain** menuju dashboard. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
 
 ## Menjalankan di Linux Mint
 
@@ -114,3 +114,8 @@ Tidak ada kategori yang digabung atau dihilangkan. Tekan **Ctrl+K** untuk comman
 - Sistem notifikasi (2.3.0): pusat notifikasi di lonceng topbar (badge belum-dibaca bermorph dibatasi 9+, grup waktu Hari ini/Kemarin/Lebih lama, filter Semua/Belum dibaca, tandai dibaca/hapus/tandai semua, empty state), toast bertumpuk maks 3 empat jenis dengan satu aksi (Urungkan) dan progress berhenti saat hover/fokus, banner inline, notification card — satu anatomi round, state bersama lewat `NotificationProvider`. Risetnya di `docs/RISET.md` bagian 7. Data notifikasi adalah contoh dan ditandai contoh; tidak dikirim ke server.
 - Filosofi Logo (2.4.0): halaman khusus mengapa mengambil nama LINTANG — bintang sebagai pemandu arah, standar tertinggi, titik fokus; anatomi konsep asal (escape + kurung array menjembatani seni dan kode); array [ design, sistem, deploy ] (Soft Pastel / Tactile Precision / Adaptive Motion); ruang aman, ukuran minimum, Do & Don't logo visual. Makna resmi dari pemilik (2026-12-15), tidak dikarang ulang. Terjangkau dari sidebar grup Mulai, tombol "Mengapa LINTANG?" di dashboard, dan Brand Identity. Jumlah section 29.
 - Data pada demo adalah data contoh realistis dan ditandai sebagai contoh.
+
+## 2.7.1
+- Perbaikan sisa samar transisi bubar/bersatu: opacity elemen hero mencapai tepat 0 dan fase yang lewat `visibility: hidden` dua arah (sebelumnya berhenti di 0,18, terlihat transparan di belakang fase bersatu).
+- Standar ikon UI Phosphor **bold** (round, sedikit tebal) lewat IconContext; fill status/aktif, duotone ilustrasi fungsional; katalog 1.512 ikon enam weight tetap, default pratinjau bold.
+- List skill dan peran: `docs/AUDIT-SLOP.md` bagian 2.7.1.

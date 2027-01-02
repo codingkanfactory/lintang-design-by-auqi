@@ -11,8 +11,15 @@ import './motion.css';
 import './dashboard.css';
 import './notifications.css';
 import './philosophy.css';
+import { IconContext } from '@phosphor-icons/react';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(
-  <React.StrictMode><App /></React.StrictMode>,
+  <React.StrictMode>
+    {/* Standar ikon UI 2.7.1: Phosphor bold (round, sedikit tebal) sebagai
+        default; fill untuk status, duotone untuk ilustrasi fungsional. */}
+    <IconContext.Provider value={{ weight: 'bold' }}>
+      <App />
+    </IconContext.Provider>
+  </React.StrictMode>,
 );

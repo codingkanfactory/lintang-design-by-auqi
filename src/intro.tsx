@@ -32,11 +32,11 @@ const FINISHES = [
 type Finish = (typeof FINISHES)[number]['id'];
 
 const MENU = [
-  { id: 'overview', label: 'Dashboard', icon: <Sparkle size={19} weight="duotone" aria-hidden /> },
-  { id: 'filosofi-logo', label: 'Filosofi Logo', icon: <Star size={19} weight="duotone" aria-hidden /> },
-  { id: 'icon-library', label: 'Icon Library', icon: <Shapes size={19} weight="duotone" aria-hidden /> },
-  { id: 'feedback', label: 'Notifikasi & Feedback', icon: <Bell size={19} weight="duotone" aria-hidden /> },
-  { id: 'foundations', label: 'Review Semua', icon: <Compass size={19} weight="duotone" aria-hidden /> },
+  { id: 'overview', label: 'Dashboard', icon: <Sparkle size={19} weight="bold" aria-hidden /> },
+  { id: 'filosofi-logo', label: 'Filosofi Logo', icon: <Star size={19} weight="bold" aria-hidden /> },
+  { id: 'icon-library', label: 'Icon Library', icon: <Shapes size={19} weight="bold" aria-hidden /> },
+  { id: 'feedback', label: 'Notifikasi & Feedback', icon: <Bell size={19} weight="bold" aria-hidden /> },
+  { id: 'foundations', label: 'Review Semua', icon: <Compass size={19} weight="bold" aria-hidden /> },
 ];
 
 function smooth(a: number, b: number, x: number) {
@@ -63,6 +63,8 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
       stage.style.setProperty('--scatter', '0');
       stage.style.setProperty('--unite', '1');
       stage.style.setProperty('--gatevis', '1');
+      delete stage.dataset.herogone;
+      delete stage.dataset.gategone;
       stage.dataset.phase = 'bersatu';
       return;
     }
@@ -72,12 +74,17 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
       const rect = stage.getBoundingClientRect();
       const total = stage.offsetHeight - window.innerHeight;
       const p = total <= 0 ? 0 : Math.min(1, Math.max(0, -rect.top / total));
-      const scatter = smooth(0.06, 0.4, p);
-      const unite = smooth(0.52, 0.88, p);
+      const scatter = smooth(0.05, 0.42, p);
+      const unite = smooth(0.5, 0.88, p);
+      const gatevis = smooth(0.16, 0.36, p);
       stage.style.setProperty('--scatter', scatter.toFixed(4));
       stage.style.setProperty('--unite', unite.toFixed(4));
       stage.style.setProperty('--intro-p', p.toFixed(4));
-      stage.style.setProperty('--gatevis', smooth(0.14, 0.34, p).toFixed(4));
+      stage.style.setProperty('--gatevis', gatevis.toFixed(4));
+      /* 2.7.1: fase yang sudah lewat dimatikan total (visibility hidden),
+         bukan hanya transparan — tidak ada sisa samar di belakang. */
+      if (scatter >= 0.999) stage.dataset.herogone = '1'; else delete stage.dataset.herogone;
+      if (gatevis <= 0.001) stage.dataset.gategone = '1'; else delete stage.dataset.gategone;
       stage.dataset.phase = p < 0.06 ? 'hero' : unite > 0.92 ? 'bersatu' : scatter > 0.5 && unite < 0.5 ? 'bubar' : 'transisi';
     };
     const onScroll = () => { if (!ticking) { ticking = true; raf = requestAnimationFrame(update); } };
@@ -137,7 +144,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                 initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
                 <span className="vt-logo lintang-logo">
                   <BrandLogo label="Logo LINTANG" />
-                  <span>LINTANG<em>Design System 2.7</em></span>
+                  <span>LINTANG<em>Design System 2.7.1</em></span>
                 </span>
                 <nav aria-label="Pintasan hero">
                   <button type="button" onClick={() => nav('filosofi-logo')}>Filosofi</button>
@@ -188,7 +195,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                 <dl>
                   <div><dt>Section</dt><dd>30</dd></div>
                   <div><dt>Ikon</dt><dd>1.512</dd></div>
-                  <div><dt>Versi</dt><dd>2.7</dd></div>
+                  <div><dt>Versi</dt><dd>2.7.1</dd></div>
                 </dl>
                 <ul className="vt-log" aria-label="Array LINTANG">
                   {log.map((l, k) => <li key={`${l}-${k}`} style={{ opacity: 1 - k * 0.3 }}>{l}</li>)}
@@ -232,11 +239,11 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
 
         {/* ---------- SECTION 2: BUBAR -> BERSATU + BUKA DESAIN ---------- */}
         <section className="intro-gate" aria-label="Buka desain LINTANG" data-testid="intro-gate">
-          <span className="gate-chip unite-el" style={{ '--dx': '-20vw', '--dy': '-18vh', '--rot': '-14deg' } as React.CSSProperties}><Shapes size={17} weight="duotone" aria-hidden />1.512 ikon Phosphor</span>
-          <span className="gate-chip unite-el" style={{ '--dx': '20vw', '--dy': '-16vh', '--rot': '12deg' } as React.CSSProperties}><Sparkle size={17} weight="duotone" aria-hidden />30 section</span>
-          <span className="gate-chip unite-el" style={{ '--dx': '-20vw', '--dy': '16vh', '--rot': '10deg' } as React.CSSProperties}><Bell size={17} weight="duotone" aria-hidden />Pusat notifikasi</span>
-          <span className="gate-chip unite-el" style={{ '--dx': '20vw', '--dy': '18vh', '--rot': '-11deg' } as React.CSSProperties}><Star size={17} weight="duotone" aria-hidden />Filosofi logo</span>
-          <span className="gate-chip unite-el" style={{ '--dx': '0px', '--dy': '-20vh', '--rot': '5deg' } as React.CSSProperties}><Compass size={17} weight="duotone" aria-hidden />Review seluruh elemen</span>
+          <span className="gate-chip unite-el" style={{ '--dx': '-20vw', '--dy': '-18vh', '--rot': '-14deg' } as React.CSSProperties}><Shapes size={17} weight="bold" aria-hidden />1.512 ikon Phosphor</span>
+          <span className="gate-chip unite-el" style={{ '--dx': '20vw', '--dy': '-16vh', '--rot': '12deg' } as React.CSSProperties}><Sparkle size={17} weight="bold" aria-hidden />30 section</span>
+          <span className="gate-chip unite-el" style={{ '--dx': '-20vw', '--dy': '16vh', '--rot': '10deg' } as React.CSSProperties}><Bell size={17} weight="bold" aria-hidden />Pusat notifikasi</span>
+          <span className="gate-chip unite-el" style={{ '--dx': '20vw', '--dy': '18vh', '--rot': '-11deg' } as React.CSSProperties}><Star size={17} weight="bold" aria-hidden />Filosofi logo</span>
+          <span className="gate-chip unite-el" style={{ '--dx': '0px', '--dy': '-20vh', '--rot': '5deg' } as React.CSSProperties}><Compass size={17} weight="bold" aria-hidden />Review seluruh elemen</span>
 
           <div className="gate-center unite-el" style={{ '--dx': '0px', '--dy': '18vh', '--rot': '0deg' } as React.CSSProperties}>
             <BrandLogo className="gate-logo" label="Logo LINTANG" />

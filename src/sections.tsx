@@ -265,7 +265,7 @@ function Motion() {
 
 function Iconography({ nav }: { nav: (id: string) => void }) {
   return (<>
-    <SectionHead overline="Foundations" title="Iconography" lead="Phosphor adalah satu-satunya keluarga ikon. Enam weight tersedia; regular untuk UI umum, bold untuk penekanan kecil, fill untuk status aktif, duotone untuk ilustrasi fungsional." />
+    <SectionHead overline="Foundations" title="Iconography" lead="Phosphor adalah satu-satunya keluarga ikon, disajikan round dan sedikit tebal. Standar UI sejak 2.7.1: bold untuk navigasi, tombol, dan kontrol; fill untuk status dan keadaan aktif; duotone untuk ilustrasi fungsional di tile besar. Enam weight tetap tersedia di katalog." />
     <Demo label="Enam weight, satu ikon">
       <div className="row" style={{ gap: 28 }}>
         {(['thin', 'light', 'regular', 'bold', 'fill', 'duotone'] as const).map((w) => (
@@ -274,7 +274,8 @@ function Iconography({ nav }: { nav: (id: string) => void }) {
       </div>
     </Demo>
     <ul>
-      <li>Ukuran UI: 18–22px di kontrol, 24px di navigasi, 32px+ hanya untuk empty state/ilustrasi.</li>
+      <li>Ukuran UI: 18–22px di kontrol, 21–24px di navigasi, 32px+ hanya untuk empty state/ilustrasi. Weight bold membuat ikon kecil tetap terbaca tanpa jadi blob; thin/light hanya untuk pratinjau katalog.</li>
+      <li>Default aplikasi diatur sekali lewat <code>IconContext</code> weight bold, jadi ikon tanpa weight eksplisit otomatis mengikuti standar.</li>
       <li>Ikon selalu punya tujuan semantik; ikon dekoratif diberi <code>aria-hidden</code>, tombol ikon wajib <code>aria-label</code>.</li>
       <li>Tidak ada emoji sebagai ikon, tidak ada keluarga ikon lain.</li>
     </ul>
@@ -522,7 +523,7 @@ function Feedback() {
   return (<>
     <SectionHead overline="Components" title="Feedback" lead="Alert, toast, snackbar, tooltip, popover, progress, skeleton, loading, empty, error, dan success — status selalu ikon + teks, tidak hanya warna." />
     <div className="stack">
-      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Token intro sudah semantik di versi 2.7.0.</Alert>
+      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Transisi bubar/bersatu bersih dan ikon UI bold di versi 2.7.1.</Alert>
       <Alert tone="success" icon={<CheckCircle size={22} weight="fill" />} title="Berhasil">Perubahan tersimpan dan berlaku untuk semua anggota.</Alert>
       <Alert tone="warning" icon={<Warning size={22} weight="fill" />} title="Perhatian">Sesi akan berakhir dalam 5 menit. Simpan pekerjaanmu.</Alert>
       <Alert tone="error" icon={<XCircle size={22} weight="fill" />} title="Gagal">Koneksi terputus. Periksa jaringan lalu coba lagi.</Alert>
@@ -558,7 +559,7 @@ function Feedback() {
         <Banner tone="warning" title="Sesi akan berakhir" action={{ label: 'Perpanjang sesi', onAction: () => toast({ kind: 'success', title: 'Sesi diperpanjang (contoh)' }) }}>
           Banner menetap sampai kamu bertindak atau menutupnya; bukan untuk kabar sesaat.
         </Banner>
-        <Banner tone="info" title="Versi 2.7.0 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
+        <Banner tone="info" title="Versi 2.7.1 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
           Hasil audit slop bisa dilihat di docs/AUDIT-SLOP.md dan section ini.
         </Banner>
       </div>
@@ -977,7 +978,12 @@ function Changelog() {
   return (<>
     <SectionHead overline="Releases" title="Changelog" lead="Riwayat perubahan sistem desain. Versi mengikuti semver: mayor untuk perubahan token/komponen yang mematahkan, minor untuk tambahan, patch untuk perbaikan." />
     <ul className="timeline" style={{ marginTop: 20 }}>
-      <li><span className="t-dot" /><div className="row"><strong>2.7.0</strong><Badge tone="primary">Saat ini</Badge><span className="small">1 Januari 2027</span></div>
+      <li><span className="t-dot" /><div className="row"><strong>2.7.1</strong><Badge tone="primary">Saat ini</Badge><span className="small">2 Januari 2027</span></div>
+        <ul>
+          <li><strong>Perbaikan sisa samar transisi</strong>: opacity elemen hero sebelumnya berhenti di 0,18 sehingga elemen fase sebelumnya terlihat transparan di belakang fase bersatu (bukti screenshot HP pemilik). Sekarang opacity mencapai tepat 0 dan fase yang lewat dimatikan dengan <code>visibility: hidden</code> dua arah; gate juga hilang total saat scroll naik ke hero.</li>
+          <li><strong>Standar ikon UI Phosphor bold</strong> (round, sedikit tebal) lewat <code>IconContext</code>; fill untuk status/aktif, duotone untuk ilustrasi fungsional. Katalog tetap 1.512 ikon, enam weight, default pratinjau bold.</li>
+        </ul></li>
+      <li><span className="t-dot" /><div className="row"><strong>2.7.0</strong><span className="small">1 Januari 2027</span></div>
         <ul>
           <li><strong>Navbar mobile pill morph</strong>: item aktif melebar menampilkan ikon dan label sebaris, item lain hanya ikon; pindah item bermorph spring, label menyusut dan muncul mengikuti. Nama aksesibel item tidak aktif tetap ada, target sentuh 52px, safe-area dihormati.</li>
           <li><strong>Halaman About</strong> (section ke-30, grup Mulai): hanya nama Muhammad Abdurrahman As-Syauqi, produk LINTANG Design System, dan GitHub codingkanfactory. Hitungan section 29 → 30 diperbarui di KPI, chart (Mulai 5), chip bersatu, dan panel Sistem hero.</li>

@@ -11,7 +11,7 @@ const PAGE = 120;
 const { catalog, totalExports, aliasExports, deprecatedAliases } = buildCatalog(Phosphor as unknown as Record<string, unknown>);
 const enriched = catalog.map((e) => ({ ...e, group: groupOf(e.name) }));
 
-export function IconGlyph({ name, size = 28, weight = 'regular' }: { name: string; size?: number; weight?: Weight }) {
+export function IconGlyph({ name, size = 28, weight = 'bold' }: { name: string; size?: number; weight?: Weight }) {
   const Cmp = (Phosphor as unknown as Record<string, React.ComponentType<{ size?: number; weight?: Weight }>>)[name];
   if (!Cmp) return <Question size={size} weight={weight} aria-label={`Ikon ${name} tidak ditemukan`} />;
   return <Cmp size={size} weight={weight} />;
@@ -21,7 +21,7 @@ export default function IconLibrary() {
   const toast = useToast();
   const [query, setQuery] = useState('');
   const [group, setGroup] = useState('Semua');
-  const [weight, setWeight] = useState<Weight>('regular');
+  const [weight, setWeight] = useState<Weight>('bold');
   const [size, setSize] = useState(32);
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState('House');

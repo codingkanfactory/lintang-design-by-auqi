@@ -31,6 +31,23 @@ check('Fase bubar saat scroll', await page.locator('[data-testid="intro-stage"]'
 await page.evaluate((y) => window.scrollTo(0, y), introTotal);
 await page.waitForTimeout(600);
 check('Fase bersatu di section kedua', await page.locator('[data-testid="intro-stage"]').getAttribute('data-phase') === 'bersatu');
+// 2.7.1: tidak ada sisa samar — elemen hero opacity tepat 0 + visibility hidden
+const ghost = await page.evaluate(() => ({
+  ops: [...document.querySelectorAll('.scatter-el')].map((e) => getComputedStyle(e).opacity),
+  heroVis: getComputedStyle(document.querySelector('.intro-hero')).visibility,
+}));
+check('Bersatu bersih: elemen hero opacity 0 + hidden', ghost.ops.every((o) => o === '0') && ghost.heroVis === 'hidden', JSON.stringify(ghost));
+// arah sebaliknya: scroll naik ke hero, gate harus hilang total
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(600);
+const ghostUp = await page.evaluate(() => ({
+  gateOp: getComputedStyle(document.querySelector('.intro-gate')).opacity,
+  gateVis: getComputedStyle(document.querySelector('.intro-gate')).visibility,
+  centerOp: getComputedStyle(document.querySelector('.gate-center')).opacity,
+}));
+check('Hero bersih: gate opacity 0 + hidden saat scroll naik', ghostUp.gateOp === '0' && ghostUp.gateVis === 'hidden' && ghostUp.centerOp === '0', JSON.stringify(ghostUp));
+await page.evaluate((y) => window.scrollTo(0, y), introTotal);
+await page.waitForTimeout(600);
 await page.locator('.gate-cta').click();
 await page.waitForTimeout(900);
 check('Dashboard masuk bubar lalu bersatu (scatter-in)', await page.locator('.dashboard').isVisible());

@@ -210,3 +210,8 @@ Batas jujur: belum diuji di perangkat fisik/laptop pemilik dan pembaca layar nya
 - Skill dipakai dan keputusan per skill dicatat di docs/AUDIT-SLOP.md bagian 2.7.0. Identitas tidak berubah.
 - Tes dijalankan: build + tsc bersih; smoke **111/111** (naik dari 95; About 4 cek termasuk tanpa NIM/Instagram, navbar morph 4 cek termasuk 320px, overflow route about 8 lebar); motion **36/36** (naik dari 35; reduced-motion label navbar); KPI dashboard jujur **147/147**; inventaris ikon 1.512 bersih 0/0/0; kontras semua pasangan AA; screenshot 51–56 dibuka-dilihat (sebelum, sesudah, About desktop/mobile, 320px Playground, dark).
 - Repo GitHub masih 2.6.0; tidak di-push pada tugas ini.
+
+## 2.7.1 — Sisa samar transisi + ikon bold (2 Januari 2027)
+- Reproduksi bug dari screenshot HP pemilik di 375px + 320px: fase bersatu semua elemen hero opacity 0,18 (akar: `1 - 0.82*scatter`, tanpa visibility hidden). Sesudah perbaikan terukur: bersatu opacity tepat 0 + `visibility: hidden`; scroll naik ke hero gate opacity 0 + hidden, gate-center 0.
+- Standar ikon UI Phosphor bold via IconContext; katalog default pratinjau bold, 1.512 ikon enam weight tetap.
+- Tes: build + `tsc --noEmit` bersih; smoke **112/112** (naik dari 111; cek standar ikon bold; judul 2.7.1); motion **38/38** (naik dari 36; bersih dua arah); KPI dashboard jujur **150/150**; inventaris ikon 1.512 bersih 0/0/0; kontras semua pasangan AA; overflow nol termasuk smoke; screenshot 57–59 dibuka-dilihat (bersatu bersih mobile, navbar ikon bold, Iconography desktop). Headless lambat (beban mesin), smoke sempat timeout di klik Buka Desain lalu lulus penuh dengan klik cadangan DOM.

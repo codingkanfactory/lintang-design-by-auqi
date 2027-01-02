@@ -196,3 +196,47 @@ Keputusan per skill:
 - verify_rendered_deliverables: screenshot sebelum (51), sesudah (52),
   About desktop/mobile (53/54), 320px label terpanjang (55), dark (56)
   dibuka dan dilihat; ZIP dibuktikan dari folder berspasi.
+
+## 2.7.1 — Sisa samar transisi + ikon Phosphor bold (2 Januari 2027)
+
+Bukti pemilik: screenshot HP fase bersatu, elemen hero lama terlihat
+transparan miring di belakang ("...phor · Montserrat", "...nuka yang").
+Reproduksi terukur 375px + 320px: semua `.scatter-el` opacity **0,18**
+di fase bersatu. Akar: override CSS `opacity: calc(1 - 0.82 * var(--scatter))`
+tidak pernah mencapai 0, dan tidak ada `visibility: hidden` sesudah fase
+lewat. Gate juga beropacity minimum 0,45 saat hero.
+
+Perbaikan: opacity hero `calc(1 - var(--scatter) * var(--scatter))`
+(mencapai tepat 0), fase lewat dimatikan `visibility: hidden` +
+`pointer-events: none` dua arah (`data-herogone`/`data-gategone` dari
+intro.tsx), gate-center opacity kuadrat unite (0 sebelum bersatu),
+kurva scatter/unite/gatevis dirapikan. Terukur sesudah: bersatu semua
+elemen hero opacity 0 + hidden; scroll naik gate opacity 0 + hidden.
+
+Standar ikon baru: **bold** sebagai default UI (round, sedikit tebal)
+lewat `IconContext.Provider` di main.tsx; fill status/aktif, duotone
+ilustrasi fungsional tile besar; chip gate + menu intro duotone→bold;
+katalog 1.512 ikon enam weight tetap, default pratinjau bold.
+
+Skill yang dipakai dan perannya:
+- tactile_precision_design: sistem utama; morph bubar/bersatu dipertahankan,
+  keadaan akhir harus bersih, ikon tebal selaras geometri ROUND.
+- anti_slop: gerbang PASS/FAIL — sisa samar = kegagalan kualitas;
+  tidak ada dekorasi baru; kontras AA tetap.
+- impeccable: critique/polish — satu fase satu panggung, tidak ada
+  elemen hantu bersaing dengan hierarki bersatu.
+- emil_design_eng + improve_animations: kurva opacity kuadrat agar
+  elemen terbaca selama bubar lalu keluar bersih; visibility sebagai
+  penanda state akhir; reduced-motion keadaan akhir langsung.
+- better_typography: label chip/tombol tidak berubah; ikon bold
+  menyeimbangkan bobot Montserrat 700–800 di sampingnya.
+- better_colors: tidak ada warna baru; token stage yang sama.
+- better_layout: tidak ada perubahan layout; overflow nol dijaga tes.
+- better_microcopy + humanizer: teks versi/notifikasi 2.7.1 konkret,
+  tanpa pengisi; dokumentasi Iconography ditulis ulang jujur.
+- frontend_design_aesthetics: kebersihan panggung sebagai kualitas
+  visual; arah ROUND tidak diganti.
+- vercel_web_design_guidelines: visibility hidden mengeluarkan elemen
+  lewat dari tab order dan aksesibilitas; pointer-events none.
+- verify_rendered_deliverables: reproduksi screenshot pemilik di
+  375/320px, screenshot sesudah 57–59 dibuka-dilihat, ZIP folder berspasi.
