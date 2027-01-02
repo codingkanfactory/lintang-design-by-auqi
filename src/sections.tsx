@@ -15,6 +15,7 @@ import {
   SectionHead, Segmented, Select, Sheet, Slider, Switch, Tabs, TextInput, Tooltip, useToast,
 } from './components';
 import { BrandLogo, Reveal, Scramble } from './motion';
+import { ThemeColorPanel } from './theme-color';
 import { DashboardLanding } from './dashboard';
 import { LogoPhilosophy } from './philosophy';
 import { About } from './about';
@@ -131,7 +132,10 @@ function Colors() {
     </div>
   );
   return (<>
-    <SectionHead overline="Foundations" title="Colors" lead="Primary #2341C4 dan accent #F0FFFA adalah identitas terkunci. Di dark mode primary diterangkan (#8FA6FF) agar kontras teks dan indikator tetap AA di atas permukaan gelap; accent dipertahankan persis." />
+    <SectionHead overline="Foundations" title="Colors" lead="Bawaan primary biru LINTANG #2341C4 dan accent #F0FFFA. Sejak 2.7.6 pengguna bisa pick warna tema sendiri: seluruh token primary dan turunannya mengikuti pilihan itu di light dan dark, accent dan warna status tetap." />
+    <div className="demo"><ThemeColorPanel />
+      <p className="small">Cara kerja: pilihanmu disimpan di perangkat ini dan diterapkan lewat token <code>--user-primary</code>; primary, hover, active, secondary, surface-interactive, border, dan focus ring diturunkan darinya di light dan dark. Warna terlalu terang digelapkan secukupnya agar teks putih di atasnya lulus AA 4.5:1. Reset mengembalikan biru LINTANG #2341C4. Logo tidak berubah warna; sukses, peringatan, dan error tetap warna semantiknya.</p>
+    </div>
     <div className="stack">{pane('light')}{pane('dark')}</div>
     <h2>Aturan pakai</h2>
     <ul>
@@ -523,7 +527,7 @@ function Feedback() {
   return (<>
     <SectionHead overline="Components" title="Feedback" lead="Alert, toast, snackbar, tooltip, popover, progress, skeleton, loading, empty, error, dan success — status selalu ikon + teks, tidak hanya warna." />
     <div className="stack">
-      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Ikon center terukur, scrollbar tipis token, logo utuh di versi 2.7.5.</Alert>
+      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Ikon center terukur, scrollbar tipis token, logo utuh di versi 2.7.6.</Alert>
       <Alert tone="success" icon={<CheckCircle size={22} weight="fill" />} title="Berhasil">Perubahan tersimpan dan berlaku untuk semua anggota.</Alert>
       <Alert tone="warning" icon={<Warning size={22} weight="fill" />} title="Perhatian">Sesi akan berakhir dalam 5 menit. Simpan pekerjaanmu.</Alert>
       <Alert tone="error" icon={<XCircle size={22} weight="fill" />} title="Gagal">Koneksi terputus. Periksa jaringan lalu coba lagi.</Alert>
@@ -559,7 +563,7 @@ function Feedback() {
         <Banner tone="warning" title="Sesi akan berakhir" action={{ label: 'Perpanjang sesi', onAction: () => toast({ kind: 'success', title: 'Sesi diperpanjang (contoh)' }) }}>
           Banner menetap sampai kamu bertindak atau menutupnya; bukan untuk kabar sesaat.
         </Banner>
-        <Banner tone="info" title="Versi 2.7.5 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
+        <Banner tone="info" title="Versi 2.7.6 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
           Hasil audit slop bisa dilihat di docs/AUDIT-SLOP.md dan section ini.
         </Banner>
       </div>
@@ -978,9 +982,14 @@ function Changelog() {
   return (<>
     <SectionHead overline="Releases" title="Changelog" lead="Riwayat perubahan sistem desain. Versi mengikuti semver: mayor untuk perubahan token/komponen yang mematahkan, minor untuk tambahan, patch untuk perbaikan." />
     <ul className="timeline changelog" style={{ marginTop: 20 }}>
-      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.7.5</strong><Badge tone="primary">Saat ini</Badge><span className="small">2 Januari 2027</span></div>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.7.6</strong><Badge tone="primary">Saat ini</Badge><span className="small">2 Januari 2027</span></div>
         <ul className="changelog-items">
-          <li><strong>Galaksi pembuka</strong>: Infinity Canvas Originkit verbatim dengan tile galaksi lokal, drag dan zoom, tombol lanjut ke hero bubar-bersatu.</li>
+          <li><strong>Galaksi pembuka dihapus, diganti pick warna tema</strong>: section Infinity Canvas dicabut tuntas, alur masuk kembali hero full screen bubar-bersatu Buka Desain. Pengguna kini bisa memilih warna tema sendiri (preset, pemilih bebas, hex) dan seluruh warna sistem mengikutinya, tersimpan persisten, reset ke biru LINTANG.</li>
+          <li><strong>Ikon center dipertahankan</strong>: selisih pusat ikon sidebar dan bottom nav tetap &le;1px terukur.</li>
+        </ul></li>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.7.5</strong><span className="small">2 Januari 2027</span></div>
+        <ul className="changelog-items">
+          <li><strong>Galaksi pembuka</strong>: Infinity Canvas Originkit verbatim dengan tile galaksi lokal, drag dan zoom, tombol lanjut ke hero bubar-bersatu. (Dihapus di 2.7.6.)</li>
           <li><strong>Ikon center terukur</strong>: ikon sidebar collapsed sebelumnya bergeser 6px ke kiri karena gap ke label tersembunyi tetap dihitung; sekarang tepat di tengah (selisih &le;1px terukur), logo collapsed juga center.</li>
         </ul></li>
       <li><span className="t-dot" /><div className="row changelog-head"><strong>2.7.4</strong><span className="small">2 Januari 2027</span></div>

@@ -23,9 +23,8 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(`${BASE}/#/overview`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(3000);
-check('Galaksi pembuka tampil pertama', await page.getByTestId('galaxy-opening').isVisible());
-await page.getByTestId('galaxy-next').click(); await page.waitForTimeout(1100);
-check('Hero full screen tampil sesudah galaksi', await page.locator('[data-testid="intro-hero"]').isVisible());
+check('Galaksi pembuka sudah dihapus', await page.getByTestId('galaxy-opening').count() === 0);
+check('Hero full screen tampil pertama', await page.locator('[data-testid="intro-hero"]').isVisible());
 const introBase = await page.evaluate(() => document.querySelector('[data-testid="intro-stage"]').offsetTop);
 const introTotal = await page.evaluate(() => document.querySelector('[data-testid="intro-stage"]').offsetHeight - window.innerHeight);
 await page.evaluate((y) => window.scrollTo(0, y), introBase + introTotal * 0.34);

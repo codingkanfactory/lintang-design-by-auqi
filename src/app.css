@@ -419,3 +419,20 @@ html::-webkit-scrollbar-corner,.sidebar::-webkit-scrollbar-corner{background:tra
 .sidebar:not(.expanded) .nav-item{gap:0}
 .sidebar:not(.expanded) .side-logo{gap:0;padding-inline:0}
 .sidebar .nav-item span{flex:0 1 auto}
+
+/* 2.7.6 pick warna tema */
+.theme-dot{position:absolute;right:5px;bottom:5px;width:11px;height:11px;border-radius:50%;border:2px solid var(--color-surface-elevated)}
+.menu-scrim{position:fixed;inset:0;z-index:79}
+.theme-color-menu{width:min(320px,92vw);padding:16px;z-index:80}
+.theme-presets{display:flex;flex-wrap:wrap;gap:10px}
+.theme-swatch{width:40px;height:40px;border-radius:50%;border:2px solid var(--color-border-subtle);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform var(--motion-fast) var(--ease-spring)}
+.theme-swatch:hover{transform:scale(1.1)}
+.theme-swatch.on{outline:3px solid var(--color-focus-ring);outline-offset:2px}
+.theme-color-row{display:flex;align-items:center;gap:10px;margin-top:14px}
+.theme-color-input{position:relative;width:44px;height:44px;flex:0 0 auto;cursor:pointer}
+.theme-color-input input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.theme-color-input span{display:block;width:44px;height:44px;border-radius:50%;border:2px solid var(--color-border)}
+.theme-hex{width:104px;min-height:44px;border-radius:var(--radius-full);border:1.5px solid var(--color-border);background:var(--color-surface);color:var(--color-foreground);padding:0 14px;font:inherit;font-weight:700;text-transform:uppercase}
+.theme-color-panel .btn{display:inline-flex;align-items:center;gap:6px}
+.theme-color-menu .theme-swatch{width:40px;flex:0 0 40px;padding:0}
+@media (max-width:640px){.theme-color-menu{position:fixed;left:12px;right:12px;top:calc(68px + env(safe-area-inset-top));width:auto}}

@@ -239,3 +239,9 @@ Batas jujur: belum diuji di perangkat fisik/laptop pemilik dan pembaca layar nya
 - Galaksi: Infinity Canvas Originkit verbatim `src/originkit/InfiniteGallery.tsx` via props, tile lokal `public/galaxy/galaxy-1..8.svg` (bukan imagedelivery default), drag/zoom, tombol Lanjut ke Desain, unmount saat tidak terlihat, reduced-motion tenang.
 - Tes: build+tsc bersih; smoke **128/128**; motion **42/42** (run awal 41/42 scramble hyper-frame headless terbebani, lulus penuh sesudah tunggu teks final diperbaiki); KPI **170/170** satu sumber; inventaris ikon 1.512 0/0/0; kontras semua AA; overflow nol; screenshot 74-77 dibuka-dilihat.
 - Repo GitHub masih 2.7.4; tidak di-push pada tugas ini.
+
+## 2.7.6 — Galaksi pembuka dihapus (2 Januari 2027)
+- Perintah pemilik "hapus saja ini" (tile galaksi menutupi tombol Lanjut ke Desain): section Infinity Canvas, overlay, 8 tile public/galaxy, dan src/originkit/InfiniteGallery.tsx dihapus tuntas (graphify: hanya intro.tsx pengimpornya). Alur kembali hero full screen, bubar, bersatu, Buka Desain, dashboard. Ikon center 2.7.5 dipertahankan.
+- Tes: build+tsc bersih; smoke dan motion penuh (cek galaksi tidak tampil, hero pertama, bubar-bersatu-Buka Desain, ikon center <=1px); inventaris ikon 1.512 0/0/0; kontras semua AA; overflow nol; screenshot hero pertama desktop+mobile dibuka-dilihat. Angka final di konstanta satu sumber dashboard.
+- Repo GitHub masih 2.7.5; tidak di-push pada tugas ini.
+- Pick warna: preset/hex mengubah --user-primary terukur light+dark, hex terang #FACC15 digelapkan sampai kontras teks putih >=4.5, persisten sesudah reload, reset menghapus simpanan. Screenshot pick warna + tema berubah desktop/mobile.

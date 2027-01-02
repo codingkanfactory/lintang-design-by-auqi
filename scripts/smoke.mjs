@@ -25,14 +25,10 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7.5', await page.title());
+check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7.6', await page.title());
 await page.waitForTimeout(3000);
-check('Galaksi pembuka Infinity Canvas tampil pertama', await page.getByTestId('galaxy-opening').isVisible() && await page.locator('.galaxy-opening img').count() > 0);
-await page.mouse.move(720, 380); await page.mouse.down(); await page.mouse.move(520, 300, { steps: 12 }); await page.mouse.up();
-await page.waitForTimeout(500);
-await page.screenshot({ path: pubShot('75-desktop-galaxy-opening-275.png') });
-await page.getByTestId('galaxy-next').click(); await page.waitForTimeout(1100);
-check('Tombol galaksi lanjut ke hero full screen', await page.evaluate(() => Math.abs(document.querySelector('[data-testid="intro-stage"]').getBoundingClientRect().top) < 80));
+check('Galaksi pembuka sudah dihapus, hero langsung pertama', await page.getByTestId('galaxy-opening').count() === 0 && !(await page.locator('body').innerText()).includes('Galaksi desainmu') && await page.evaluate(() => Math.abs(document.querySelector('[data-testid="intro-stage"]').getBoundingClientRect().top) < 80));
+await page.screenshot({ path: pubShot('78-desktop-light-hero-pertama-276.png') });
 check('Section pertama full screen hero-90 tampil', await page.locator('[data-testid="intro-hero"]').isVisible());
 check('Hero tanpa teks contoh Vanta', !(await page.locator('body').innerText()).includes('Vanta Robotics'));
 check('Kubus hero-90 ter-render (canvas)', await page.locator('[data-testid="intro-hero"] canvas').count() >= 1);
@@ -94,6 +90,37 @@ check('Tombol Review Semua ke dokumentasi lengkap', (await page.locator('h1').fi
 await page.goto(BASE + '/#/overview', { waitUntil: 'networkidle' });
 await page.waitForTimeout(600);
 await page.screenshot({ path: shot('desktop-light-overview.png') });
+
+// 2.7.6 pick warna tema: preset, hex terang disesuaikan, persisten, dark, reset
+await page.getByTestId('theme-color-button').click(); await page.waitForTimeout(350);
+check('Panel pick warna terbuka dari topbar', await page.getByTestId('theme-color-panel').isVisible());
+await page.getByRole('radio', { name: /Zamrud/ }).click(); await page.waitForTimeout(300);
+const prim1 = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--user-primary').trim());
+check('Preset mengubah token primary sistem', prim1.toUpperCase() === '#0B7A5C', prim1);
+await page.screenshot({ path: pubShot('79-desktop-light-pick-warna-zamrud-276.png') });
+await page.getByTestId('theme-color-hex').fill('#FACC15'); await page.waitForTimeout(300);
+const bright = await page.evaluate(() => {
+  const v = getComputedStyle(document.documentElement).getPropertyValue('--user-primary').trim();
+  const n = parseInt(v.slice(1), 16), rgb = [n >> 16 & 255, n >> 8 & 255, n & 255];
+  const lum = rgb.map((c) => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; })
+    .reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+  return { v, ratio: 1.05 / (lum + 0.05) };
+});
+check('Hex terang digelapkan sampai teks putih AA', bright.ratio >= 4.5, JSON.stringify(bright));
+await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+await page.getByRole('button', { name: 'Dark', exact: true }).first().click(); await page.waitForTimeout(450);
+const darkPrim = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim());
+check('Dark mode primary mengikuti warna pilihan', darkPrim.length > 0 && !darkPrim.includes('35, 65, 196'), darkPrim);
+await page.screenshot({ path: pubShot('80-desktop-dark-tema-kuning-276.png') });
+await page.goto(BASE + '/#/colors', { waitUntil: 'networkidle' }); await page.waitForTimeout(600);
+await page.reload({ waitUntil: 'networkidle' }); await page.waitForTimeout(800);
+const persisted = await page.evaluate(() => localStorage.getItem('lintag-theme-color'));
+check('Warna tema persisten sesudah reload', persisted === '#FACC15', String(persisted));
+await page.getByTestId('theme-color-reset').first().click(); await page.waitForTimeout(300);
+const afterReset = await page.evaluate(() => ({ saved: localStorage.getItem('lintag-theme-color'), v: getComputedStyle(document.documentElement).getPropertyValue('--user-primary').trim() }));
+check('Reset kembali biru LINTANG bawaan', afterReset.saved === null && afterReset.v === '', JSON.stringify(afterReset));
+await page.getByRole('button', { name: 'Light', exact: true }).first().click(); await page.waitForTimeout(350);
+await page.locator('.sidebar').getByRole('button', { name: 'Dashboard' }).click(); await page.waitForTimeout(700);
 
 // Halaman Filosofi Logo: dari dashboard, logo light/dark, anatomi, array, sidebar
 check('Hitungan 30 section konsisten di dashboard', await page.getByText('30 section dokumentasi').first().isVisible());

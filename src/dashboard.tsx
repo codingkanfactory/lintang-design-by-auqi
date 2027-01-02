@@ -20,7 +20,7 @@ const PlushTile = lazy(() => import('originkit/PlushTile'));
 
 /* Satu sumber kebenaran angka tes: badge plush dan kartu KPI membaca
    konstanta yang sama. Perbarui di sini saja tiap rilis (smoke + motion). */
-export const SMOKE_TESTS = 128;
+export const SMOKE_TESTS = 133;
 export const MOTION_TESTS = 42;
 export const TOTAL_TESTS = SMOKE_TESTS + MOTION_TESTS;
 
@@ -120,7 +120,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
     {/* ---------- HERO DASHBOARD ---------- */}
     <section className="dash-hero" aria-label="Dashboard LINTANG Design System">
       <div className="dash-hero-text">
-        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.7.5</Badge>
+        <Badge tone="accent"><Sparkle size={14} weight="fill" aria-hidden /> Dashboard · Versi 2.7.6</Badge>
         <p className="overline" style={{ marginTop: 18 }}>
           <Scramble text="LINTANG Design System · Review seluruh elemen" speed={6} />
         </p>
@@ -174,7 +174,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
         <article className="dash-card">
           <p className="overline">Token inti</p>
           <div className="token-rows">
-            <span><i style={{ background: '#2341C4' }} />Primary <code>#2341C4</code></span>
+            <span><i style={{ background: 'var(--color-primary)' }} />Primary <code>var(--color-primary)</code></span>
             <span><i style={{ background: '#F0FFFA' }} />Accent <code>#F0FFFA</code></span>
             <span><i style={{ background: 'var(--color-surface-muted)' }} />Radius ROUND <code>6–999px</code></span>
             <span><i style={{ background: 'var(--color-secondary)' }} />Tipografi <code>Montserrat</code></span>
@@ -184,7 +184,7 @@ export function DashboardLanding({ nav, scatterIn = false }: { nav: (id: string)
         <article className="dash-card">
           <p className="overline">Aktivitas terakhir</p>
           <ul className="activity">
-            <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.7.5</strong> — ikon sidebar center terukur, scrollbar tipis token, logo utuh</span></li>
+            <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.7.6</strong> — galaksi dihapus, pick warna tema, ikon center dipertahankan</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.7.2</strong> — navbar induk aktif, changelog mobile seimbang, bar atas full</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.7.1</strong> — transisi bubar/bersatu bersih tanpa sisa samar, ikon UI Phosphor bold</span></li>
             <li><CheckCircle size={18} weight="fill" aria-hidden /><span><strong>2.7.0</strong> — navbar mobile pill morph + halaman About</span></li>

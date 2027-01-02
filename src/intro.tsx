@@ -10,9 +10,6 @@ import './originkit/fonts-local.css';
 
 import { BrandLogo, useReducedMotion } from './motion';
 import { HamburgerButton } from './hamburger';
-import InfiniteGallery from './originkit/InfiniteGallery';
-
-const GALAXY_IMAGES = Array.from({ length: 8 }, (_, i) => ({ src: `/galaxy/galaxy-${i + 1}.svg`, alt: `Tile galaksi LINTANG ${i + 1}` }));
 
 /* Pintu masuk LINTANG 2.5.0.
    Section pertama: hero full screen Originkit hero-90 ("Vanta Hero").
@@ -50,13 +47,6 @@ function smooth(a: number, b: number, x: number) {
 export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter: () => void }) {
   const reduced = useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
-  const galaxyRef = useRef<HTMLElement>(null);
-  const [galaxyVisible, setGalaxyVisible] = useState(true);
-  useEffect(() => {
-    const el = galaxyRef.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => setGalaxyVisible(e.isIntersecting), { threshold: 0.04 });
-    io.observe(el); return () => io.disconnect();
-  }, []);
   const [finish, setFinish] = useState<Finish>('lintang');
   const [walk, setWalk] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -118,27 +108,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
     window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
   };
 
-  const scrollToHero = () => {
-    const stage = stageRef.current;
-    if (stage) window.scrollTo({ top: stage.offsetTop, behavior: reduced ? 'auto' : 'smooth' });
-  };
-
   return (<>
-    {/* 2.7.5: galaksi pembuka — Infinity Canvas Originkit verbatim
-        (src/originkit/InfiniteGallery.tsx), tile galaksi lokal. */}
-    <section ref={galaxyRef} className="galaxy-opening" aria-label="Galaksi LINTANG" data-testid="galaxy-opening">
-      {galaxyVisible && <InfiniteGallery images={GALAXY_IMAGES} density={typeof window !== 'undefined' && window.innerWidth < 640 ? 8 : 3} imageWidth={typeof window !== 'undefined' && window.innerWidth < 640 ? 92 : 150} imageHeight={typeof window !== 'undefined' && window.innerWidth < 640 ? 92 : 150}
-        rounded={24} dragSpeed={16} driftAmount={reduced ? 0 : 14} friction={12}
-        backgroundColor="#070B1E" style={{ minWidth: 0, minHeight: 0, pointerEvents: reduced ? 'none' : 'auto' }} />}
-      <div className="galaxy-overlay">
-        <p className="galaxy-eyebrow">LINTANG · BINTANG PEMANDU</p>
-        <h1>Galaksi desainmu.</h1>
-        <p>Seret untuk menjelajah, gulir di atas kanvas untuk zoom. Siap lanjut, tekan tombolnya.</p>
-        <button type="button" className="galaxy-next" onClick={scrollToHero} data-testid="galaxy-next">
-          Lanjut ke Desain <ArrowDown size={18} weight="bold" aria-hidden />
-        </button>
-      </div>
-    </section>
     <div ref={stageRef} className={`intro-stage${reduced ? ' reduced' : ''}`} data-testid="intro-stage">
       <div className="intro-sticky">
         {/* ---------- SECTION 1: FULL SCREEN HERO-90 ---------- */}
@@ -174,7 +144,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                 initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}>
                 <span className="vt-logo lintang-logo">
                   <BrandLogo label="Logo LINTANG" />
-                  <span>LINTANG<em>Design System 2.7.5</em></span>
+                  <span>LINTANG<em>Design System 2.7.6</em></span>
                 </span>
                 <nav aria-label="Pintasan hero">
                   <button type="button" onClick={() => nav('filosofi-logo')}>Filosofi</button>
@@ -186,7 +156,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                     label="Buka Desain"
                     font={{ fontFamily: 'var(--font-michroma), system-ui, sans-serif', fontSize: 12, fontWeight: 400, letterSpacing: '0.03em', lineHeight: '1.2em' }}
                     padding="12px 20px" rounded={999} gap={10}
-                    colors={{ fill: PRIMARY, hoverFill: PRIMARY, textColor: '#FFFFFF', hoverTextColor: '#F0FFFA' }}
+                    colors={{ fill: 'var(--color-primary)', hoverFill: 'var(--color-primary-hover)', textColor: '#FFFFFF', hoverTextColor: '#F0FFFA' }}
                     border={{ borderColor: 'rgba(35,65,196,0.5)', borderStyle: 'solid', borderWidth: 1 }}
                     scan={{ color: MINT, speed: 50 }}
                     glitchIntensity={reduced ? 0 : 0.12}
@@ -225,7 +195,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                 <dl>
                   <div><dt>Section</dt><dd>30</dd></div>
                   <div><dt>Ikon</dt><dd>1.512</dd></div>
-                  <div><dt>Versi</dt><dd>2.7.5</dd></div>
+                  <div><dt>Versi</dt><dd>2.7.6</dd></div>
                 </dl>
                 <ul className="vt-log" aria-label="Array LINTANG">
                   {log.map((l, k) => <li key={`${l}-${k}`} style={{ opacity: 1 - k * 0.3 }}>{l}</li>)}
@@ -284,7 +254,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
                 label="Buka Desain"
                 font={{ fontFamily: 'var(--font-michroma), system-ui, sans-serif', fontSize: 15, fontWeight: 400, letterSpacing: '0.04em', lineHeight: '1.2em' }}
                 padding="18px 34px" rounded={999} gap={12}
-                colors={{ fill: PRIMARY, hoverFill: PRIMARY, textColor: '#FFFFFF', hoverTextColor: '#F0FFFA' }}
+                colors={{ fill: 'var(--color-primary)', hoverFill: 'var(--color-primary-hover)', textColor: '#FFFFFF', hoverTextColor: '#F0FFFA' }}
                 border={{ borderColor: 'rgba(35,65,196,0.5)', borderStyle: 'solid', borderWidth: 1 }}
                 scan={{ color: MINT, speed: 50 }}
                 glitchIntensity={reduced ? 0 : 0.12}
@@ -296,7 +266,7 @@ export function IntroFlow({ nav, onEnter }: { nav: (id: string) => void; onEnter
             <button type="button" className="gate-skip" onClick={() => nav('foundations')}>atau langsung Review Semua</button>
           </div>
         </section>
-        {/* 2.7.5: jangkar visual fase bubar tengah — pill logo + petunjuk
+        {/* 2.7.4: jangkar visual fase bubar tengah — pill logo + petunjuk
             yang memuncak saat scatter penuh dan unite belum mulai, lalu
             hilang total di hero dan bersatu (konsep bubar-bersatu utuh). */}
         <div className="intro-anchor" aria-hidden data-testid="intro-anchor">

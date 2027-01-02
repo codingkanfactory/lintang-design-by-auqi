@@ -13,6 +13,8 @@ import './notifications.css';
 import './philosophy.css';
 import { IconContext } from '@phosphor-icons/react';
 import App from './App';
+import { initThemeColor } from './theme-color';
+initThemeColor();
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
