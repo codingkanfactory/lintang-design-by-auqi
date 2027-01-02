@@ -175,7 +175,7 @@ function Shell() {
       <aside className={`sidebar${expanded ? ' expanded' : ''}`} aria-label="Navigasi dokumentasi">
         <div className="side-logo">
           <BrandLogo />
-          <strong className="side-logo-text">Design System 2.7.4</strong>
+          <strong className="side-logo-text">Design System 2.7.5</strong>
         </div>
         <nav aria-label="Section dokumentasi">{navList()}</nav>
       </aside>
@@ -220,7 +220,7 @@ function Shell() {
           {route === 'overview' ? <DashboardWithScatter nav={nav} scatterIn={scatterIn} /> : current.render(nav)}
           <hr className="divider" />
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <p className="small">LINTANG Design System 2.7.4 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
+            <p className="small">LINTANG Design System 2.7.5 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
             <Button variant="ghost" size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Kembali ke atas</Button>
           </div>
         </main>
@@ -241,7 +241,7 @@ function Shell() {
         </button>
       </nav>
 
-      {/* 2.7.4: drawer selalu terpasang, buka/tutup murni transition
+      {/* 2.7.5: drawer selalu terpasang, buka/tutup murni transition
           transform+opacity (bisa diinterupsi), bukan keyframes clip-path. */}
       <div className="drawer-wrap nav-drawer-wrap" data-open={mobileNav || undefined} aria-hidden={!mobileNav}
         onMouseDown={(e) => { if (e.target === e.currentTarget) setMobileNav(false); }}>

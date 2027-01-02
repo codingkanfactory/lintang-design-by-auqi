@@ -233,3 +233,9 @@ Batas jujur: belum diuji di perangkat fisik/laptop pemilik dan pembaca layar nya
 - Akar logo: app.css memaksa img sidebar height 22–30px menimpa geometri putar BrandLogo. Sesudah: collapsed logo 28×117px utuh terbaca, expanded logo 92×22 + teks berakhir x=249 dari tepi 272, scrollbar terukur thin + warna token color-mix foreground-muted 42%, jangkar bubar opacity 0,88 di tengah.
 - Tes: build + `tsc --noEmit` bersih; smoke **124/124** (naik dari 120; jangkar bubar, scrollbar thin token, teks versi utuh, logo collapsed); motion **41/41**; KPI dashboard jujur **165/165**; screenshot 68–72 dibuka-dilihat (bubar berjangkar, sidebar expanded/collapsed light, expanded/collapsed dark). Koreksi pra-rilis: badge plush dan KPI sempat basi 161/161 di screenshot 72; sekarang keduanya membaca konstanta bersama `TOTAL_TESTS` (`SMOKE_TESTS + MOTION_TESTS` di `src/dashboard.tsx`) = 165/165, smoke+motion dijalankan ulang 124/124 + 41/41, screenshot 73 dashboard dark dibuka-dilihat.
 - Repo GitHub masih 2.7.3; tidak di-push pada tugas ini.
+
+## 2.7.5 — Ikon center + galaksi pembuka (2 Januari 2027)
+- Ikon: sebelum pusat ikon 31,5 vs tombol 37,5 (-6px, gap label tersembunyi), logo -5,5px. Sesudah 0px dan 0,5px; cek smoke sidebar+bottom nav <=1px.
+- Galaksi: Infinity Canvas Originkit verbatim `src/originkit/InfiniteGallery.tsx` via props, tile lokal `public/galaxy/galaxy-1..8.svg` (bukan imagedelivery default), drag/zoom, tombol Lanjut ke Desain, unmount saat tidak terlihat, reduced-motion tenang.
+- Tes: build+tsc bersih; smoke **128/128**; motion **42/42** (run awal 41/42 scramble hyper-frame headless terbebani, lulus penuh sesudah tunggu teks final diperbaiki); KPI **170/170** satu sumber; inventaris ikon 1.512 0/0/0; kontras semua AA; overflow nol; screenshot 74-77 dibuka-dilihat.
+- Repo GitHub masih 2.7.4; tidak di-push pada tugas ini.

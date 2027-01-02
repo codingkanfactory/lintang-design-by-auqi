@@ -25,8 +25,14 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7.4', await page.title());
+check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7.5', await page.title());
 await page.waitForTimeout(3000);
+check('Galaksi pembuka Infinity Canvas tampil pertama', await page.getByTestId('galaxy-opening').isVisible() && await page.locator('.galaxy-opening img').count() > 0);
+await page.mouse.move(720, 380); await page.mouse.down(); await page.mouse.move(520, 300, { steps: 12 }); await page.mouse.up();
+await page.waitForTimeout(500);
+await page.screenshot({ path: pubShot('75-desktop-galaxy-opening-275.png') });
+await page.getByTestId('galaxy-next').click(); await page.waitForTimeout(1100);
+check('Tombol galaksi lanjut ke hero full screen', await page.evaluate(() => Math.abs(document.querySelector('[data-testid="intro-stage"]').getBoundingClientRect().top) < 80));
 check('Section pertama full screen hero-90 tampil', await page.locator('[data-testid="intro-hero"]').isVisible());
 check('Hero tanpa teks contoh Vanta', !(await page.locator('body').innerText()).includes('Vanta Robotics'));
 check('Kubus hero-90 ter-render (canvas)', await page.locator('[data-testid="intro-hero"] canvas').count() >= 1);
@@ -41,7 +47,8 @@ await page.keyboard.press('Escape');
 await page.waitForTimeout(300);
 check('Menu hamburger tertutup via Esc', await page.getByTestId('intro-menu').count() === 0);
 // Scroll: bubar -> bersatu terukur
-const introTotal = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+const introBase = await page.evaluate(() => document.querySelector('[data-testid="intro-stage"]').offsetTop);
+const introTotal = await page.evaluate(() => document.querySelector('[data-testid="intro-stage"]').offsetHeight - window.innerHeight);
 const missionX = () => page.evaluate(() => {
   const el = document.querySelector('.vt-mission');
   return Math.round(new DOMMatrixReadOnly(getComputedStyle(el).transform).e);
@@ -51,7 +58,7 @@ const chipX = () => page.evaluate(() => {
   return Math.round(new DOMMatrixReadOnly(getComputedStyle(el).transform).e);
 });
 const mx0 = await missionX();
-await page.evaluate((y) => window.scrollTo(0, y), introTotal * 0.34);
+await page.evaluate((y) => window.scrollTo(0, y), introBase + introTotal * 0.34);
 await page.waitForTimeout(700);
 const mx1 = await missionX();
 check('Scroll membubarkan elemen hero', mx1 < mx0 - 100, `mission x ${mx0} -> ${mx1}`);
@@ -60,7 +67,7 @@ await page.screenshot({ path: pubShot('68-desktop-light-bubar-berjangkar-274.png
 const anchorOp = await page.evaluate(() => +getComputedStyle(document.querySelector('[data-testid="intro-anchor"]')).opacity);
 check('Fase bubar tengah berjangkar visual (pill logo+petunjuk)', anchorOp > 0.4, `opacity ${anchorOp}`);
 const cx1 = await chipX();
-await page.evaluate((y) => window.scrollTo(0, y), introTotal);
+await page.evaluate((y) => window.scrollTo(0, y), introBase + introTotal);
 await page.waitForTimeout(700);
 const cx2 = await chipX();
 check('Elemen section kedua bersatu kembali', Math.abs(cx2) < Math.abs(cx1) - 50, `chip x ${cx1} -> ${cx2}`);
@@ -185,6 +192,15 @@ const collapsedLogo = await page.evaluate(() => { const l = document.querySelect
   return { w: Math.round(l.width), h: Math.round(l.height) }; });
 check('Logo sidebar collapsed utuh terbaca (>=26px lebar)', collapsedLogo.w >= 26 && collapsedLogo.h >= 100, JSON.stringify(collapsedLogo));
 await page.screenshot({ path: pubShot('70-desktop-light-sidebar-collapsed-274.png') });
+const center275 = await page.evaluate(() => {
+  const sb = document.querySelector('.sidebar'); const sr = sb.getBoundingClientRect();
+  const ds = [...sb.querySelectorAll('.nav-item')].map((el) => { const r = el.getBoundingClientRect(); const i = el.querySelector('svg').getBoundingClientRect();
+    return Math.abs((i.x + i.width / 2) - (r.x + r.width / 2)); });
+  const logo = sb.querySelector('.brand-logo').getBoundingClientRect();
+  return { maxIconD: +Math.max(...ds).toFixed(2), logoD: +Math.abs((logo.x + logo.width / 2) - (sr.x + sr.width / 2)).toFixed(2) };
+});
+check('Ikon sidebar collapsed center terukur (<=1px)', center275.maxIconD <= 1 && center275.logoD <= 1, JSON.stringify(center275));
+await page.screenshot({ path: pubShot('74-desktop-light-sidebar-collapsed-center-275.png') });
 
 // Tema dark + persistensi
 await page.getByRole('button', { name: 'Dark', exact: true }).first().click();
@@ -294,6 +310,10 @@ await page.setViewportSize({ width: 375, height: 812 });
 await page.goto(`${BASE}/#/overview`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(350);
 check('Bottom navigation mobile tampil', await page.locator('.bottom-nav').isVisible());
+const bnCenter = await page.evaluate(() => [...document.querySelectorAll('.bottom-nav button:not(.active)')].filter((el) => el.querySelector('svg')).map((el) => {
+  const r = el.getBoundingClientRect(); const i = el.querySelector('svg').getBoundingClientRect();
+  return +Math.abs((i.x + i.width / 2) - (r.x + r.width / 2)).toFixed(2); }));
+check('Ikon bottom nav tidak aktif center terukur (<=1px)', bnCenter.length > 0 && Math.max(...bnCenter) <= 1, JSON.stringify(bnCenter));
 // Navbar morph: aktif ikon+label sebaris dan lebih lebar, lain ikon saja
 const navState = () => page.evaluate(() => [...document.querySelectorAll('.bottom-nav button')].map((x) => {
   const r = x.getBoundingClientRect(); const l = x.querySelector('.bn-label'); const lr = l.getBoundingClientRect();
@@ -351,7 +371,7 @@ await page.screenshot({ path: pubShot('40-mobile-light-filosofi-logo.png') });
 await page.goto(BASE + '/#/overview', { waitUntil: 'networkidle' });
 await page.waitForTimeout(350);
 await page.screenshot({ path: shot('mobile-light-overview.png') });
-// 2.7.4: band Review Semua lega + kontras tombol dark AA
+// 2.7.5: band Review Semua lega + kontras tombol dark AA
 await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
 await page.waitForTimeout(500);
 const band = await page.evaluate(() => {

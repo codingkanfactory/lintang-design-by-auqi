@@ -40,7 +40,7 @@ function HeroStory({ nav }: { nav: (id: string) => void }) {
           <BrandLogo className="big" />
         </div>
         <p className="overline" style={{ marginTop: 22 }}>
-          <Scramble text="Design System · Versi 2.7.4 · Scroll untuk bercerita" />
+          <Scramble text="Design System · Versi 2.7.5 · Scroll untuk bercerita" />
         </p>
         <h1>{BRAND} Design System 2.0
           <span style={{ display: 'block' }}>Antarmuka yang <MorphWord words={['Bulat.', 'Taktil.', 'Hidup.', 'Konsisten.']} className="morph-word" /></span>
@@ -212,7 +212,7 @@ export function OverviewStory({ nav }: { nav: (id: string) => void }) {
     <HeroStory nav={nav} />
     <PinnedPrinciples />
     <HorizontalJourney nav={nav} />
-    <Reveal><h2>Apa yang ada di versi 2.7.4</h2></Reveal>
+    <Reveal><h2>Apa yang ada di versi 2.7.5</h2></Reveal>
     <div className="grid grid-3">
       {[['Token semantik', 'Warna, tipografi, spacing, radius, elevasi, dan motion sebagai CSS variables satu sumber kebenaran untuk light dan dark.'],
         ['Ikon Phosphor penuh', 'Seluruh ikon dari paket @phosphor-icons/react dienumerasi otomatis, bisa dicari, difilter, dan disalin import-nya.'],

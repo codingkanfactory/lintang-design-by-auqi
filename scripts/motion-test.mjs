@@ -23,12 +23,15 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(`${BASE}/#/overview`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(3000);
-check('Hero full screen tampil pertama', await page.locator('[data-testid="intro-hero"]').isVisible());
-const introTotal = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
-await page.evaluate((y) => window.scrollTo(0, y), introTotal * 0.34);
+check('Galaksi pembuka tampil pertama', await page.getByTestId('galaxy-opening').isVisible());
+await page.getByTestId('galaxy-next').click(); await page.waitForTimeout(1100);
+check('Hero full screen tampil sesudah galaksi', await page.locator('[data-testid="intro-hero"]').isVisible());
+const introBase = await page.evaluate(() => document.querySelector('[data-testid="intro-stage"]').offsetTop);
+const introTotal = await page.evaluate(() => document.querySelector('[data-testid="intro-stage"]').offsetHeight - window.innerHeight);
+await page.evaluate((y) => window.scrollTo(0, y), introBase + introTotal * 0.34);
 await page.waitForTimeout(600);
 check('Fase bubar saat scroll', await page.locator('[data-testid="intro-stage"]').getAttribute('data-phase') === 'bubar');
-await page.evaluate((y) => window.scrollTo(0, y), introTotal);
+await page.evaluate((y) => window.scrollTo(0, y), introBase + introTotal);
 await page.waitForTimeout(600);
 check('Fase bersatu di section kedua', await page.locator('[data-testid="intro-stage"]').getAttribute('data-phase') === 'bersatu');
 // 2.7.1: tidak ada sisa samar — elemen hero opacity tepat 0 + visibility hidden
@@ -38,7 +41,7 @@ const ghost = await page.evaluate(() => ({
 }));
 check('Bersatu bersih: elemen hero opacity 0 + hidden', ghost.ops.every((o) => o === '0') && ghost.heroVis === 'hidden', JSON.stringify(ghost));
 // arah sebaliknya: scroll naik ke hero, gate harus hilang total
-await page.evaluate(() => window.scrollTo(0, 0));
+await page.evaluate((y) => window.scrollTo(0, y), introBase);
 await page.waitForTimeout(600);
 const ghostUp = await page.evaluate(() => ({
   gateOp: getComputedStyle(document.querySelector('.intro-gate')).opacity,
@@ -46,7 +49,7 @@ const ghostUp = await page.evaluate(() => ({
   centerOp: getComputedStyle(document.querySelector('.gate-center')).opacity,
 }));
 check('Hero bersih: gate opacity 0 + hidden saat scroll naik', ghostUp.gateOp === '0' && ghostUp.gateVis === 'hidden' && ghostUp.centerOp === '0', JSON.stringify(ghostUp));
-await page.evaluate((y) => window.scrollTo(0, y), introTotal);
+await page.evaluate((y) => window.scrollTo(0, y), introBase + introTotal);
 await page.waitForTimeout(600);
 await page.locator('.gate-cta').click();
 await page.waitForTimeout(900);
@@ -54,7 +57,7 @@ check('Dashboard masuk bubar lalu bersatu (scatter-in)', await page.locator('.da
 await page.waitForTimeout(2200);
 await page.waitForSelector('[data-testid="plush-tile"] canvas', { timeout: 60000 }).catch(() => {});
 check('PlushTile berlogo tampil di hero dashboard', await page.locator('[data-testid="plush-tile"] canvas').count() === 1);
-await page.waitForFunction(() => document.querySelector('.dash-hero .overline')?.textContent?.includes('Review seluruh elemen'), null, { timeout: 60000, polling: 500 }).catch(() => {});
+await page.waitForFunction(() => document.querySelector('.dash-hero .overline')?.textContent?.includes('Review seluruh elemen'), null, { timeout: 120000, polling: 250 }).catch(() => {});
 const overline = await page.locator('.dash-hero .overline').innerText();
 check('Hyper frame mengunci kata final', overline.includes('REVIEW SELURUH ELEMEN'), overline);
 await page.screenshot({ path: shot('22-desktop-light-dashboard.png') });

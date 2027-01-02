@@ -411,3 +411,11 @@ html::-webkit-scrollbar-button,.sidebar::-webkit-scrollbar-button,
 .command-list::-webkit-scrollbar-button,.notif-scroll::-webkit-scrollbar-button,
 .table-wrap::-webkit-scrollbar-button,.codeblock pre::-webkit-scrollbar-button{display:none;width:0;height:0}
 html::-webkit-scrollbar-corner,.sidebar::-webkit-scrollbar-corner{background:transparent}
+
+/* 2.7.5: ikon center terukur (screenshot pemilik: ikon sidebar collapsed
+   bergeser kiri). Akar: gap flex 12px ke label tersembunyi (max-width:0)
+   tetap dihitung, ikon -6px dari tengah tombol; logo gap 10px ke teks
+   tersembunyi -5px. Collapsed: gap 0, label tetap memudar saat expand. */
+.sidebar:not(.expanded) .nav-item{gap:0}
+.sidebar:not(.expanded) .side-logo{gap:0;padding-inline:0}
+.sidebar .nav-item span{flex:0 1 auto}

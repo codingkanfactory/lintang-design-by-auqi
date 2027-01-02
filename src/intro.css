@@ -334,3 +334,12 @@ html[data-theme='dark'] .lintang-vt .vt-seg button[data-on] { background: var(--
   scale:calc(.92 + .08 * var(--scatter) * (1 - var(--unite)))}
 .intro-anchor .brand-logo{width:170px}
 .intro-stage.reduced .intro-anchor{display:none}
+
+/* 2.7.5 galaksi pembuka Infinity Canvas */
+.galaxy-opening{position:relative;height:100dvh;overflow:hidden;background:#070B1E}
+.galaxy-overlay{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;background:rgba(7,11,30,.88);backdrop-filter:blur(10px);border:1px solid rgba(125,211,252,.25);border-radius:28px;padding:20px 26px;text-align:center;color:#F0FFFA;width:min(92vw,560px);pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.galaxy-overlay h1{font-size:clamp(2rem,6vw,3.4rem);margin:4px 0 6px;color:#fff}
+.galaxy-overlay p{margin:0 auto 14px;color:#DCE6FF}
+.galaxy-eyebrow{letter-spacing:.18em;font-size:.72rem;font-weight:800;color:#7DD3FC!important}
+.galaxy-next{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#2341C4;color:#fff;font-weight:800;padding:14px 26px;min-height:52px;box-shadow:0 12px 32px rgba(35,65,196,.45);cursor:pointer}
+.galaxy-next:hover{background:#1B34A3}

@@ -523,7 +523,7 @@ function Feedback() {
   return (<>
     <SectionHead overline="Components" title="Feedback" lead="Alert, toast, snackbar, tooltip, popover, progress, skeleton, loading, empty, error, dan success — status selalu ikon + teks, tidak hanya warna." />
     <div className="stack">
-      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Scrollbar selaras sistem, logo sidebar utuh, fase bubar berjangkar di versi 2.7.4.</Alert>
+      <Alert tone="info" icon={<Info size={22} weight="fill" />} title="Info">Ikon center terukur, scrollbar tipis token, logo utuh di versi 2.7.5.</Alert>
       <Alert tone="success" icon={<CheckCircle size={22} weight="fill" />} title="Berhasil">Perubahan tersimpan dan berlaku untuk semua anggota.</Alert>
       <Alert tone="warning" icon={<Warning size={22} weight="fill" />} title="Perhatian">Sesi akan berakhir dalam 5 menit. Simpan pekerjaanmu.</Alert>
       <Alert tone="error" icon={<XCircle size={22} weight="fill" />} title="Gagal">Koneksi terputus. Periksa jaringan lalu coba lagi.</Alert>
@@ -559,7 +559,7 @@ function Feedback() {
         <Banner tone="warning" title="Sesi akan berakhir" action={{ label: 'Perpanjang sesi', onAction: () => toast({ kind: 'success', title: 'Sesi diperpanjang (contoh)' }) }}>
           Banner menetap sampai kamu bertindak atau menutupnya; bukan untuk kabar sesaat.
         </Banner>
-        <Banner tone="info" title="Versi 2.7.4 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
+        <Banner tone="info" title="Versi 2.7.5 tersedia" onDismiss={() => toast({ kind: 'info', title: 'Banner ditutup (contoh)' })}>
           Hasil audit slop bisa dilihat di docs/AUDIT-SLOP.md dan section ini.
         </Banner>
       </div>
@@ -978,7 +978,12 @@ function Changelog() {
   return (<>
     <SectionHead overline="Releases" title="Changelog" lead="Riwayat perubahan sistem desain. Versi mengikuti semver: mayor untuk perubahan token/komponen yang mematahkan, minor untuk tambahan, patch untuk perbaikan." />
     <ul className="timeline changelog" style={{ marginTop: 20 }}>
-      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.7.4</strong><Badge tone="primary">Saat ini</Badge><span className="small">2 Januari 2027</span></div>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.7.5</strong><Badge tone="primary">Saat ini</Badge><span className="small">2 Januari 2027</span></div>
+        <ul className="changelog-items">
+          <li><strong>Galaksi pembuka</strong>: Infinity Canvas Originkit verbatim dengan tile galaksi lokal, drag dan zoom, tombol lanjut ke hero bubar-bersatu.</li>
+          <li><strong>Ikon center terukur</strong>: ikon sidebar collapsed sebelumnya bergeser 6px ke kiri karena gap ke label tersembunyi tetap dihitung; sekarang tepat di tengah (selisih &le;1px terukur), logo collapsed juga center.</li>
+        </ul></li>
+      <li><span className="t-dot" /><div className="row changelog-head"><strong>2.7.4</strong><span className="small">2 Januari 2027</span></div>
         <ul className="changelog-items">
           <li><strong>Scrollbar selaras sistem</strong>: tipis, round, warna token, tanpa tombol panah di sidebar, drawer, panel notifikasi, kode/tabel, dan halaman — sebelumnya scrollbar native tebal abu-abu mencolok (bukti screenshot pemilik).</li>
           <li><strong>Logo sidebar utuh</strong>: collapsed vertikal terbaca, tidak lagi serpihan terjepit; expanded teks versi tidak terpotong scrollbar.</li>
