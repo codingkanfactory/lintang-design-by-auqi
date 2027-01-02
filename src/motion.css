@@ -19,8 +19,6 @@
 .nav-item svg{transition:transform var(--motion-normal) var(--ease-spring)}
 .nav-item:hover svg{transform:scale(1.14) rotate(-4deg)}
 .nav-item.active svg{transform:scale(1.1)}
-.sidebar.expanded .nav-item span{animation:label-in var(--motion-slow) var(--ease-emphasized) both}
-@keyframes label-in{from{opacity:0;transform:translateX(-8px)}}
 .side-group{transition:opacity var(--motion-normal)}
 .bottom-nav button{position:relative;isolation:isolate;overflow:hidden}
 .bottom-nav button::before{content:"";position:absolute;inset:0;border-radius:var(--radius-full);background:var(--color-primary);transform:scale(.6);opacity:0;transition:transform var(--motion-slow) var(--ease-spring),opacity var(--motion-normal);z-index:-1}

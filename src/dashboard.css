@@ -64,10 +64,13 @@
 .icon-weights span{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--color-surface);border:1px solid var(--color-border-subtle);border-radius:var(--radius-full);padding:10px 2px}
 .icon-weights small{font-size:11px;font-weight:700;color:var(--color-foreground-muted);overflow-wrap:anywhere}
 
-.review-all-band{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;background:var(--color-primary);color:var(--color-primary-foreground);border-radius:var(--radius-2xl);padding:30px 34px;box-shadow:var(--shadow-md)}
+.review-all-band{display:flex;justify-content:space-between;align-items:center;gap:36px;flex-wrap:wrap;background:var(--color-primary);color:var(--color-primary-foreground);border-radius:var(--radius-2xl);padding:38px 42px;box-shadow:var(--shadow-md)}
+.review-all-band>div{flex:1 1 320px;min-width:0}
+.review-all-band .btn{flex:0 0 auto;padding-inline:30px}
 .review-all-band p{color:inherit;opacity:.88}
 .review-all-band .btn-primary{background:var(--color-surface);color:var(--color-primary)}
-[data-theme="dark"] .review-all-band .btn-primary{color:#141E5E}
+/* 2.7.3: teks tombol dark terang di atas pill gelap (sebelumnya #141E5E, tak terbaca) */
+[data-theme="dark"] .review-all-band .btn-primary{background:var(--color-surface);color:var(--color-foreground)}
 .review-all-band.final{margin-bottom:8px}
 
 @media (max-width:1100px){
@@ -83,7 +86,7 @@
   .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .dash-card{padding:18px}
   .bar-chart{height:190px;gap:8px}
-  .review-all-band{padding:24px 20px}
+  .review-all-band{padding:28px 24px;gap:22px}
   .review-all-band .btn{width:100%}
   .icon-weights{grid-template-columns:repeat(3,minmax(0,1fr))}
 }

@@ -199,6 +199,15 @@ await rm.waitForTimeout(500);
 const rmParent = await rm.evaluate(() => { const a = document.querySelector('.bottom-nav button.active');
   return a ? { name: a.getAttribute('aria-label'), labelW: a.querySelector('.bn-label').getBoundingClientRect().width } : null; });
 check('Reduced-motion: induk aktif navbar di Changelog tampil', !!rmParent && rmParent.labelW > 30, JSON.stringify(rmParent));
+await rm.locator('.bottom-nav').getByRole('button', { name: /semua/i }).click();
+await rm.waitForTimeout(250);
+const rmDrawer = await rm.evaluate(() => { const d = document.querySelector('[data-testid="nav-drawer"]');
+  const cs = getComputedStyle(d); return { x: Math.round(d.getBoundingClientRect().x), op: cs.opacity, anim: cs.animationName, clip: cs.clipPath }; });
+check('Reduced-motion: drawer keadaan akhir langsung, tanpa clip-path', rmDrawer.x === 0 && rmDrawer.op === '1' && rmDrawer.clip === 'none', JSON.stringify(rmDrawer));
+await rm.keyboard.press('Escape');
+await rm.waitForTimeout(250);
+const rmDrawerClosed = await rm.evaluate(() => getComputedStyle(document.querySelector('.nav-drawer-wrap')).visibility);
+check('Reduced-motion: drawer tertutup via Esc', rmDrawerClosed === 'hidden', rmDrawerClosed);
 check('Reduced-motion: tanpa error halaman', rmErrors.length === 0, rmErrors.join(' | '));
 
 check('Tidak ada error konsol/halaman', errors.length === 0, errors.slice(0, 3).join(' | '));

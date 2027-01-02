@@ -25,7 +25,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(BASE, { waitUntil: 'networkidle' });
-check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7.2', await page.title());
+check('Halaman termuat, judul benar', (await page.title()) === 'LINTANG Design System 2.7.3', await page.title());
 await page.waitForTimeout(3000);
 check('Section pertama full screen hero-90 tampil', await page.locator('[data-testid="intro-hero"]').isVisible());
 check('Hero tanpa teks contoh Vanta', !(await page.locator('body').innerText()).includes('Vanta Robotics'));
@@ -335,11 +335,38 @@ await page.screenshot({ path: pubShot('40-mobile-light-filosofi-logo.png') });
 await page.goto(BASE + '/#/overview', { waitUntil: 'networkidle' });
 await page.waitForTimeout(350);
 await page.screenshot({ path: shot('mobile-light-overview.png') });
+// 2.7.3: band Review Semua lega + kontras tombol dark AA
+await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+await page.waitForTimeout(500);
+const band = await page.evaluate(() => {
+  const b = document.querySelector('.review-all-band'); const btn = b.querySelector('.btn');
+  const br = b.getBoundingClientRect(); const tr = btn.getBoundingClientRect();
+  const cs = getComputedStyle(btn);
+  const lum = (rgb) => { const c = rgb.match(/[\d.]+/g).slice(0,3).map((v) => { v = +v/255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); });
+    return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]; };
+  const ratio = (lum(cs.color) + 0.05) / (lum(cs.backgroundColor) + 0.05);
+  return { gapRight: Math.round(br.right - tr.right), pad: getComputedStyle(b).padding, ratio: +ratio.toFixed(2), color: cs.color, bg: cs.backgroundColor };
+});
+check('Band Review Semua: tombol tidak menempel tepi', band.gapRight >= 20, JSON.stringify(band));
+check('Band Review Semua dark: kontras teks tombol AA', band.ratio >= 4.5, JSON.stringify(band));
+await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
+await page.waitForTimeout(400);
 await page.locator('.bottom-nav').getByRole('button', { name: /semua/i }).click();
 await page.waitForTimeout(400);
 check('Drawer navigasi mobile terbuka', await page.getByRole('dialog', { name: 'Semua section dokumentasi' }).isVisible());
 await page.screenshot({ path: shot('mobile-light-drawer.png') });
 await page.getByTestId('drawer-close').click();
+await page.waitForTimeout(650);
+const drawerClosed = await page.evaluate(() => getComputedStyle(document.querySelector('.nav-drawer-wrap')).visibility);
+check('Drawer tertutup bersih sesudah animasi keluar', drawerClosed === 'hidden', drawerClosed);
+// interupsi: buka lalu tutup di tengah animasi, harus berbalik halus tanpa nyangkut
+await page.locator('.bottom-nav').getByRole('button', { name: /semua/i }).click();
+await page.waitForTimeout(130);
+await page.getByTestId('drawer-close').click();
+await page.waitForTimeout(700);
+const drawerInterrupt = await page.evaluate(() => ({ vis: getComputedStyle(document.querySelector('.nav-drawer-wrap')).visibility,
+  x: Math.round(document.querySelector('[data-testid="nav-drawer"]').getBoundingClientRect().x) }));
+check('Drawer bisa diinterupsi di tengah animasi', drawerInterrupt.vis === 'hidden' && drawerInterrupt.x < -200, JSON.stringify(drawerInterrupt));
 await page.evaluate(() => { localStorage.setItem('lintag-theme', 'dark'); });
 await page.reload({ waitUntil: 'networkidle' });
 await page.waitForTimeout(350);

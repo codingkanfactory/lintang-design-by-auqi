@@ -1,6 +1,6 @@
-# LINTANG Design System 2.7.2
+# LINTANG Design System 2.7.3
 
-Hero full screen Originkit hero-90, dashboard landing page, halaman Filosofi Logo, dan dokumentasi component library **LINTANG Design System 2.7.2**. Halaman pertama dibuka hero full screen; saat scroll elemennya bubar lalu bersatu ke section kedua bertombol **Buka Desain** menuju dashboard. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
+Hero full screen Originkit hero-90, dashboard landing page, halaman Filosofi Logo, dan dokumentasi component library **LINTANG Design System 2.7.3**. Halaman pertama dibuka hero full screen; saat scroll elemennya bubar lalu bersatu ke section kedua bertombol **Buka Desain** menuju dashboard. Di teks biasa nama brand ditulis LINTANG; di elemen logo, artwork logo pemilik tampil apa adanya. Dibangun dengan Vite + React 18 + TypeScript, ikon **Phosphor eksklusif** (`@phosphor-icons/react`), font Montserrat lokal (`@fontsource/montserrat`, bekerja offline), tema ROUND, primary `#2341C4`, accent `#F0FFFA`, light + dark penuh.
 
 ## Menjalankan di Linux Mint
 
@@ -124,4 +124,10 @@ Tidak ada kategori yang digabung atau dihilangkan. Tekan **Ctrl+K** untuk comman
 - Navbar mobile: section bukan tujuan langsung menandai induk kelompoknya (Mulai→Beranda, Foundations→Ikon, Components/Patterns→Komponen, Guidelines→Semua) sebagai pill aktif berlabel; morph tetap.
 - Changelog mobile seimbang: daftar isi tidak mewarisi padding timeline bersarang; isi lebar penuh tanpa diperkecil, dokumen tidak melebar melewati viewport.
 - Bar atas full: topbar `width:100%` full-bleed, padding safe-area.
-- Dikerjakan dengan skill graphify (petakan-query-patch) + seluruh skill desain; list dan peran di `docs/AUDIT-SLOP.md` bagian 2.7.2.
+- Dikerjakan dengan skill graphify (petakan-query-patch) + seluruh skill desain; list dan peran di `docs/AUDIT-SLOP.md` bagian 2.7.3.
+
+## 2.7.3
+- Animasi drawer navbar halus: drawer selalu terpasang, buka/tutup murni transition transform + opacity yang bisa diinterupsi di tengah, backdrop fade terpisah, item masuk berurutan cepat (stagger dibatasi), scroll terkunci selama terbuka. Sebelumnya keyframes clip-path lingkaran dianimasikan tiap frame (patah-patah), stagger item >1 detik, tutup langsung hilang.
+- Label sidebar desktop memudar (opacity/transform), tidak lagi mount/unmount melompat.
+- Band Review Semua lega: padding 38/42px, jarak teks-tombol 36px, mobile tombol turun dengan jarak 22px; teks tombol dark terang di atas pill gelap, kontras AA (sebelumnya #141E5E hampir tak terbaca).
+- Skill: graphify, tactile_precision_design, emil_design_eng, improve_animations, motion (dinilai; CSS transition cukup, tanpa dependensi baru), shifty (dinilai; tidak dipaksakan, tween JS tidak perlu), anti_slop, impeccable, better_layout, verify_rendered_deliverables. Peran di `docs/AUDIT-SLOP.md` bagian 2.7.3.

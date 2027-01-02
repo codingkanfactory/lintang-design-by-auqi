@@ -225,20 +225,37 @@ html[data-theme='dark'] .hamburger-btn { background: var(--color-stage-chip); co
   .hb-line, .hamburger-btn { transition: none; }
 }
 
-/* Drawer shell morph: membesar dari sudut hamburger, item berurutan */
+/* Drawer shell morph 2.7.3: transition transform+opacity saja.
+   Sebelumnya keyframes clip-path circle + border-radius 999px dianimasikan
+   tiap frame (paint mahal, patah-patah di HP), stagger item sampai >1 detik,
+   dan tutup langsung unmount tanpa animasi keluar. Sekarang drawer selalu
+   terpasang; data-open menggerakkan transition dua arah dan bisa diinterupsi
+   di tengah. Backdrop fade terpisah lewat ::before. */
+.nav-drawer-wrap { background: transparent; visibility: hidden; pointer-events: none;
+  transition: visibility 0s linear 0.45s; }
+.nav-drawer-wrap::before { content: ""; position: absolute; inset: 0;
+  background: var(--color-overlay); opacity: 0;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+.nav-drawer-wrap[data-open] { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.nav-drawer-wrap[data-open]::before { opacity: 1; }
 .morph-drawer {
-  transform-origin: 0 0;
-  animation: morph-drawer-in 0.55s cubic-bezier(0.22, 1.25, 0.36, 1) forwards !important;
+  transform: translateX(-104%) scale(0.985); opacity: 0.6;
+  transform-origin: 0 50%; will-change: transform;
+  scrollbar-width: thin;
+  transition: transform 0.44s cubic-bezier(0.22, 1.12, 0.36, 1),
+    opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
-@keyframes morph-drawer-in {
-  0% { clip-path: circle(0% at 36px 36px); border-radius: 999px; transform: scale(0.94); opacity: 0.4; }
-  60% { border-radius: 48px; }
-  100% { clip-path: circle(150% at 36px 36px); transform: scale(1); opacity: 1; }
+.nav-drawer-wrap[data-open] .morph-drawer { transform: none; opacity: 1; }
+.morph-drawer .nav-item, .morph-drawer .side-group {
+  opacity: 0; transform: translateX(-16px);
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1.25, 0.36, 1),
+    background var(--motion-fast), color var(--motion-fast);
 }
-.morph-drawer .nav-item {
-  opacity: 0; transform: translateX(-14px) scale(0.97);
-  animation: menu-item-in 0.45s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
-  animation-delay: calc(120ms + var(--i, 0) * 35ms);
+.nav-drawer-wrap[data-open] .morph-drawer .nav-item,
+.nav-drawer-wrap[data-open] .morph-drawer .side-group {
+  opacity: 1; transform: none;
+  transition-delay: calc(50ms + min(var(--i, 0), 7) * 24ms), calc(50ms + min(var(--i, 0), 7) * 24ms), 0s, 0s;
 }
 .hb-mini { position: relative; display: inline-block; width: 20px; height: 16px; }
 .hb-mini i {
@@ -257,7 +274,7 @@ html[data-theme='dark'] .hamburger-btn { background: var(--color-stage-chip); co
   background: var(--color-stage);
 }
 @media (prefers-reduced-motion: reduce) {
-  .morph-drawer, .morph-drawer .nav-item { animation: none !important; opacity: 1; transform: none; clip-path: none; }
+  .nav-drawer-wrap, .morph-drawer, .morph-drawer .nav-item, .morph-drawer .side-group, .nav-drawer-wrap::before { transition: none !important; } .nav-drawer-wrap[data-open] .morph-drawer .nav-item, .nav-drawer-wrap[data-open] .morph-drawer .side-group { opacity: 1; transform: none; }
 }
 
 /* Koreksi visual: gate tidak mengintip di hero, fase bubar tetap terlihat.

@@ -112,11 +112,13 @@ function Shell() {
   useEffect(() => { document.documentElement.classList.add('motion-ready'); }, []);
   useEffect(() => {
     if (!mobileNav) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { setMobileNav(false); hamburgerRef.current?.querySelector('button')?.focus(); }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prevOverflow; };
   }, [mobileNav]);
   useEffect(() => {
     let raf = 0; let ticking = false;
@@ -173,7 +175,7 @@ function Shell() {
       <aside className={`sidebar${expanded ? ' expanded' : ''}`} aria-label="Navigasi dokumentasi">
         <div className="side-logo">
           <BrandLogo />
-          {expanded ? <strong style={{ whiteSpace: 'nowrap' }}>Design System 2.7.2</strong> : null}
+          <strong className="side-logo-text">Design System 2.7.3</strong>
         </div>
         <nav aria-label="Section dokumentasi">{navList()}</nav>
       </aside>
@@ -218,7 +220,7 @@ function Shell() {
           {route === 'overview' ? <DashboardWithScatter nav={nav} scatterIn={scatterIn} /> : current.render(nav)}
           <hr className="divider" />
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <p className="small">LINTANG Design System 2.7.2 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
+            <p className="small">LINTANG Design System 2.7.3 · Montserrat · Phosphor eksklusif · Primary #2341C4 · Accent #F0FFFA</p>
             <Button variant="ghost" size="sm" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Kembali ke atas</Button>
           </div>
         </main>
@@ -239,25 +241,26 @@ function Shell() {
         </button>
       </nav>
 
-      {mobileNav ? (
-        <div className="drawer-wrap" onMouseDown={(e) => { if (e.target === e.currentTarget) setMobileNav(false); }}>
-          <div className="drawer left morph-drawer" role="dialog" aria-modal="true" aria-label="Semua section dokumentasi" data-testid="nav-drawer">
-            <div className="row" style={{ justifyContent: 'space-between' }}>
-              <BrandLogo />
-              <HamburgerButton open label="Tutup drawer navigasi" testId="drawer-close" onClick={() => { setMobileNav(false); hamburgerRef.current?.querySelector('button')?.focus(); }} />
-            </div>
-            <div style={{ marginTop: 14 }}><p className="demo-label">Tema</p>
-              <Segmented label="Tema" value={themePref} onChange={setTheme} options={[
-                { id: 'light', label: 'Light', icon: <Sun size={15} /> },
-                { id: 'dark', label: 'Dark', icon: <Moon size={15} /> },
-                { id: 'system', label: 'System' },
-              ]} /></div>
-            <nav aria-label="Section dokumentasi mobile" style={{ marginTop: 12 }}>
-              {navList(() => setMobileNav(false))}
-            </nav>
+      {/* 2.7.3: drawer selalu terpasang, buka/tutup murni transition
+          transform+opacity (bisa diinterupsi), bukan keyframes clip-path. */}
+      <div className="drawer-wrap nav-drawer-wrap" data-open={mobileNav || undefined} aria-hidden={!mobileNav}
+        onMouseDown={(e) => { if (e.target === e.currentTarget) setMobileNav(false); }}>
+        <div className="drawer left morph-drawer" role="dialog" aria-modal="true" aria-label="Semua section dokumentasi" data-testid="nav-drawer">
+          <div className="row" style={{ justifyContent: 'space-between' }}>
+            <BrandLogo />
+            <HamburgerButton open label="Tutup drawer navigasi" testId="drawer-close" onClick={() => { setMobileNav(false); hamburgerRef.current?.querySelector('button')?.focus(); }} />
           </div>
+          <div style={{ marginTop: 14 }}><p className="demo-label">Tema</p>
+            <Segmented label="Tema" value={themePref} onChange={setTheme} options={[
+              { id: 'light', label: 'Light', icon: <Sun size={15} /> },
+              { id: 'dark', label: 'Dark', icon: <Moon size={15} /> },
+              { id: 'system', label: 'System' },
+            ]} /></div>
+          <nav aria-label="Section dokumentasi mobile" style={{ marginTop: 12 }}>
+            {navList(() => setMobileNav(false))}
+          </nav>
         </div>
-      ) : null}
+      </div>
 
       <CommandPalette open={palette} onClose={() => setPalette(false)} nav={nav} />
     </div>
